@@ -1,6 +1,17 @@
 <div class="wp wp-finder wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
   <div class="wp__inner wp__inner--wide">
-    <wp-finder id="layer-finder" class="wp-finder__card" data-act="{{ section.settings.default_activity }}" data-temp="{{ section.settings.default_temp }}">
+    {%- liquid
+      assign finder_dynamic = section.settings.link_to_matches
+      if section.settings.results_collection != blank
+        assign finder_base = section.settings.results_collection.url
+      else
+        assign finder_base = routes.all_products_collection_url
+      endif
+      assign finder_act_param = section.settings.activity_filter_param | default: 'filter.p.m.custom.activity_level' | strip
+      assign finder_temp_param = section.settings.temp_filter_param | default: 'filter.p.m.custom.material' | strip
+      assign finder_fallback_label = section.settings.match_button_label | default: 'Shop your matches'
+    -%}
+    <wp-finder id="layer-finder" class="wp-finder__card" data-act="{{ section.settings.default_activity }}" data-temp="{{ section.settings.default_temp }}"{% if finder_dynamic %} data-dynamic data-base="{{ finder_base }}" data-act-param="{{ finder_act_param | escape }}" data-temp-param="{{ finder_temp_param | escape }}"{% endif %}>
       <div class="wp-finder__q">
         <div>
           {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow" style="color: var(--wp-forest)">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -11,8 +22,19 @@
           <div class="wp-finder__opts">
             {%- for i in (1..3) -%}
               {%- capture key -%}activity_{{ i }}{%- endcapture -%}
+              {%- capture fkey -%}activity_{{ i }}_match{%- endcapture -%}
+              {%- liquid
+                case i
+                  when 1
+                    assign fdefault = 'High intensity'
+                  when 2
+                    assign fdefault = 'Medium intensity'
+                  else
+                    assign fdefault = 'Low intensity'
+                endcase
+              -%}
               {%- if section.settings[key] != blank -%}
-                <button type="button" class="wp-pill" data-q="act" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
+                <button type="button" class="wp-pill" data-q="act" data-v="{{ i }}" data-f="{{ section.settings[fkey] | default: fdefault | escape }}" aria-pressed="false">{{ section.settings[key] }}</button>
               {%- endif -%}
             {%- endfor -%}
           </div>
@@ -22,8 +44,19 @@
           <div class="wp-finder__opts">
             {%- for i in (1..3) -%}
               {%- capture key -%}temp_{{ i }}{%- endcapture -%}
+              {%- capture fkey -%}temp_{{ i }}_match{%- endcapture -%}
+              {%- liquid
+                case i
+                  when 1
+                    assign fdefault = 'Woolpower LITE, Ullfrotté 200, Liner'
+                  when 2
+                    assign fdefault = 'Woolpower LITE, Ullfrotté 200, Ullfrotté 400, Liner'
+                  else
+                    assign fdefault = 'Woolpower LITE, Ullfrotté 400, Ullfrotté 800'
+                endcase
+              -%}
               {%- if section.settings[key] != blank -%}
-                <button type="button" class="wp-pill" data-q="temp" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
+                <button type="button" class="wp-pill" data-q="temp" data-v="{{ i }}" data-f="{{ section.settings[fkey] | default: fdefault | escape }}" aria-pressed="false">{{ section.settings[key] }}</button>
               {%- endif -%}
             {%- endfor -%}
           </div>
@@ -43,7 +76,11 @@
               <span class="wp-eyebrow" style="color: var(--wp-yellow)">{{ section.settings.result_label }}</span>
               <span class="wp-finder__title">{{ block.settings.title }}</span>
               {%- if block.settings.text != blank -%}<span class="wp-finder__text">{{ block.settings.text }}</span>{%- endif -%}
-              {%- if block.settings.button_label != blank -%}<a class="wp-btn wp-btn--primary" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>{%- endif -%}
+              {%- if finder_dynamic -%}
+                <a class="wp-btn wp-btn--primary" href="{{ finder_base }}" data-finder-link>{{ block.settings.button_label | default: finder_fallback_label }}</a>
+              {%- elsif block.settings.button_label != blank -%}
+                <a class="wp-btn wp-btn--primary" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>
+              {%- endif -%}
             </div>
           </div>
         {%- endfor -%}
@@ -98,6 +135,20 @@ if (!customElements.get('wp-finder')) {
       recs.forEach((r) => { const s = score(r); if (s > bestScore) { best = r; bestScore = s; } });
       if (!best) best = recs[0];
       recs.forEach((r) => { r.hidden = r !== best; });
+      if (this.hasAttribute('data-dynamic')) this.updateLinks();
+    }
+    updateLinks() {
+      const params = new URLSearchParams();
+      const add = (param, q) => {
+        const btn = this.querySelector(`[data-q="${q}"][data-v="${this.state[q]}"]`);
+        if (!param || !btn || !btn.dataset.f) return;
+        btn.dataset.f.split(',').map((v) => v.trim()).filter(Boolean).forEach((v) => params.append(param, v));
+      };
+      add(this.dataset.actParam, 'act');
+      add(this.dataset.tempParam, 'temp');
+      const query = params.toString();
+      const href = this.dataset.base + (query ? (this.dataset.base.includes('?') ? '&' : '?') + query : '');
+      this.querySelectorAll('[data-finder-link]').forEach((a) => { a.href = href; });
     }
   });
 }
@@ -138,15 +189,33 @@ if (!customElements.get('wp-finder')) {
     },
     {
       "type": "text",
+      "id": "activity_1_match",
+      "label": "Option 1 matches Activity Level",
+      "default": "High intensity"
+    },
+    {
+      "type": "text",
       "id": "activity_2",
       "label": "Option 2",
       "default": "Stop and go"
     },
     {
       "type": "text",
+      "id": "activity_2_match",
+      "label": "Option 2 matches Activity Level",
+      "default": "Medium intensity"
+    },
+    {
+      "type": "text",
       "id": "activity_3",
       "label": "Option 3",
       "default": "Standing still"
+    },
+    {
+      "type": "text",
+      "id": "activity_3_match",
+      "label": "Option 3 matches Activity Level",
+      "default": "Low intensity"
     },
     {
       "type": "select",
@@ -186,15 +255,36 @@ if (!customElements.get('wp-finder')) {
     },
     {
       "type": "text",
+      "id": "temp_1_match",
+      "label": "Option 1 matches Material",
+      "info": "Separate values with commas. Products with any of them match.",
+      "default": "Woolpower LITE, Ullfrotté 200, Liner"
+    },
+    {
+      "type": "text",
       "id": "temp_2",
       "label": "Option 2",
       "default": "Cold"
     },
     {
       "type": "text",
+      "id": "temp_2_match",
+      "label": "Option 2 matches Material",
+      "info": "Separate values with commas. Products with any of them match.",
+      "default": "Woolpower LITE, Ullfrotté 200, Ullfrotté 400, Liner"
+    },
+    {
+      "type": "text",
       "id": "temp_3",
       "label": "Option 3",
       "default": "Deep cold"
+    },
+    {
+      "type": "text",
+      "id": "temp_3_match",
+      "label": "Option 3 matches Material",
+      "info": "Separate values with commas. Products with any of them match.",
+      "default": "Woolpower LITE, Ullfrotté 400, Ullfrotté 800"
     },
     {
       "type": "select",
@@ -229,6 +319,43 @@ if (!customElements.get('wp-finder')) {
     {
       "type": "paragraph",
       "content": "Add one Recommendation block per answer. The most specific match wins, so a block set to Any works as a fallback."
+    },
+    {
+      "type": "header",
+      "content": "Matching products"
+    },
+    {
+      "type": "checkbox",
+      "id": "link_to_matches",
+      "label": "Link the button to all matching products",
+      "info": "Sends shoppers to a collection filtered by their two answers. Turn off to use each block's own button link.",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "results_collection",
+      "label": "Collection to filter",
+      "info": "Leave empty to filter all products."
+    },
+    {
+      "type": "text",
+      "id": "match_button_label",
+      "label": "Button label when a block has none",
+      "default": "Shop your matches"
+    },
+    {
+      "type": "text",
+      "id": "activity_filter_param",
+      "label": "Question 1 filter",
+      "info": "The storefront filter that question 1 answers match. Default: Activity Level.",
+      "default": "filter.p.m.custom.activity_level"
+    },
+    {
+      "type": "text",
+      "id": "temp_filter_param",
+      "label": "Question 2 filter",
+      "info": "The storefront filter that question 2 answers match. Default: Material.",
+      "default": "filter.p.m.custom.material"
     },
     {
       "type": "header",
@@ -533,7 +660,8 @@ if (!customElements.get('wp-finder')) {
         {
           "type": "url",
           "id": "button_link",
-          "label": "Button link"
+          "label": "Button link",
+          "info": "Used only when Link the button to all matching products is off."
         }
       ]
     }
