@@ -268,7 +268,8 @@
           "settings": {
             "step": "1 · Next to skin",
             "product": "womens-zip-turtleneck-200",
-            "note": "Moves moisture, keeps you dry"
+            "note": "Moves moisture, keeps you dry",
+            "preselect": true
           }
         },
         "l2": {
@@ -276,7 +277,8 @@
           "settings": {
             "step": "2 · Mid layer",
             "product": "womens-full-zip-jacket-400",
-            "note": "Traps warmth when you stop"
+            "note": "Traps warmth when you stop",
+            "preselect": true
           }
         },
         "l3": {
@@ -284,7 +286,8 @@
           "settings": {
             "step": "3 · Feet",
             "product": "womens-socks-skilled-classic-400",
-            "note": "Warm feet, all day"
+            "note": "Warm feet, all day",
+            "preselect": true
           }
         }
       },
@@ -297,6 +300,27 @@
         "heading": "How to layer it",
         "text": "Build the system around it.",
         "current_prefix": "This one:",
+        "enable_cart": true,
+        "add_all_label": "Add all to cart",
+        "show_add_selected": true,
+        "add_selected_label": "Add selected to cart",
+        "show_total": true,
+        "require_size": true,
+        "color_style": "swatch",
+        "size_style": "buttons",
+        "color_option_names": "Color, Colour, Färg",
+        "size_option_names": "Size, Storlek",
+        "count_none_label": "Tick the layers you want",
+        "count_one_label": "1 layer selected",
+        "count_many_label": "[count] layers selected",
+        "choose_label": "Choose",
+        "pick_size_message": "Choose a [option]",
+        "unavailable_message": "Sold out in this choice",
+        "nothing_selected_message": "Tick at least one layer to add.",
+        "added_message": "Added [count] items to your cart.",
+        "view_cart_label": "View cart",
+        "sold_out_label": "Sold out",
+        "include_label": "Include",
         "background_color": "",
         "style_heading_color": "",
         "style_text_color": "",
@@ -306,10 +330,10 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 6,
         "style_width": "contained",
         "style_button_look": "default",
-        "style_button_shape": "pill",
+        "style_button_shape": "square",
         "style_button_size": "medium",
         "style_button_case": "upper",
         "padding_top": 64,
