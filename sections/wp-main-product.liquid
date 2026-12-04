@@ -133,38 +133,127 @@
 
             {%- when 'wp_variants' -%}
               {%- unless product.has_only_default_variant -%}
-                <div class="wp-pdp__options" {{ block.shopify_attributes }}>
+                {%- liquid
+                  assign bs = block.settings
+                  assign color_names = bs.color_option_names | default: 'Color, Colour, Färg' | downcase | split: ','
+                  assign size_names = bs.size_option_names | default: 'Size, Storlek' | downcase | split: ','
+                  assign color_style = bs.color_style | default: 'swatch'
+                  assign size_style = bs.size_style | default: 'buttons'
+                  case bs.swatch_shape
+                    when 'square'
+                      assign sw_radius = '0px'
+                    when 'rounded'
+                      assign sw_radius = '25%'
+                    else
+                      assign sw_radius = '999px'
+                  endcase
+                  capture opt_style
+                    echo '--wp-sw-size: ' | append: bs.swatch_size | append: 'px; --wp-sw-radius: ' | append: sw_radius | append: ';'
+                    echo ' --wp-size-cols: ' | append: bs.size_columns | append: '; --wp-size-cols-m: ' | append: bs.size_columns_mobile | append: ';'
+                    echo ' --wp-size-h: ' | append: bs.size_button_height | append: 'px; --wp-size-r: ' | append: bs.size_button_radius | append: 'px; --wp-size-fs: ' | append: bs.size_font_size | append: 'px;'
+                    if bs.swatch_selected_color != blank
+                      echo ' --wp-sw-sel: ' | append: bs.swatch_selected_color | append: ';'
+                    endif
+                    if bs.size_bg != blank
+                      echo ' --wp-size-bg: ' | append: bs.size_bg | append: ';'
+                    endif
+                    if bs.size_text != blank
+                      echo ' --wp-size-text: ' | append: bs.size_text | append: ';'
+                    endif
+                    if bs.size_border != blank
+                      echo ' --wp-size-border: ' | append: bs.size_border | append: ';'
+                    endif
+                    if bs.size_selected_bg != blank
+                      echo ' --wp-size-sel-bg: ' | append: bs.size_selected_bg | append: ';'
+                    endif
+                    if bs.size_selected_text != blank
+                      echo ' --wp-size-sel-text: ' | append: bs.size_selected_text | append: ';'
+                    endif
+                  endcapture
+                -%}
+                <div class="wp-pdp__options wp-pdp__options--soldout-{{ bs.sold_out_style | default: 'strike' }}" style="{{ opt_style | strip }}" data-sold-out-text="{{ bs.sold_out_text | escape }}" {{ block.shopify_attributes }}>
                   {%- for option in product.options_with_values -%}
                     {%- liquid
-                      assign oname = option.name | downcase
+                      assign oname = option.name | downcase | strip
                       assign is_color = false
-                      if oname == 'color' or oname == 'colour' or oname == 'färg'
-                        assign is_color = true
-                      endif
+                      for n in color_names
+                        assign n = n | strip
+                        if oname == n
+                          assign is_color = true
+                        endif
+                      endfor
                       assign is_size = false
-                      if oname == 'size' or oname == 'storlek'
-                        assign is_size = true
+                      for n in size_names
+                        assign n = n | strip
+                        if oname == n
+                          assign is_size = true
+                        endif
+                      endfor
+                      if is_color
+                        assign style = color_style
+                      else
+                        assign style = size_style
+                      endif
+                      assign layout = 'grid'
+                      if is_color and style != 'button'
+                        assign layout = 'color'
+                      elsif bs.size_layout == 'inline'
+                        assign layout = 'inline'
                       endif
                     -%}
-                    <fieldset class="wp-pdp__option{% if is_color %} wp-pdp__option--color{% else %} wp-pdp__option--grid{% endif %}" data-option-index="{{ forloop.index0 }}">
+                    <fieldset class="wp-pdp__option wp-pdp__option--{{ layout }}{% if is_color %} wp-pdp__option--is-color{% endif %}" data-option-index="{{ forloop.index0 }}">
                       <legend><strong>{{ option.name }}:</strong> <span data-option-label>{{ option.selected_value }}</span></legend>
-                      <div class="wp-pdp__values">
-                        {%- for value in option.values -%}
-                          {%- capture input_id -%}{{ section.id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
-                          <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="option-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}" {% if value == option.selected_value %}checked{% endif %}>
-                          {%- if is_color -%}
-                            {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
-                            <label for="{{ input_id }}" class="wp-pdp__swatch" title="{{ value | escape }}"><span style="background: {{ hex | strip }}"></span><span class="wp-visually-hidden">{{ value }}</span></label>
-                          {%- else -%}
-                            <label for="{{ input_id }}" class="wp-pdp__chip">{{ value }}</label>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      </div>
+                      {%- if style == 'dropdown' -%}
+                        {%- capture select_id -%}{{ section.id }}-{{ option.position }}-select{%- endcapture -%}
+                        <label for="{{ select_id }}" class="wp-visually-hidden">{{ option.name }}</label>
+                        <div class="wp-pdp__select-wrap">
+                          <select id="{{ select_id }}" class="wp-pdp__select" data-option-select>
+                            {%- for value in option.values -%}
+                              <option value="{{ value | escape }}" data-name="{{ value | escape }}" {% if value == option.selected_value %}selected{% endif %}>{{ value }}</option>
+                            {%- endfor -%}
+                          </select>
+                        </div>
+                      {%- else -%}
+                        <div class="wp-pdp__values">
+                          {%- for value in option.values -%}
+                            {%- capture input_id -%}{{ section.id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
+                            <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="option-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}" {% if value == option.selected_value %}checked{% endif %}>
+                            {%- if is_color and style != 'button' -%}
+                              {%- liquid
+                                assign sw_image = nil
+                                if style == 'image'
+                                  if value.swatch.image
+                                    assign sw_image = value.swatch.image
+                                  elsif value.variant.featured_image
+                                    assign sw_image = value.variant.featured_image
+                                  endif
+                                elsif value.swatch.image and value.swatch.color == blank
+                                  assign sw_image = value.swatch.image
+                                endif
+                              -%}
+                              {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
+                              <label for="{{ input_id }}" class="wp-pdp__swatch{% if sw_image %} wp-pdp__swatch--image{% endif %}" title="{{ value | escape }}">
+                                {%- if sw_image -%}
+                                  <span class="wp-pdp__swatch-fill">{{ sw_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 80, height: 80 }}</span>
+                                {%- else -%}
+                                  <span class="wp-pdp__swatch-fill" style="background: {{ hex | strip }}"></span>
+                                {%- endif -%}
+                                {%- if bs.show_color_names -%}
+                                  <span class="wp-pdp__swatch-name" aria-hidden="true">{{ value }}</span>
+                                {%- endif -%}
+                                <span class="wp-visually-hidden">{{ value }}</span>
+                              </label>
+                            {%- else -%}
+                              <label for="{{ input_id }}" class="wp-pdp__chip">{{ value }}</label>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
                       {%- if is_size -%}
-                        {%- if block.settings.fit_note != blank or block.settings.size_guide_link != blank -%}
+                        {%- if bs.fit_note != blank or bs.size_guide_link != blank -%}
                           <div class="wp-pdp__fit">
-                            {%- if block.settings.fit_note != blank -%}<span>{{ block.settings.fit_note }}</span>{%- endif -%}
-                            {%- if block.settings.size_guide_link != blank -%}<a href="{{ block.settings.size_guide_link }}" class="wp-link">{{ block.settings.size_guide_label }}</a>{%- endif -%}
+                            {%- if bs.fit_note != blank -%}<span>{{ bs.fit_note }}</span>{%- endif -%}
+                            {%- if bs.size_guide_link != blank -%}<a href="{{ bs.size_guide_link }}" class="wp-link">{{ bs.size_guide_label }}</a>{%- endif -%}
                           </div>
                         {%- endif -%}
                         <span class="wp-pdp__stock" data-low-stock hidden></span>
@@ -333,16 +422,27 @@
 .wp-pdp__option legend { padding: 0; margin-bottom: 10px; font-size: 13px; }
 .wp-pdp__option legend strong { color: var(--wp-ink); text-transform: uppercase; letter-spacing: 0.08em; }
 .wp-pdp__values { display: flex; flex-wrap: wrap; gap: 10px; }
-.wp-pdp__option--grid .wp-pdp__values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 749px) { .wp-pdp__option--grid .wp-pdp__values { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.wp-pdp__swatch { width: 44px; height: 44px; padding: 3px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
-.wp-pdp__swatch span:first-child { display: block; width: 100%; height: 100%; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
-input:checked + .wp-pdp__swatch { border-color: var(--wp-ink); }
+.wp-pdp__option--grid .wp-pdp__values { display: grid; grid-template-columns: repeat(var(--wp-size-cols, 6), minmax(0, 1fr)); gap: 8px; }
+.wp-pdp__option--inline .wp-pdp__values { gap: 8px; }
+.wp-pdp__option--inline .wp-pdp__chip { min-width: calc(var(--wp-size-h, 48px) + 8px); padding: 0 16px; }
+@media (max-width: 749px) { .wp-pdp__option--grid .wp-pdp__values { grid-template-columns: repeat(var(--wp-size-cols-m, 3), minmax(0, 1fr)); } }
+.wp-pdp__swatch { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; cursor: pointer; }
+.wp-pdp__swatch-fill { position: relative; display: block; width: calc(var(--wp-sw-size, 44px) - 10px); height: calc(var(--wp-sw-size, 44px) - 10px); margin: 5px; border-radius: var(--wp-sw-radius, 999px); overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); outline: 2px solid transparent; outline-offset: 3px; }
+.wp-pdp__swatch-fill img { position: relative; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.wp-pdp__swatch-name { max-width: calc(var(--wp-sw-size, 44px) + 20px); margin-top: 2px; font-size: 12px; line-height: 1.2; text-align: center; color: var(--wp-text); }
+input:checked + .wp-pdp__swatch .wp-pdp__swatch-fill { outline-color: var(--wp-sw-sel, var(--wp-ink)); }
+input:checked + .wp-pdp__swatch .wp-pdp__swatch-name { color: var(--wp-ink); font-weight: 700; }
 input:focus-visible + .wp-pdp__swatch, input:focus-visible + .wp-pdp__chip { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
-.wp-pdp__chip { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; }
-input:checked + .wp-pdp__chip { background: var(--wp-ink); border-color: var(--wp-ink); color: #FFFFFF; }
-.wp-pdp__chip.is-unavailable, .wp-pdp__swatch.is-unavailable { opacity: 0.55; }
-.wp-pdp__chip.is-unavailable { background: var(--wp-bg); border-style: dashed; color: #8C979B; text-decoration: line-through; }
+.wp-pdp__chip { display: flex; align-items: center; justify-content: center; min-height: var(--wp-size-h, 48px); padding: 0 8px; border-radius: var(--wp-size-r, 8px); border: 1px solid var(--wp-size-border, var(--wp-line)); background: var(--wp-size-bg, var(--wp-card)); color: var(--wp-size-text, var(--wp-ink)); font-size: var(--wp-size-fs, 14px); font-weight: 700; cursor: pointer; text-align: center; }
+input:checked + .wp-pdp__chip { background: var(--wp-size-sel-bg, var(--wp-ink)); border-color: var(--wp-size-sel-bg, var(--wp-ink)); color: var(--wp-size-sel-text, #FFFFFF); }
+.wp-pdp__select-wrap { position: relative; }
+.wp-pdp__select-wrap::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--wp-ink); border-bottom: 2px solid var(--wp-ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.wp-pdp__select { width: 100%; min-height: var(--wp-size-h, 48px); padding: 0 44px 0 16px; border-radius: var(--wp-size-r, 8px); border: 1px solid var(--wp-size-border, var(--wp-line)); background: var(--wp-size-bg, var(--wp-card)); color: var(--wp-size-text, var(--wp-ink)); font: inherit; font-size: var(--wp-size-fs, 14px); font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.wp-pdp__select:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+.wp-pdp__options--soldout-strike .wp-pdp__swatch.is-unavailable, .wp-pdp__options--soldout-fade .is-unavailable { opacity: 0.45; }
+.wp-pdp__options--soldout-strike .wp-pdp__chip.is-unavailable { background: var(--wp-bg); border-style: dashed; color: #8C979B; text-decoration: line-through; opacity: 0.8; }
+.wp-pdp__options--soldout-strike .wp-pdp__swatch.is-unavailable .wp-pdp__swatch-fill::after { content: ""; position: absolute; left: 50%; top: -10%; width: 2px; height: 120%; background: var(--wp-ink); transform: translateX(-50%) rotate(45deg); }
+.wp-pdp__options--soldout-hide input:not(:checked) + .is-unavailable { display: none; }
 .wp-pdp__fit { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 13px; }
 .wp-pdp__stock { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--wp-cta); }
 .wp-pdp__buy-row { display: flex; gap: 10px; }
@@ -418,7 +518,7 @@ if (!customElements.get('wp-product')) {
       this.form = this.querySelector('[data-wp-form]');
       this.addBtn = this.querySelector('[data-add]');
       this.track = this.querySelector('[data-track]');
-      this.querySelectorAll('.wp-pdp__option input[type="radio"]').forEach((input) => input.addEventListener('change', () => this.onOptionChange()));
+      this.querySelectorAll('.wp-pdp__option input[type="radio"], .wp-pdp__option [data-option-select]').forEach((input) => input.addEventListener('change', () => this.onOptionChange()));
       this.querySelectorAll('[data-thumb]').forEach((btn) => btn.addEventListener('click', () => this.goTo(Number(btn.dataset.thumb))));
       if (this.track) this.track.addEventListener('scroll', () => { window.clearTimeout(this._st); this._st = window.setTimeout(() => this.syncGallery(), 60); }, { passive: true });
       this.querySelectorAll('[data-qty]').forEach((btn) => btn.addEventListener('click', () => {
@@ -443,6 +543,8 @@ if (!customElements.get('wp-product')) {
     }
     selectedOptions() {
       return Array.from(this.querySelectorAll('.wp-pdp__option')).map((fs) => {
+        const select = fs.querySelector('[data-option-select]');
+        if (select) return select.value;
         const checked = fs.querySelector('input:checked');
         return checked ? checked.value : null;
       });
@@ -463,11 +565,20 @@ if (!customElements.get('wp-product')) {
     }
     updateAvailability() {
       const opts = this.selectedOptions();
+      const wrap = this.querySelector('.wp-pdp__options');
+      const soldOutText = wrap ? wrap.dataset.soldOutText || '' : '';
+      const hideSoldOut = wrap ? wrap.classList.contains('wp-pdp__options--soldout-hide') : false;
+      const isOk = (i, value) => this.variants.some((v) => v.available && v.options[i] === value && v.options.every((o, j) => j === i || opts[j] === null || o === opts[j]));
       this.querySelectorAll('.wp-pdp__option').forEach((fs, i) => {
         fs.querySelectorAll('input[type="radio"]').forEach((input) => {
-          const ok = this.variants.some((v) => v.available && v.options[i] === input.value && v.options.every((o, j) => j === i || opts[j] === null || o === opts[j]));
+          const ok = isOk(i, input.value);
           const label = input.nextElementSibling;
           if (label) label.classList.toggle('is-unavailable', !ok);
+        });
+        fs.querySelectorAll('[data-option-select] option').forEach((option) => {
+          const ok = isOk(i, option.value);
+          option.textContent = option.dataset.name + (!ok && soldOutText ? ' (' + soldOutText + ')' : '');
+          option.hidden = hideSoldOut && !ok && !option.selected;
         });
       });
     }
@@ -924,6 +1035,250 @@ if (!customElements.get('wp-product')) {
       "name": "Color and size",
       "limit": 1,
       "settings": [
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+          "type": "select",
+          "id": "color_style",
+          "label": "Color picker style",
+          "options": [
+            {
+              "value": "swatch",
+              "label": "Color swatches"
+            },
+            {
+              "value": "image",
+              "label": "Image swatches"
+            },
+            {
+              "value": "button",
+              "label": "Buttons"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            }
+          ],
+          "default": "swatch",
+          "info": "Color swatches use the Shopify swatch color for each value, or a Woolpower color matched from the name. Image swatches use the Shopify swatch image, or else the variant's image."
+        },
+        {
+          "type": "select",
+          "id": "swatch_shape",
+          "label": "Swatch shape",
+          "options": [
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "rounded",
+              "label": "Rounded square"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            }
+          ],
+          "default": "circle",
+          "visible_if": "{{ block.settings.color_style == 'swatch' or block.settings.color_style == 'image' }}"
+        },
+        {
+          "type": "range",
+          "id": "swatch_size",
+          "label": "Swatch size",
+          "min": 28,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 44,
+          "visible_if": "{{ block.settings.color_style == 'swatch' or block.settings.color_style == 'image' }}"
+        },
+        {
+          "type": "color",
+          "id": "swatch_selected_color",
+          "label": "Selected ring color",
+          "visible_if": "{{ block.settings.color_style == 'swatch' or block.settings.color_style == 'image' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_color_names",
+          "label": "Show color name under each swatch",
+          "default": false,
+          "visible_if": "{{ block.settings.color_style == 'swatch' or block.settings.color_style == 'image' }}"
+        },
+        {
+          "type": "header",
+          "content": "Size"
+        },
+        {
+          "type": "select",
+          "id": "size_style",
+          "label": "Size picker style",
+          "options": [
+            {
+              "value": "buttons",
+              "label": "Buttons"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            }
+          ],
+          "default": "buttons",
+          "info": "Also used for any other option, such as length."
+        },
+        {
+          "type": "select",
+          "id": "size_layout",
+          "label": "Button layout",
+          "options": [
+            {
+              "value": "grid",
+              "label": "Even grid"
+            },
+            {
+              "value": "inline",
+              "label": "Fit to text"
+            }
+          ],
+          "default": "grid",
+          "visible_if": "{{ block.settings.size_style == 'buttons' }}"
+        },
+        {
+          "type": "range",
+          "id": "size_columns",
+          "label": "Buttons per row on desktop",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 6,
+          "visible_if": "{{ block.settings.size_style == 'buttons' and block.settings.size_layout == 'grid' }}"
+        },
+        {
+          "type": "range",
+          "id": "size_columns_mobile",
+          "label": "Buttons per row on mobile",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 3,
+          "visible_if": "{{ block.settings.size_style == 'buttons' and block.settings.size_layout == 'grid' }}"
+        },
+        {
+          "type": "range",
+          "id": "size_button_height",
+          "label": "Button and dropdown height",
+          "min": 32,
+          "max": 64,
+          "step": 2,
+          "unit": "px",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "size_button_radius",
+          "label": "Corner radius",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "size_font_size",
+          "label": "Text size",
+          "min": 11,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "paragraph",
+          "content": "Leave a color empty to use the Woolpower default. These colors also apply to color buttons and dropdowns."
+        },
+        {
+          "type": "color",
+          "id": "size_bg",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "size_text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "size_border",
+          "label": "Border"
+        },
+        {
+          "type": "color",
+          "id": "size_selected_bg",
+          "label": "Selected background"
+        },
+        {
+          "type": "color",
+          "id": "size_selected_text",
+          "label": "Selected text"
+        },
+        {
+          "type": "header",
+          "content": "Sold out"
+        },
+        {
+          "type": "select",
+          "id": "sold_out_style",
+          "label": "Sold-out options",
+          "options": [
+            {
+              "value": "strike",
+              "label": "Crossed out"
+            },
+            {
+              "value": "fade",
+              "label": "Faded"
+            },
+            {
+              "value": "hide",
+              "label": "Hidden"
+            }
+          ],
+          "default": "strike",
+          "info": "An option counts as sold out when no variant with the other current choices is in stock."
+        },
+        {
+          "type": "text",
+          "id": "sold_out_text",
+          "label": "Sold-out label in dropdowns",
+          "default": "Sold out"
+        },
+        {
+          "type": "header",
+          "content": "Option names"
+        },
+        {
+          "type": "text",
+          "id": "color_option_names",
+          "label": "Treat as color",
+          "default": "Color, Colour, Färg",
+          "info": "Option names, separated by commas."
+        },
+        {
+          "type": "text",
+          "id": "size_option_names",
+          "label": "Treat as size",
+          "default": "Size, Storlek",
+          "info": "The fit note and size guide link show under these options."
+        },
+        {
+          "type": "header",
+          "content": "Fit"
+        },
         {
           "type": "text",
           "id": "fit_note",
