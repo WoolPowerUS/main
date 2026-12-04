@@ -1533,6 +1533,14 @@
         "visible_if": "{{ settings.cart_type == 'drawer' }}"
       },
       {
+        "type": "checkbox",
+        "id": "cart_drawer_overlay",
+        "label": "t:settings.cart_drawer_overlay",
+        "info": "t:info.cart_drawer_overlay",
+        "default": true,
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
         "type": "header",
         "content": "t:content.cart_features"
       },
