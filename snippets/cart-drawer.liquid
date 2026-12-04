@@ -43,6 +43,9 @@
   <theme-drawer
     id="cart-drawer"
     data-skip-node-update
+    {% if settings.cart_drawer_overlay %}
+      overlay
+    {% endif %}
     {% if settings.close_cart_drawer_on_outside_click %}
       close-on-outside-click
     {% endif %}
