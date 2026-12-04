@@ -812,6 +812,8 @@
     "auto_open_cart_drawer": "\"Add to cart\" auto-opens drawer",
     "close_cart_drawer_on_outside_click": "Close drawer when clicking outside it",
     "cart_drawer_overlay": "Open drawer over the page on desktop",
+    "cart_drawer_overlay_opacity": "Page overlay darkness",
+    "cart_drawer_speed": "Drawer slide speed",
     // Text case setting for typography (uppercase/lowercase)
     "case": "Case",
     "checkout_buttons": "Accelerated checkout buttons",

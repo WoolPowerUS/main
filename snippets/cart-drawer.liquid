@@ -53,6 +53,7 @@
     <dialog
       ref="panel"
       class="theme-drawer__dialog color-custom-drawer"
+      style="--theme-drawer-animation-speed: {{ settings.cart_drawer_speed | default: 400 }}ms; --theme-drawer-backdrop-opacity: {{ settings.cart_drawer_overlay_opacity | default: 40 | divided_by: 100.0 }};"
       aria-labelledby="cart-drawer-heading"
       cart-summary-sticky="true"
     >

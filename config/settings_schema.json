@@ -1541,6 +1541,28 @@
         "visible_if": "{{ settings.cart_type == 'drawer' }}"
       },
       {
+        "type": "range",
+        "id": "cart_drawer_overlay_opacity",
+        "label": "t:settings.cart_drawer_overlay_opacity",
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "unit": "%",
+        "default": 40,
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
+        "type": "range",
+        "id": "cart_drawer_speed",
+        "label": "t:settings.cart_drawer_speed",
+        "min": 100,
+        "max": 1000,
+        "step": 50,
+        "unit": "ms",
+        "default": 400,
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
         "type": "header",
         "content": "t:content.cart_features"
       },

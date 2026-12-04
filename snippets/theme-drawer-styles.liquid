@@ -50,15 +50,15 @@
   }
 
   .theme-drawer__dialog--opening {
-    animation: drawer-slide-in var(--animation-speed) var(--animation-timing-fade-in);
+    animation: drawer-slide-in var(--theme-drawer-animation-speed, var(--animation-speed)) var(--animation-timing-fade-in);
   }
 
   .theme-drawer__dialog--opening-inline-start {
-    animation: drawer-slide-in-inline-start var(--animation-speed) var(--animation-timing-fade-in);
+    animation: drawer-slide-in-inline-start var(--theme-drawer-animation-speed, var(--animation-speed)) var(--animation-timing-fade-in);
   }
 
   .theme-drawer__dialog--closing {
-    animation: drawer-slide-out var(--animation-speed) var(--animation-timing-fade-out) forwards;
+    animation: drawer-slide-out var(--theme-drawer-animation-speed, var(--animation-speed)) var(--animation-timing-fade-out) forwards;
   }
 
   .theme-drawer__dialog-instant {
@@ -84,7 +84,8 @@
   }
 
   .theme-drawer__dialog::backdrop {
-    background: rgb(var(--backdrop-color-rgb) / var(--backdrop-opacity));
+    /* Some drawer color schemes leave the shadow color unset; fall back to black. */
+    background: rgb(var(--backdrop-color-rgb, 0 0 0) / var(--theme-drawer-backdrop-opacity, var(--backdrop-opacity)));
   }
 
   /* Exclude open drawers from the page navigation cross-fade so they
