@@ -300,6 +300,7 @@
         "temp_3": "Deep cold",
         "default_temp": "2",
         "result_label": "Your layer",
+        "link_to_matches": true,
         "background_color": "",
         "style_heading_color": "",
         "style_text_color": "",
