@@ -1,0 +1,1584 @@
+{% comment %}
+  Section contract.
+  A layering quiz: shoppers answer who it is for, how hard they move, how cold it gets and
+  which layers they need, then get one product per layer (base top, bottoms, mid layer,
+  socks, hat) picked from the store's tags and Material and Activity Level metafields.
+  Each pick can be swapped for the next best match, given a color and size, and added to
+  the cart on its own or all together through the shared Woolpower cart helper.
+  @example
+  <!-- Add "WP Layer quiz" to any page. Each Layer group block is one slot in the results. -->
+{% endcomment %}
+{%- liquid
+  assign ss = section.settings
+  assign source = ss.collection
+  if source == blank
+    assign source = collections.all
+  endif
+  assign color_names = ss.color_option_names | default: 'Color, Colour, Färg' | downcase
+  assign size_names = ss.size_option_names | default: 'Size, Storlek' | downcase
+  assign step_total = 3
+  if ss.show_who
+    assign step_total = step_total | plus: 1
+  endif
+  assign group_count = 0
+  for block in section.blocks
+    if block.type == 'group'
+      assign group_count = group_count | plus: 1
+    endif
+  endfor
+-%}
+<div class="wp wp-quiz wp--case-{{ ss.style_heading_case }} wp--align-{{ ss.style_align }} wp--width-{{ ss.style_width }} wp--size-{{ ss.style_heading_size }} wp--btn-{{ ss.style_button_look }} wp--btn-{{ ss.style_button_shape }} wp--btn-{{ ss.style_button_size }} wp--btn-case-{{ ss.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ ss.background_color }}; --wp-pt: {{ ss.padding_top }}px; --wp-pb: {{ ss.padding_bottom }}px; --wp-radius: {{ ss.style_radius }}px;{%- if ss.style_heading_color != blank %} --wp-heading-user: {{ ss.style_heading_color }};{%- endif -%}{%- if ss.style_text_color != blank %} --wp-text: {{ ss.style_text_color }}; --wp-text-user: {{ ss.style_text_color }};{%- endif -%}{%- if ss.style_accent_color != blank %} --wp-cta: {{ ss.style_accent_color }};{%- endif -%}{%- if ss.style_button_text_color != blank %} --wp-cta-text: {{ ss.style_button_text_color }};{%- endif -%}{%- if ss.style_card_color != blank %} --wp-card: {{ ss.style_card_color }}; --wp-card-user: {{ ss.style_card_color }};{%- endif -%}">
+  <wp-layer-quiz class="wp__inner" data-section="{{ section.id }}">
+    <div class="wp-quiz__head">
+      {%- if ss.eyebrow != blank -%}<span class="wp-eyebrow" style="color: var(--wp-forest)">{{ ss.eyebrow }}</span>{%- endif -%}
+      {%- if ss.heading != blank -%}<h2 class="wp-h2 wp-h2--lg">{{ ss.heading }}</h2>{%- endif -%}
+      {%- if ss.text != blank -%}<p class="wp-quiz__intro">{{ ss.text }}</p>{%- endif -%}
+    </div>
+
+    <div class="wp-quiz__card" data-quiz>
+      <div class="wp-quiz__progress" data-progress hidden>
+        <span class="wp-quiz__progress-text" data-progress-text></span>
+        <span class="wp-quiz__bar"><span class="wp-quiz__bar-fill" data-progress-fill></span></span>
+      </div>
+
+      {%- if ss.show_who -%}
+        <fieldset class="wp-quiz__step" data-step="who" hidden>
+          <legend class="wp-quiz__q" tabindex="-1">{{ ss.q_who }}</legend>
+          <div class="wp-quiz__opts">
+            {%- for i in (1..3) -%}
+              {%- capture key -%}who_{{ i }}{%- endcapture -%}
+              {%- capture mkey -%}who_{{ i }}_match{%- endcapture -%}
+              {%- if ss[key] != blank -%}
+                <button type="button" class="wp-quiz__opt" data-q="who" data-v="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+                  <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+
+      <fieldset class="wp-quiz__step" data-step="act" hidden>
+        <legend class="wp-quiz__q" tabindex="-1">{{ ss.q_act }}</legend>
+        <div class="wp-quiz__opts">
+          {%- for i in (1..3) -%}
+            {%- capture key -%}act_{{ i }}{%- endcapture -%}
+            {%- capture hkey -%}act_{{ i }}_hint{%- endcapture -%}
+            {%- capture mkey -%}act_{{ i }}_match{%- endcapture -%}
+            {%- if ss[key] != blank -%}
+              <button type="button" class="wp-quiz__opt" data-q="act" data-v="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+                <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
+                {%- if ss[hkey] != blank -%}<span class="wp-quiz__opt-hint">{{ ss[hkey] }}</span>{%- endif -%}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </fieldset>
+
+      <fieldset class="wp-quiz__step" data-step="temp" hidden>
+        <legend class="wp-quiz__q" tabindex="-1">{{ ss.q_temp }}</legend>
+        <div class="wp-quiz__opts">
+          {%- for i in (1..3) -%}
+            {%- capture key -%}temp_{{ i }}{%- endcapture -%}
+            {%- capture hkey -%}temp_{{ i }}_hint{%- endcapture -%}
+            {%- capture mkey -%}temp_{{ i }}_match{%- endcapture -%}
+            {%- if ss[key] != blank -%}
+              <button type="button" class="wp-quiz__opt" data-q="temp" data-v="{{ i }}" data-rank="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+                <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
+                {%- if ss[hkey] != blank -%}<span class="wp-quiz__opt-hint">{{ ss[hkey] }}</span>{%- endif -%}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </fieldset>
+
+      <fieldset class="wp-quiz__step" data-step="need" hidden>
+        <legend class="wp-quiz__q" tabindex="-1">{{ ss.q_need }}</legend>
+        {%- if ss.q_need_hint != blank -%}<p class="wp-quiz__hint">{{ ss.q_need_hint }}</p>{%- endif -%}
+        <div class="wp-quiz__opts wp-quiz__opts--multi">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'group' -%}
+              <label class="wp-quiz__need" data-need="{{ block.id }}">
+                <input type="checkbox" value="{{ block.id }}" {% if block.settings.preselect %}checked{% endif %}>
+                <span>{{ block.settings.title }}</span>
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </fieldset>
+
+      <div class="wp-quiz__nav" data-nav hidden>
+        <button type="button" class="wp-link wp-quiz__back" data-back>{{ ss.back_label }}</button>
+        <button type="button" class="wp-btn wp-btn--primary" data-show>{{ ss.show_label }}</button>
+      </div>
+
+      <div class="wp-quiz__recap" data-recap hidden>
+        <div>
+          <span class="wp-eyebrow">{{ ss.recap_label }}</span>
+          <p class="wp-quiz__recap-text" data-recap-text></p>
+        </div>
+        <button type="button" class="wp-btn wp-btn--outline" data-restart>{{ ss.restart_label }}</button>
+      </div>
+
+      <noscript>
+        <p class="wp-quiz__fallback"><a class="wp-btn wp-btn--primary" href="{{ source.url }}">{{ ss.fallback_label }}</a></p>
+      </noscript>
+    </div>
+
+    <div class="wp-quiz__results" data-results tabindex="-1" hidden>
+      <div class="wp-quiz__results-head">
+        {%- if ss.results_heading != blank -%}<h3 class="wp-h2">{{ ss.results_heading }}</h3>{%- endif -%}
+        {%- if ss.results_text != blank -%}<p>{{ ss.results_text }}</p>{%- endif -%}
+      </div>
+      <ol class="wp-quiz__list" data-list></ol>
+      <p class="wp-quiz__empty" data-empty hidden>{{ ss.empty_message }}</p>
+      <div class="wp-quiz__bar-bottom" data-bar>
+        <div class="wp-quiz__summary">
+          <span data-summary-count></span>
+          {%- if ss.show_total -%}<strong class="wp-quiz__total" data-summary-total></strong>{%- endif -%}
+        </div>
+        <div class="wp-quiz__actions">
+          {%- if ss.show_add_selected -%}
+            <button type="button" class="wp-btn wp-btn--outline" data-add-selected>{{ ss.add_selected_label }}</button>
+          {%- endif -%}
+          <button type="button" class="wp-btn wp-btn--primary" data-add-all>{{ ss.add_all_label }}</button>
+        </div>
+        <p class="wp-quiz__status" data-status role="status" hidden></p>
+      </div>
+    </div>
+    <p class="wp-visually-hidden" data-announce aria-live="polite"></p>
+
+    <template data-slot-template>
+      <li class="wp-quiz__slot is-included">
+        <input type="checkbox" class="wp-quiz__check" data-pick checked>
+        <label class="wp-quiz__pick"><span class="wp-visually-hidden">{{ ss.include_label }} <span data-pick-name></span></span></label>
+        <span class="wp-quiz__group" data-group-title></span>
+        <a class="wp-quiz__product" data-link>
+          <span class="wp-media wp-quiz__img" data-img></span>
+          <span class="wp-quiz__text">
+            <strong data-title></strong>
+            <span class="wp-quiz__note" data-note></span>
+            <span class="wp-quiz__price" data-price></span>
+          </span>
+        </a>
+        <div class="wp-quiz__swap" data-swap>
+          <button type="button" class="wp-quiz__arrow" data-prev aria-label="{{ ss.prev_label | escape }}"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <span data-swap-text></span>
+          <button type="button" class="wp-quiz__arrow" data-next aria-label="{{ ss.next_label | escape }}"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+        <div class="wp-quiz__opts-wrap" data-options></div>
+        <p class="wp-quiz__msg" data-msg role="status" hidden></p>
+      </li>
+    </template>
+
+    {%- comment -%} Product data for the matcher. Facets are tags, type, Material and Activity Level. {%- endcomment -%}
+    <script type="application/json" data-products>
+      [
+      {%- assign seen = ',' -%}
+      {%- assign n = 0 -%}
+      {%- paginate source.products by 250 -%}
+        {%- for p in source.products -%}
+          {%- assign hkey = ',' | append: p.handle | append: ',' -%}
+          {%- unless seen contains hkey -%}
+            {%- assign seen = seen | append: p.handle | append: ',' -%}
+            {%- if n > 0 -%},{%- endif -%}
+            {%- assign n = n | plus: 1 -%}
+            {%- render 'wp-quiz-product', p: p, color_names: color_names -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' and block.settings.collection != blank -%}
+          {%- for p in block.settings.collection.products limit: 50 -%}
+            {%- assign hkey = ',' | append: p.handle | append: ',' -%}
+            {%- unless seen contains hkey -%}
+              {%- assign seen = seen | append: p.handle | append: ',' -%}
+              {%- if n > 0 -%},{%- endif -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- render 'wp-quiz-product', p: p, color_names: color_names -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      ]
+    </script>
+    <script type="application/json" data-groups>
+      [
+      {%- assign first_group = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}
+          {%- unless first_group -%},{%- endunless -%}
+          {%- assign first_group = false -%}
+          {"id": {{ block.id | json }}, "title": {{ block.settings.title | json }}, "note": {{ block.settings.note | json }}, "match": {{ block.settings.match | json }}, "temps": [{% if block.settings.show_temp_1 %}"1",{% endif %}{% if block.settings.show_temp_2 %}"2",{% endif %}{% if block.settings.show_temp_3 %}"3",{% endif %}""], "handles": {% if block.settings.collection != blank %}{{ block.settings.collection.products | map: 'handle' | json }}{% else %}null{% endif %}}
+        {%- endif -%}
+      {%- endfor -%}
+      ]
+    </script>
+    <script type="application/json" data-settings>{"steps": {{ step_total }}, "groupCount": {{ group_count }}, "colorNames": {{ color_names | json }}, "sizeNames": {{ size_names | json }}, "requireSize": {{ ss.require_size | json }}, "moneyFormat": {{ shop.money_format | json }}, "cartUrl": {{ routes.cart_url | json }}, "stepText": {{ ss.step_label | json }}, "swapText": {{ ss.swap_label | json }}, "countOne": {{ ss.count_one_label | json }}, "countMany": {{ ss.count_many_label | json }}, "countNone": {{ ss.count_none_label | json }}, "pickSize": {{ ss.pick_size_message | json }}, "unavailable": {{ ss.unavailable_message | json }}, "nothing": {{ ss.nothing_selected_message | json }}, "added": {{ ss.added_message | json }}, "viewCart": {{ ss.view_cart_label | json }}, "loadError": {{ ss.load_error_message | json }}, "announce": {{ ss.results_announce | json }}}</script>
+  </wp-layer-quiz>
+</div>
+
+{% stylesheet %}
+wp-layer-quiz { display: block; }
+.wp-quiz__head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.wp--align-center .wp-quiz__head { align-items: center; text-align: center; }
+.wp-quiz__intro { margin: 0; max-width: 60ch; font-size: 15px; }
+.wp-quiz__card { display: flex; flex-direction: column; gap: 24px; padding: 40px; border-radius: var(--wp-radius); background: var(--wp-card); }
+.wp-quiz__progress { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp-forest); }
+.wp-quiz__progress[hidden] { display: none; }
+.wp-quiz__bar { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--wp-line-soft); overflow: hidden; }
+.wp-quiz__bar-fill { position: absolute; inset: 0; background: var(--wp-forest); transform-origin: left center; transform: scaleX(var(--wp-quiz-p, 0)); transition: transform 0.3s ease; }
+.wp-quiz__step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp-quiz__step[hidden] { display: none; }
+.wp-quiz__q { padding: 0; margin-bottom: 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 800; line-height: 1.2; color: var(--wp-ink); outline: none; }
+.wp-quiz__hint { margin: -8px 0 16px; font-size: 14px; }
+.wp-quiz__opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.wp-quiz__opt { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: 76px; padding: 16px 20px; border-radius: calc(var(--wp-radius) * 0.75); border: 2px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); font: inherit; text-align: start; cursor: pointer; transition: border-color 0.15s, background-color 0.15s, color 0.15s; }
+.wp-quiz__opt:hover { border-color: var(--wp-ink); }
+.wp-quiz__opt[aria-pressed="true"] { border-color: var(--wp-ink); background: var(--wp-ink); color: #FFFFFF; }
+.wp-quiz__opt:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 3px; }
+.wp-quiz__opt-label { font-size: 16px; font-weight: 800; }
+.wp-quiz__opt-hint { font-size: 13px; color: var(--wp-text); }
+.wp-quiz__opt[aria-pressed="true"] .wp-quiz__opt-hint { color: rgba(255, 255, 255, 0.8); }
+.wp-quiz__opts--multi { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.wp-quiz__need { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 16px; border-radius: calc(var(--wp-radius) * 0.75); border: 2px solid var(--wp-line); font-size: 15px; font-weight: 700; color: var(--wp-ink); cursor: pointer; }
+.wp-quiz__need[hidden] { display: none; }
+.wp-quiz__need input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--wp-ink); }
+.wp-quiz__need:has(input:checked) { border-color: var(--wp-ink); }
+.wp-quiz__need:has(input:focus-visible) { outline: 2px solid var(--wp-ink); outline-offset: 3px; }
+.wp-quiz__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.wp-quiz__nav[hidden], .wp-quiz__nav [hidden] { display: none; }
+.wp-quiz__back { padding: 8px 0; border: 0; background: none; font-family: inherit; text-decoration: underline; cursor: pointer; }
+.wp-quiz__back:only-child { margin-inline-end: auto; }
+.wp-quiz__recap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.wp-quiz__recap[hidden] { display: none; }
+.wp-quiz__recap-text { margin: 4px 0 0; font-size: 18px; font-weight: 800; color: var(--wp-ink); }
+.wp-quiz__fallback { margin: 0; }
+
+/* Results */
+.wp-quiz__results { margin-top: 24px; outline: none; }
+.wp-quiz__results[hidden] { display: none; }
+.wp-quiz__results-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.wp-quiz__results-head p { margin: 0; }
+.wp-quiz__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(var(--wp-quiz-cols, 3), minmax(0, 1fr)); }
+@media (max-width: 1199px) { .wp-quiz__list { grid-template-columns: repeat(min(var(--wp-quiz-cols, 3), 3), minmax(0, 1fr)); } }
+@media (max-width: 989px) { .wp-quiz__list { grid-template-columns: repeat(min(var(--wp-quiz-cols, 2), 2), minmax(0, 1fr)); } }
+@media (max-width: 599px) { .wp-quiz__list { grid-template-columns: minmax(0, 1fr); } }
+.wp-quiz__slot { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--wp-radius); background: var(--wp-card); border: 2px solid transparent; transition: border-color 0.15s; }
+.wp-quiz__slot:has(.wp-quiz__check:checked) { border-color: var(--wp-ink); }
+.wp-quiz__slot:not(:has(.wp-quiz__check:checked)) :is(.wp-quiz__product, .wp-quiz__opts-wrap) { opacity: 0.55; }
+.wp-quiz__group { padding: 14px 52px 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp-forest); }
+.wp-quiz__product { display: flex; align-items: center; gap: 16px; padding: 12px 14px; color: var(--wp-text); text-decoration: none; }
+.wp-quiz__product:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: -2px; }
+.wp-quiz__img { flex: none; width: 96px; height: 120px; border-radius: 8px; }
+.wp-quiz__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; }
+.wp-quiz__text strong { font-size: 15px; color: var(--wp-ink); overflow-wrap: anywhere; }
+.wp-quiz__price { font-size: 14px; font-weight: 700; color: var(--wp-ink); }
+.wp-quiz__swap { display: flex; align-items: center; gap: 8px; padding: 0 14px 12px; font-size: 12px; font-weight: 700; color: var(--wp-text); }
+.wp-quiz__swap[hidden] { display: none; }
+.wp-quiz__arrow { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); cursor: pointer; }
+.wp-quiz__arrow:hover { border-color: var(--wp-ink); }
+.wp-quiz__arrow:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+
+/* Include tick box */
+.wp-quiz__check { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wp-quiz__pick { position: absolute; top: 12px; right: 12px; z-index: 1; width: 28px; height: 28px; border-radius: 6px; border: 2px solid var(--wp-line); background: var(--wp-card); cursor: pointer; display: grid; place-items: center; }
+.wp-quiz__pick::after { content: ""; width: 7px; height: 13px; border: solid transparent; border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); }
+.wp-quiz__check:checked + .wp-quiz__pick { background: var(--wp-ink); border-color: var(--wp-ink); }
+.wp-quiz__check:checked + .wp-quiz__pick::after { border-color: #FFFFFF; }
+.wp-quiz__check:focus-visible + .wp-quiz__pick { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+
+/* Color and size */
+.wp-quiz__opts-wrap { display: grid; gap: 10px; padding: 0 14px 14px; margin-top: auto; }
+.wp-quiz__opts-wrap:empty { display: none; }
+.wp-quiz__opt-set[hidden] { display: none; }
+.wp-quiz__opt-set { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp-quiz__opt-set legend { padding: 0; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--wp-ink); }
+.wp-quiz__opt-set legend span { font-weight: 400; color: var(--wp-text); }
+.wp-quiz__values { display: flex; flex-wrap: wrap; gap: 6px; }
+.wp-quiz__chip { display: flex; align-items: center; justify-content: center; min-width: 40px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+.wp-quiz__radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wp-quiz__radio:checked + .wp-quiz__chip { background: var(--wp-ink); border-color: var(--wp-ink); color: #FFFFFF; }
+.wp-quiz__radio:focus-visible + :is(.wp-quiz__chip, .wp-quiz__swatch) { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+.wp-quiz__chip.is-unavailable { opacity: 0.45; text-decoration: line-through; }
+.wp-quiz__swatch { display: block; cursor: pointer; }
+.wp-quiz__swatch-fill { display: block; width: 26px; height: 26px; margin: 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); outline: 2px solid transparent; outline-offset: 3px; }
+.wp-quiz__radio:checked + .wp-quiz__swatch .wp-quiz__swatch-fill { outline-color: var(--wp-ink); }
+.wp-quiz__swatch.is-unavailable { opacity: 0.45; }
+.wp-quiz__slot.needs-choice .wp-quiz__opt-set[data-size] .wp-quiz__values { outline: 2px solid #B3261E; outline-offset: 3px; border-radius: 8px; }
+.wp-quiz__msg { margin: 0 14px 14px; font-size: 13px; font-weight: 700; color: #B3261E; }
+.wp-quiz__msg[hidden] { display: none; }
+.wp-quiz__empty { margin: 0; padding: 24px; border-radius: var(--wp-radius); background: var(--wp-card); font-size: 15px; }
+.wp-quiz__empty[hidden] { display: none; }
+
+/* Bottom bar */
+.wp-quiz__bar-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; padding: 16px 20px; border-radius: var(--wp-radius); background: var(--wp-card); }
+.wp-quiz__bar-bottom[hidden] { display: none; }
+.wp-quiz__summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
+.wp-quiz__total { font-size: 18px; color: var(--wp-ink); }
+.wp-quiz__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.wp-quiz__actions .wp-btn[hidden] { display: none; }
+.wp-quiz__actions .wp-btn[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
+.wp-quiz__status { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--wp-ink); }
+.wp-quiz__status[hidden] { display: none; }
+.wp-quiz__status.is-error { color: #B3261E; font-weight: 700; }
+.wp-quiz__status .wp-link { margin-inline-start: 8px; }
+@media (prefers-reduced-motion: reduce) { .wp-quiz__bar-fill { transition: none; } }
+@media (max-width: 749px) {
+  .wp-quiz__card { padding: 24px 18px; }
+  .wp-quiz__opts { grid-template-columns: 1fr; }
+  .wp-quiz__opts--multi { grid-template-columns: 1fr 1fr; }
+  .wp-quiz__nav .wp-btn { flex: 1 1 100%; }
+  .wp-quiz__bar-bottom { flex-direction: column; align-items: stretch; }
+  .wp-quiz__actions { flex-direction: column; }
+  .wp-quiz__actions .wp-btn { width: 100%; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+if (!customElements.get('wp-layer-quiz')) {
+  customElements.define('wp-layer-quiz', class extends HTMLElement {
+    connectedCallback() {
+      const read = (sel, fallback) => {
+        const el = this.querySelector(sel);
+        try { return el ? JSON.parse(el.textContent) : fallback; } catch (e) { return fallback; }
+      };
+      this.settings = read('[data-settings]', {});
+      this.products = read('[data-products]', []).map((p) => ({ ...p, facets: (p.f || []).filter(Boolean).map((f) => String(f).toLowerCase().trim()) }));
+      this.groups = read('[data-groups]', []);
+      this.cache = new Map();
+      this.slots = [];
+      this.answers = { who: '', act: '', temp: '', rank: '', labels: {} };
+      this.steps = [...this.querySelectorAll('[data-step]')];
+      this.stepIndex = 0;
+      this.abort = new AbortController();
+      const opts = { signal: this.abort.signal };
+
+      // All activity values across the options, so products tagged for another intensity can be told from untagged ones.
+      this.allAct = [...this.querySelectorAll('[data-q="act"]')].flatMap((b) => this.split(b.dataset.v));
+      this.allWho = [...this.querySelectorAll('[data-q="who"]')].flatMap((b) => this.split(b.dataset.v));
+
+      this.addEventListener('click', (e) => {
+        const t = e.target instanceof Element ? e.target : null;
+        if (!t) return;
+        const opt = t.closest('[data-q]');
+        if (opt) return this.choose(opt);
+        if (t.closest('[data-back]')) return this.go(this.stepIndex - 1);
+        if (t.closest('[data-show]')) return this.showResults(true);
+        if (t.closest('[data-restart]')) return this.restart();
+        if (t.closest('[data-add-all]')) return this.addAll(t.closest('[data-add-all]'));
+        if (t.closest('[data-add-selected]')) return this.add(this.slots.filter((s) => s.check.checked), t.closest('[data-add-selected]'));
+      }, opts);
+
+      document.addEventListener('shopify:block:select', (e) => {
+        if (!this.contains(e.target)) return;
+        this.previewAnswers();
+        this.showResults(false);
+      }, opts);
+
+      if (window.Shopify && window.Shopify.designMode) {
+        // In the theme editor, show sample results so the layer groups can be seen and styled.
+        this.previewAnswers();
+        this.showResults(false);
+      } else {
+        this.go(0);
+      }
+    }
+    disconnectedCallback() {
+      this.abort?.abort();
+    }
+    split(value) {
+      return String(value || '').split(',').map((v) => v.trim().toLowerCase()).filter(Boolean);
+    }
+    previewAnswers() {
+      this.steps.forEach((step) => {
+        const btn = step.querySelector('[data-q]');
+        if (btn && !step.querySelector('[data-q][aria-pressed="true"]')) this.record(btn);
+      });
+    }
+    record(btn) {
+      const q = btn.dataset.q;
+      btn.closest('[data-step]').querySelectorAll('[data-q]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      this.answers[q] = btn.dataset.v || '';
+      this.answers.labels[q] = btn.dataset.label;
+      if (q === 'temp') this.answers.rank = btn.dataset.rank || '';
+    }
+    choose(btn) {
+      this.record(btn);
+      this.go(this.stepIndex + 1);
+    }
+    go(index) {
+      const i = Math.max(0, Math.min(index, this.steps.length - 1));
+      this.stepIndex = i;
+      this.querySelector('[data-recap]').hidden = true;
+      this.querySelector('[data-results]').hidden = true;
+      this.steps.forEach((s, n) => { s.hidden = n !== i; });
+      const step = this.steps[i];
+      if (step.dataset.step === 'need') this.filterNeeds();
+      const progress = this.querySelector('[data-progress]');
+      progress.hidden = false;
+      this.querySelector('[data-progress-text]').textContent = (this.settings.stepText || 'Step [step] of [count]').replace('[step]', i + 1).replace('[count]', this.steps.length);
+      progress.style.setProperty('--wp-quiz-p', String((i + 1) / this.steps.length));
+      const nav = this.querySelector('[data-nav]');
+      nav.hidden = i === 0 && step.dataset.step !== 'need';
+      nav.querySelector('[data-back]').hidden = i === 0;
+      nav.querySelector('[data-show]').hidden = step.dataset.step !== 'need';
+      if (this.started) step.querySelector('legend')?.focus({ preventScroll: false });
+      this.started = true;
+    }
+    filterNeeds() {
+      // Hide layers that the chosen temperature leaves out, such as a mid layer when it is only cool.
+      this.querySelectorAll('[data-need]').forEach((label) => {
+        const g = this.groups.find((x) => x.id === label.dataset.need);
+        label.hidden = !!(g && this.answers.temp && !g.temps.includes(this.answers.temp));
+      });
+    }
+    restart() {
+      this.querySelectorAll('[data-q]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      this.answers = { who: '', act: '', temp: '', rank: '', labels: {} };
+      this.go(0);
+      this.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* Matching */
+    candidates(group) {
+      const a = this.answers;
+      const who = this.split(a.who);
+      const act = this.split(a.act);
+      const rank = this.split(a.rank);
+      const terms = this.split(group.match);
+      let pool;
+      if (Array.isArray(group.handles)) {
+        pool = group.handles.map((h) => this.products.find((p) => p.h === h)).filter(Boolean);
+      } else {
+        pool = this.products.filter((p) => {
+          const title = p.t.toLowerCase();
+          return terms.some((t) => p.facets.includes(t) || title.includes(t));
+        });
+      }
+      pool = pool.filter((p) => p.a);
+      // Who: a product tagged for the other choice is left out; untagged products suit everyone.
+      if (who.length) {
+        pool = pool.filter((p) => who.some((w) => p.facets.includes(w)) || !this.allWho.some((w) => p.facets.includes(w)));
+      }
+      const scored = pool.map((p, order) => {
+        let actScore = 1;
+        if (act.length) {
+          if (act.some((v) => p.facets.includes(v))) actScore = 2;
+          else if (this.allAct.some((v) => p.facets.includes(v))) actScore = 0;
+        }
+        let matScore = 0;
+        rank.forEach((m, idx) => { if (p.facets.includes(m)) matScore = Math.max(matScore, rank.length - idx); });
+        return { p, actScore, matScore, order };
+      });
+      // Products made for another intensity only come in when nothing else fits.
+      const fits = scored.filter((s) => s.actScore > 0);
+      const list = fits.length ? fits : scored;
+      list.sort((x, y) => (y.matScore - x.matScore) || (y.actScore - x.actScore) || (x.order - y.order));
+      return list.map((s) => s.p);
+    }
+    showResults(focus) {
+      const temp = this.answers.temp;
+      const picked = new Set([...this.querySelectorAll('[data-need] input')].filter((i) => i.checked && !i.closest('[data-need]').hidden).map((i) => i.value));
+      const list = this.querySelector('[data-list]');
+      list.textContent = '';
+      this.slots = [];
+      const tpl = this.querySelector('[data-slot-template]');
+      this.groups.forEach((group, gi) => {
+        if (temp && !group.temps.includes(temp)) return;
+        if (!picked.has(group.id)) return;
+        const items = this.candidates(group);
+        if (!items.length) return;
+        const el = tpl.content.firstElementChild.cloneNode(true);
+        const slot = { el, group, items, index: 0, id: `${this.dataset.section}-q${gi}`, check: el.querySelector('[data-pick]') };
+        slot.check.id = `${slot.id}-pick`;
+        el.querySelector('.wp-quiz__pick').htmlFor = slot.check.id;
+        el.querySelector('[data-group-title]').textContent = group.title;
+        el.querySelector('[data-prev]').addEventListener('click', () => this.swap(slot, -1));
+        el.querySelector('[data-next]').addEventListener('click', () => this.swap(slot, 1));
+        el.addEventListener('change', (e) => {
+          if (e.target !== slot.check && !slot.check.checked) slot.check.checked = true;
+          if (e.target !== slot.check) this.update(slot);
+          this.summarize();
+        });
+        list.append(el);
+        this.slots.push(slot);
+        this.render(slot);
+      });
+      list.style.setProperty('--wp-quiz-cols', String(this.slots.length <= 4 ? Math.max(this.slots.length, 1) : 3));
+      this.querySelector('[data-empty]').hidden = this.slots.length > 0;
+      this.querySelector('[data-bar]').hidden = this.slots.length === 0;
+      this.steps.forEach((s) => { s.hidden = true; });
+      this.querySelector('[data-nav]').hidden = true;
+      this.querySelector('[data-progress]').hidden = true;
+      const recap = this.querySelector('[data-recap]');
+      recap.hidden = false;
+      const l = this.answers.labels;
+      this.querySelector('[data-recap-text]').textContent = [l.who, l.act, l.temp].filter(Boolean).join(' · ');
+      const results = this.querySelector('[data-results]');
+      results.hidden = false;
+      this.querySelector('[data-status]').hidden = true;
+      this.querySelector('[data-announce]').textContent = (this.settings.announce || '').replace('[count]', this.slots.length);
+      this.summarize();
+      if (focus) {
+        results.focus({ preventScroll: true });
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    swap(slot, dir) {
+      slot.index = (slot.index + dir + slot.items.length) % slot.items.length;
+      this.render(slot);
+    }
+    async render(slot) {
+      const p = slot.items[slot.index];
+      const el = slot.el;
+      slot.product = p;
+      slot.data = null;
+      slot.current = null;
+      el.dataset.handle = p.h;
+      el.querySelector('[data-pick-name]').textContent = p.t;
+      el.querySelector('[data-title]').textContent = p.t;
+      const note = el.querySelector('[data-note]');
+      note.textContent = [slot.group.note, p.m].filter(Boolean).join(' · ');
+      note.hidden = !note.textContent;
+      el.querySelector('[data-link]').href = p.u;
+      el.querySelector('[data-price]').textContent = this.money(p.p);
+      const img = el.querySelector('[data-img]');
+      img.textContent = '';
+      if (p.i) {
+        const im = document.createElement('img');
+        im.src = p.i; im.alt = ''; im.loading = 'lazy'; im.width = 400; im.height = 500;
+        img.append(im);
+        slot.img = im;
+      } else {
+        slot.img = null;
+      }
+      const swap = el.querySelector('[data-swap]');
+      swap.hidden = slot.items.length < 2;
+      el.querySelector('[data-swap-text]').textContent = (this.settings.swapText || '[n] of [count]').replace('[n]', slot.index + 1).replace('[count]', slot.items.length);
+      this.flag(slot, '');
+      const wrap = el.querySelector('[data-options]');
+      wrap.textContent = '';
+      this.summarize();
+      try {
+        const data = await this.load(p);
+        if (slot.product !== p) return;
+        slot.data = data;
+        this.buildOptions(slot);
+        this.update(slot, true);
+        this.summarize();
+      } catch (err) {
+        if (slot.product === p) this.flag(slot, this.settings.loadError);
+      }
+    }
+    async load(p) {
+      if (!this.cache.has(p.h)) {
+        const url = new URL(`${p.u.split('?')[0]}.js`, window.location.origin);
+        this.cache.set(p.h, fetch(url, { headers: { Accept: 'application/json' } }).then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json();
+        }));
+      }
+      try {
+        return await this.cache.get(p.h);
+      } catch (err) {
+        this.cache.delete(p.h);
+        throw err;
+      }
+    }
+    buildOptions(slot) {
+      const s = this.settings;
+      const colorNames = this.split(s.colorNames);
+      const sizeNames = this.split(s.sizeNames);
+      const wrap = slot.el.querySelector('[data-options]');
+      const data = slot.data;
+      const first = data.variants.find((v) => v.available) || data.variants[0];
+      if (!data.options || (data.options.length === 1 && data.variants.length === 1)) return;
+      data.options.forEach((option, idx) => {
+        const name = typeof option === 'string' ? option : option.name;
+        const values = Array.isArray(option.values) ? option.values : [...new Set(data.variants.map((v) => v.options[idx]))];
+        const lname = String(name).toLowerCase().trim();
+        const isColor = colorNames.includes(lname);
+        const isSize = sizeNames.includes(lname) && values.length > 1;
+        // A single value, such as One size, needs no choice: keep it selected but out of sight.
+        const single = values.length === 1;
+        let preset = first ? first.options[idx] : values[0];
+        if (isSize && s.requireSize) preset = '';
+        const fs = document.createElement('fieldset');
+        fs.className = 'wp-quiz__opt-set';
+        fs.dataset.optionIndex = String(idx);
+        if (isSize) fs.dataset.size = '';
+        if (single) fs.hidden = true;
+        const legend = document.createElement('legend');
+        legend.append(`${name}: `);
+        const val = document.createElement('span');
+        val.dataset.optionLabel = '';
+        val.textContent = preset;
+        legend.append(val);
+        fs.append(legend);
+        const box = document.createElement('div');
+        box.className = 'wp-quiz__values';
+        values.forEach((value, vi) => {
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.className = 'wp-quiz__radio';
+          input.id = `${slot.id}-${idx}-${vi}`;
+          input.name = `${slot.id}-${idx}`;
+          input.value = value;
+          input.checked = value === preset;
+          const label = document.createElement('label');
+          label.htmlFor = input.id;
+          if (isColor) {
+            label.className = 'wp-quiz__swatch';
+            label.title = value;
+            const fill = document.createElement('span');
+            fill.className = 'wp-quiz__swatch-fill';
+            fill.style.background = (slot.product.c && slot.product.c[value]) || '#9AA0A2';
+            const sr = document.createElement('span');
+            sr.className = 'wp-visually-hidden';
+            sr.textContent = value;
+            label.append(fill, sr);
+          } else {
+            label.className = 'wp-quiz__chip';
+            label.textContent = value;
+          }
+          box.append(input, label);
+        });
+        fs.append(box);
+        wrap.append(fs);
+      });
+    }
+    selected(slot) {
+      return [...slot.el.querySelectorAll('[data-option-index]')].map((fs) => {
+        const r = fs.querySelector('input[type="radio"]:checked');
+        return r ? r.value : '';
+      });
+    }
+    update(slot, initial) {
+      if (!slot.data) return;
+      const variants = slot.data.variants;
+      const opts = this.selected(slot);
+      slot.el.querySelectorAll('[data-option-index]').forEach((fs) => {
+        const idx = Number(fs.dataset.optionIndex);
+        const label = fs.querySelector('[data-option-label]');
+        if (label) label.textContent = opts[idx];
+        fs.querySelectorAll('input[type="radio"]').forEach((input) => {
+          const ok = variants.some((v) => v.available && v.options[idx] === input.value && v.options.every((o, i) => i === idx || opts[i] === '' || o === opts[i]));
+          input.nextElementSibling?.classList.toggle('is-unavailable', !ok);
+        });
+      });
+      let v = null;
+      if (!opts.length) v = variants.find((x) => x.available) || variants[0];
+      else if (!opts.some((o) => o === '')) v = variants.find((x) => x.options.every((o, i) => o === opts[i])) || null;
+      slot.current = v;
+      if (v) slot.el.querySelector('[data-price]').textContent = this.money(v.price);
+      if (slot.img && v && v.featured_image && v.featured_image.src) {
+        const src = new URL(v.featured_image.src, window.location.origin);
+        src.searchParams.set('width', '400');
+        slot.img.src = src.toString();
+      }
+      if (!initial) this.flag(slot, '');
+    }
+    flag(slot, message) {
+      const msg = slot.el.querySelector('[data-msg]');
+      slot.el.classList.toggle('needs-choice', !!message);
+      if (msg) { msg.textContent = message || ''; msg.hidden = !message; }
+    }
+    summarize() {
+      const s = this.settings;
+      const picked = this.slots.filter((x) => x.check.checked);
+      const n = picked.length;
+      const countEl = this.querySelector('[data-summary-count]');
+      const totalEl = this.querySelector('[data-summary-total]');
+      if (countEl) countEl.textContent = (n === 0 ? s.countNone : n === 1 ? s.countOne : s.countMany || '').replace('[count]', n);
+      if (totalEl) {
+        const total = picked.reduce((sum, x) => sum + (x.current ? x.current.price : x.product ? x.product.p : 0), 0);
+        totalEl.textContent = n ? this.money(total) : '';
+      }
+      const btn = this.querySelector('[data-add-selected]');
+      if (btn) {
+        btn.disabled = n === 0;
+        btn.hidden = n === this.slots.length;
+      }
+    }
+    addAll(btn) {
+      this.slots.forEach((x) => { x.check.checked = true; });
+      this.summarize();
+      this.add(this.slots, btn);
+    }
+    async add(list, btn) {
+      const s = this.settings;
+      const status = this.querySelector('[data-status]');
+      status.hidden = true;
+      if (!list.length) { this.say(s.nothing, true); return; }
+      let firstBad = null;
+      const lines = [];
+      list.forEach((slot) => {
+        const v = slot.current;
+        if (!slot.data) {
+          this.flag(slot, s.loadError);
+          firstBad = firstBad || slot;
+        } else if (!v) {
+          const opts = this.selected(slot);
+          const missing = [...slot.el.querySelectorAll('[data-option-index]')].find((fs) => !opts[Number(fs.dataset.optionIndex)]);
+          const name = missing ? missing.querySelector('legend').firstChild.textContent.replace(':', '').trim().toLowerCase() : '';
+          this.flag(slot, (s.pickSize || '').replace('[option]', name));
+          firstBad = firstBad || slot;
+        } else if (!v.available) {
+          this.flag(slot, s.unavailable);
+          firstBad = firstBad || slot;
+        } else {
+          this.flag(slot, '');
+          lines.push({ id: v.id, quantity: 1 });
+        }
+      });
+      if (firstBad) {
+        firstBad.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focusable = firstBad.el.querySelector('[data-size] input, .wp-quiz__opts-wrap input');
+        if (focusable) focusable.focus({ preventScroll: true });
+        return;
+      }
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        // Shared add: announces the standard cart event so the cart drawer refreshes and opens.
+        const { addToCart, hasCartDrawer } = await import('@theme/wp-cart');
+        await addToCart(lines, btn);
+        this.say((s.added || '').replace('[count]', lines.length), false, !hasCartDrawer());
+      } catch (err) {
+        this.say(err.message, true);
+      } finally {
+        btn.removeAttribute('aria-busy');
+      }
+    }
+    say(text, isError, withLink) {
+      const status = this.querySelector('[data-status]');
+      status.textContent = '';
+      const strong = document.createElement(isError ? 'span' : 'strong');
+      strong.textContent = text;
+      status.append(strong);
+      if (withLink) {
+        const a = document.createElement('a');
+        a.href = this.settings.cartUrl || '/cart'; a.className = 'wp-link'; a.textContent = this.settings.viewCart;
+        status.append(a);
+      }
+      status.classList.toggle('is-error', !!isError);
+      status.hidden = false;
+    }
+    money(cents) {
+      const fmt = this.settings.moneyFormat || '${{amount}}';
+      const fix = (n, d, t, dec) => {
+        const parts = (n / 100).toFixed(d).split('.');
+        return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, t) + (parts[1] ? dec + parts[1] : '');
+      };
+      return fmt.replace(/\{\{\s*(\w+)\s*\}\}/, (_, key) => {
+        switch (key) {
+          case 'amount_no_decimals': return fix(cents, 0, ',', '.');
+          case 'amount_with_comma_separator': return fix(cents, 2, '.', ',');
+          case 'amount_no_decimals_with_comma_separator': return fix(cents, 0, '.', ',');
+          case 'amount_with_apostrophe_separator': return fix(cents, 2, "'", '.');
+          default: return fix(cents, 2, ',', '.');
+        }
+      }).replace(/<[^>]*>/g, '');
+    }
+  });
+}
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "WP Layer quiz",
+  "class": "wp-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Layer finder"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build your layering system"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Answer four quick questions and we'll put together the layers that suit how you move and how cold it gets."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Products to pick from",
+      "info": "Leave empty to pick from all products. A layer group can use its own collection instead."
+    },
+    {
+      "type": "header",
+      "content": "Question: who is it for"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_who",
+      "label": "Ask who it is for",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "q_who",
+      "label": "Question",
+      "default": "Who are you shopping for?",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "text",
+      "id": "who_1",
+      "label": "Option 1",
+      "default": "Men",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "text",
+      "id": "who_1_match",
+      "label": "Option 1 matches tags",
+      "default": "Men",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "text",
+      "id": "who_2",
+      "label": "Option 2",
+      "default": "Women",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "text",
+      "id": "who_2_match",
+      "label": "Option 2 matches tags",
+      "default": "Women",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "text",
+      "id": "who_3",
+      "label": "Option 3",
+      "default": "Show me both",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "text",
+      "id": "who_3_match",
+      "label": "Option 3 matches tags",
+      "default": "",
+      "info": "Leave empty to show products for everyone.",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Products tagged for one option are left out of the others. Products tagged for none suit everyone."
+    },
+    {
+      "type": "header",
+      "content": "Question: activity"
+    },
+    {
+      "type": "text",
+      "id": "q_act",
+      "label": "Question",
+      "default": "What will you be doing?"
+    },
+    {
+      "type": "text",
+      "id": "act_1",
+      "label": "Option 1",
+      "default": "Moving hard"
+    },
+    {
+      "type": "text",
+      "id": "act_1_hint",
+      "label": "Option 1 examples",
+      "default": "Running, ski touring, cross-country skiing"
+    },
+    {
+      "type": "text",
+      "id": "act_1_match",
+      "label": "Option 1 matches Activity Level",
+      "default": "High intensity",
+      "info": "Matches the Activity Level metafield or a tag. Separate values with commas."
+    },
+    {
+      "type": "text",
+      "id": "act_2",
+      "label": "Option 2",
+      "default": "On and off the move"
+    },
+    {
+      "type": "text",
+      "id": "act_2_hint",
+      "label": "Option 2 examples",
+      "default": "Hiking, everyday outdoors, work"
+    },
+    {
+      "type": "text",
+      "id": "act_2_match",
+      "label": "Option 2 matches Activity Level",
+      "default": "Medium intensity"
+    },
+    {
+      "type": "text",
+      "id": "act_3",
+      "label": "Option 3",
+      "default": "Mostly still"
+    },
+    {
+      "type": "text",
+      "id": "act_3_hint",
+      "label": "Option 3 examples",
+      "default": "Hunting, ice fishing, watching from the stands"
+    },
+    {
+      "type": "text",
+      "id": "act_3_match",
+      "label": "Option 3 matches Activity Level",
+      "default": "Low intensity"
+    },
+    {
+      "type": "header",
+      "content": "Question: temperature"
+    },
+    {
+      "type": "text",
+      "id": "q_temp",
+      "label": "Question",
+      "default": "How cold does it get?"
+    },
+    {
+      "type": "text",
+      "id": "temp_1",
+      "label": "Option 1",
+      "default": "Cool"
+    },
+    {
+      "type": "text",
+      "id": "temp_1_hint",
+      "label": "Option 1 detail",
+      "default": "Above 32°F"
+    },
+    {
+      "type": "text",
+      "id": "temp_1_match",
+      "label": "Option 1 best materials, in order",
+      "default": "Woolpower LITE, Liner, Ullfrotté 200",
+      "info": "Materials earlier in the list are suggested first. Separate with commas."
+    },
+    {
+      "type": "text",
+      "id": "temp_2",
+      "label": "Option 2",
+      "default": "Cold"
+    },
+    {
+      "type": "text",
+      "id": "temp_2_hint",
+      "label": "Option 2 detail",
+      "default": "0 to 32°F"
+    },
+    {
+      "type": "text",
+      "id": "temp_2_match",
+      "label": "Option 2 best materials, in order",
+      "default": "Ullfrotté 200, Ullfrotté 400, Woolpower LITE, Liner"
+    },
+    {
+      "type": "text",
+      "id": "temp_3",
+      "label": "Option 3",
+      "default": "Deep cold"
+    },
+    {
+      "type": "text",
+      "id": "temp_3_hint",
+      "label": "Option 3 detail",
+      "default": "Below 0°F"
+    },
+    {
+      "type": "text",
+      "id": "temp_3_match",
+      "label": "Option 3 best materials, in order",
+      "default": "Ullfrotté 800, Ullfrotté 400, Ullfrotté 200, Woolpower LITE, Liner"
+    },
+    {
+      "type": "header",
+      "content": "Question: layers"
+    },
+    {
+      "type": "text",
+      "id": "q_need",
+      "label": "Question",
+      "default": "Which layers do you need?"
+    },
+    {
+      "type": "text",
+      "id": "q_need_hint",
+      "label": "Hint",
+      "default": "Untick anything you already have."
+    },
+    {
+      "type": "paragraph",
+      "content": "Each Layer group block adds a choice here and a slot in the results."
+    },
+    {
+      "type": "header",
+      "content": "Results"
+    },
+    {
+      "type": "text",
+      "id": "results_heading",
+      "label": "Heading",
+      "default": "Your layering system"
+    },
+    {
+      "type": "text",
+      "id": "results_text",
+      "label": "Text",
+      "default": "Our pick for each layer. Use the arrows to see other options that fit."
+    },
+    {
+      "type": "text",
+      "id": "recap_label",
+      "label": "Answers label",
+      "default": "Your answers"
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "No matches message",
+      "default": "We couldn't find layers for those answers. Try different answers or browse all products."
+    },
+    {
+      "type": "text",
+      "id": "results_announce",
+      "label": "Screen reader message",
+      "default": "[count] layers suggested for you."
+    },
+    {
+      "type": "header",
+      "content": "Quiz wording"
+    },
+    {
+      "type": "text",
+      "id": "step_label",
+      "label": "Progress",
+      "default": "Step [step] of [count]"
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Back button",
+      "default": "Back"
+    },
+    {
+      "type": "text",
+      "id": "show_label",
+      "label": "Show results button",
+      "default": "Show my layers"
+    },
+    {
+      "type": "text",
+      "id": "restart_label",
+      "label": "Start over button",
+      "default": "Change answers"
+    },
+    {
+      "type": "text",
+      "id": "swap_label",
+      "label": "Other options",
+      "default": "[n] of [count]"
+    },
+    {
+      "type": "text",
+      "id": "prev_label",
+      "label": "Previous option label for screen readers",
+      "default": "Previous option"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "Next option label for screen readers",
+      "default": "Next option"
+    },
+    {
+      "type": "text",
+      "id": "fallback_label",
+      "label": "Link shown when scripts are off",
+      "default": "Shop all layers"
+    },
+    {
+      "type": "header",
+      "content": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "add_all_label",
+      "label": "Add all button",
+      "default": "Add all to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_selected",
+      "label": "Show Add selected button",
+      "default": true,
+      "info": "Shows once a shopper unticks a layer."
+    },
+    {
+      "type": "text",
+      "id": "add_selected_label",
+      "label": "Add selected button",
+      "default": "Add selected to cart",
+      "visible_if": "{{ section.settings.show_add_selected }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_total",
+      "label": "Show total price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "require_size",
+      "label": "Make shoppers pick a size",
+      "default": true,
+      "info": "When off, the first size in stock is chosen to start."
+    },
+    {
+      "type": "text",
+      "id": "color_option_names",
+      "label": "Option names that count as color",
+      "default": "Color, Colour, Färg"
+    },
+    {
+      "type": "text",
+      "id": "size_option_names",
+      "label": "Option names that count as size",
+      "default": "Size, Storlek"
+    },
+    {
+      "type": "paragraph",
+      "content": "[count] is replaced by the number of layers, and [option] by the option name, such as size."
+    },
+    {
+      "type": "text",
+      "id": "count_none_label",
+      "label": "Nothing ticked",
+      "default": "Tick the layers you want"
+    },
+    {
+      "type": "text",
+      "id": "count_one_label",
+      "label": "One layer ticked",
+      "default": "1 layer selected"
+    },
+    {
+      "type": "text",
+      "id": "count_many_label",
+      "label": "Several layers ticked",
+      "default": "[count] layers selected"
+    },
+    {
+      "type": "text",
+      "id": "pick_size_message",
+      "label": "Option missing message",
+      "default": "Choose a [option]"
+    },
+    {
+      "type": "text",
+      "id": "unavailable_message",
+      "label": "Sold out choice message",
+      "default": "Sold out in this choice"
+    },
+    {
+      "type": "text",
+      "id": "nothing_selected_message",
+      "label": "Nothing ticked message",
+      "default": "Tick at least one layer to add."
+    },
+    {
+      "type": "text",
+      "id": "added_message",
+      "label": "Added message",
+      "default": "Added [count] items to your cart."
+    },
+    {
+      "type": "text",
+      "id": "view_cart_label",
+      "label": "View cart link",
+      "default": "View cart"
+    },
+    {
+      "type": "text",
+      "id": "load_error_message",
+      "label": "Product failed to load message",
+      "default": "This product didn't load. Try the arrows or refresh the page."
+    },
+    {
+      "type": "text",
+      "id": "include_label",
+      "label": "Tick box label for screen readers",
+      "default": "Include"
+    },
+    {
+      "type": "header",
+      "content": "Look"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a color empty to use the Woolpower default."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "style_heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color",
+      "id": "style_text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "style_accent_color",
+      "label": "Button and accent color"
+    },
+    {
+      "type": "color",
+      "id": "style_button_text_color",
+      "label": "Button text color"
+    },
+    {
+      "type": "color",
+      "id": "style_card_color",
+      "label": "Card and tile color"
+    },
+    {
+      "type": "select",
+      "id": "style_heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "xlarge",
+          "label": "Extra large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "style_heading_case",
+      "label": "Heading letters",
+      "options": [
+        {
+          "value": "upper",
+          "label": "ALL CAPS"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        }
+      ],
+      "default": "upper"
+    },
+    {
+      "type": "select",
+      "id": "style_align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "style_radius",
+      "label": "Corner rounding",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "style_width",
+      "label": "Width",
+      "options": [
+        {
+          "value": "contained",
+          "label": "Contained"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "contained"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "select",
+      "id": "style_button_look",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "default",
+          "label": "As set on each button"
+        },
+        {
+          "value": "filled",
+          "label": "Filled with accent color"
+        },
+        {
+          "value": "outline",
+          "label": "Outline in accent color"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "style_button_shape",
+      "label": "Button shape",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Pill"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "select",
+      "id": "style_button_size",
+      "label": "Button size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "style_button_case",
+      "label": "Button letters",
+      "options": [
+        {
+          "value": "upper",
+          "label": "ALL CAPS"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        }
+      ],
+      "default": "upper"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Layer group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Layer name",
+          "default": "Next to skin: top"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Short note",
+          "default": "Moves moisture, keeps you dry"
+        },
+        {
+          "type": "text",
+          "id": "match",
+          "label": "Products that fit",
+          "default": "Shirts",
+          "info": "Product types, tags or words in the product title, separated by commas."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Or pick from a collection",
+          "info": "When set, only this collection's products are used for this layer."
+        },
+        {
+          "type": "paragraph",
+          "content": "Show this layer when it is:"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_temp_1",
+          "label": "Temperature option 1",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_temp_2",
+          "label": "Temperature option 2",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_temp_3",
+          "label": "Temperature option 3",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "preselect",
+          "label": "Ticked in the layers question",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "WP Layer quiz",
+      "blocks": [
+        {
+          "type": "group",
+          "settings": {
+            "title": "Next to skin: top",
+            "note": "Moves moisture, keeps you dry",
+            "match": "Shirts",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "title": "Next to skin: bottoms",
+            "note": "Warm legs without the bulk",
+            "match": "Long Johns",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "title": "Mid layer",
+            "note": "Traps warmth when you stop",
+            "match": "Jackets & Vests",
+            "show_temp_1": false,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "title": "Socks",
+            "note": "Warm, dry feet",
+            "match": "Socks",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "title": "Hat and neck",
+            "note": "Keeps the heat in",
+            "match": "Headwear, Balaclava, Tube",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

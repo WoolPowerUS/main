@@ -1,0 +1,39 @@
+{%- doc -%}
+  Outputs one product as a JSON object for the layer quiz matcher: its handle, title, link,
+  image, price and the facets the quiz matches on (tags, product type, Material and
+  Activity Level metafields), plus a hex color for each color option value.
+
+  @param {product} p - The product
+  @param {string} color_names - Lowercase, comma-separated option names that count as color
+
+  @example
+  {% render 'wp-quiz-product', p: product, color_names: 'color, colour' %}
+{%- enddoc -%}
+{"h": {{ p.handle | json }}, "t": {{ p.title | json }}, "u": {{ p.url | json }}, "a": {{ p.available | json }}, "p": {{ p.price | json }},
+"i": {% if p.featured_image %}{{ p.featured_image | image_url: width: 400 | json }}{% else %}null{% endif %},
+"f": [{%- for tag in p.tags -%}{{ tag | json }},{%- endfor -%}{{ p.type | json }}
+{%- assign mat = p.metafields.custom.material.value -%}
+{%- if mat != blank -%},{{ mat | json }}{%- endif -%}
+{%- assign act = p.metafields.custom.activity_level.value -%}
+{%- if act != blank -%}{%- for a in act -%},{{ a | json }}{%- endfor -%}{%- endif -%}],
+"m": {% if mat != blank %}{{ mat | json }}{% else %}null{% endif %},
+"c": {
+{%- assign first_color = true -%}
+{%- for option in p.options_with_values -%}
+  {%- assign oname = option.name | downcase | strip -%}
+  {%- assign is_color = false -%}
+  {%- assign cnames = color_names | split: ',' -%}
+  {%- for n in cnames -%}
+    {%- assign n = n | strip -%}
+    {%- if oname == n -%}{%- assign is_color = true -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if is_color -%}
+    {%- for value in option.values -%}
+      {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
+      {%- unless first_color -%},{%- endunless -%}
+      {%- assign first_color = false -%}
+      {{ value | json }}: {{ hex | strip | json }}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+}}
