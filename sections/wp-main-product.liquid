@@ -643,18 +643,29 @@ if (!customElements.get('wp-product')) {
       const status = this.querySelector('[data-status]');
       if (btn) btn.setAttribute('aria-busy', 'true');
       try {
-        const res = await fetch(this.settings.addUrl || '/cart/add.js', { method: 'POST', headers: { Accept: 'application/json' }, body: formData });
-        const data = await res.json();
-        if (!res.ok || data.status) throw new Error(data.description || data.message || 'Could not add to cart');
+        const line = { id: formData.get('id'), quantity: Number(formData.get('quantity')) || 1 };
+        const properties = {};
+        for (const [key, value] of formData.entries()) {
+          const match = key.match(/^properties\[(.+)\]$/);
+          if (match && typeof value === 'string' && value !== '') properties[match[1]] = value;
+        }
+        if (Object.keys(properties).length) line.properties = properties;
+        // Shared add: announces the standard cart event so the cart drawer refreshes and opens.
+        const { addToCart, hasCartDrawer } = await import('@theme/wp-cart');
+        const data = await addToCart([line], btn || this);
+        const added = (data.items && data.items[0]) || data;
         if (status) {
           status.classList.remove('is-error');
           status.innerHTML = '';
           const msg = document.createElement('span');
           msg.innerHTML = '<strong>Added to cart.</strong> ';
-          msg.append(document.createTextNode(data.variant_title || data.product_title || ''));
-          const link = document.createElement('a');
-          link.href = this.settings.cartUrl || '/cart'; link.className = 'wp-link'; link.textContent = 'View cart';
-          status.append(msg, link);
+          msg.append(document.createTextNode(added.variant_title || added.product_title || ''));
+          status.append(msg);
+          if (!hasCartDrawer()) {
+            const link = document.createElement('a');
+            link.href = this.settings.cartUrl || '/cart'; link.className = 'wp-link'; link.textContent = 'View cart';
+            status.append(' ', link);
+          }
           status.hidden = false;
         }
         if (!sourceBtn && this.addBtn) {
@@ -662,19 +673,11 @@ if (!customElements.get('wp-product')) {
           this.addBtn.textContent = 'Added ✓';
           window.setTimeout(() => { this.addBtn.classList.remove('is-added'); this.setVariant(this.currentVariant(), true); }, 2500);
         }
-        this.refreshCartCount();
       } catch (err) {
         if (status) { status.classList.add('is-error'); status.textContent = err.message; status.hidden = false; }
       } finally {
         if (btn) btn.removeAttribute('aria-busy');
       }
-    }
-    async refreshCartCount() {
-      try {
-        const cart = await (await fetch(this.settings.cartJs || '/cart.js', { headers: { Accept: 'application/json' } })).json();
-        document.querySelectorAll('cart-icon').forEach((icon) => { if (typeof icon.renderCartBubble === 'function') icon.renderCartBubble(cart.item_count); });
-        document.dispatchEvent(new CustomEvent('wp:cart-updated', { detail: { cart } }));
-      } catch (e) { /* the cart count updates on the next page load */ }
     }
   });
 }
