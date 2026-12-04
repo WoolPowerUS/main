@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "quiz": {
+      "type": "wp-layer-quiz",
+      "blocks": {
+        "base_top": {
+          "type": "group",
+          "settings": {
+            "title": "Next to skin: top",
+            "note": "Moves moisture, keeps you dry",
+            "match": "Shirts",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "base_bottoms": {
+          "type": "group",
+          "settings": {
+            "title": "Next to skin: bottoms",
+            "note": "Warm legs without the bulk",
+            "match": "Long Johns",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "mid_layer": {
+          "type": "group",
+          "settings": {
+            "title": "Mid layer",
+            "note": "Traps warmth when you stop",
+            "match": "Jackets & Vests",
+            "show_temp_1": false,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "socks": {
+          "type": "group",
+          "settings": {
+            "title": "Socks",
+            "note": "Warm, dry feet",
+            "match": "Socks",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "hat": {
+          "type": "group",
+          "settings": {
+            "title": "Hat and neck",
+            "note": "Keeps the heat in",
+            "match": "Headwear, Balaclava, Tube",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        }
+      },
+      "block_order": [
+        "base_top",
+        "base_bottoms",
+        "mid_layer",
+        "socks",
+        "hat"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}
