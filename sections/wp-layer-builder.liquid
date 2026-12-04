@@ -1,10 +1,25 @@
-<div class="wp wp-layers wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
-  <div class="wp__inner">
+{%- liquid
+  assign ss = section.settings
+  assign shop_enabled = ss.enable_cart
+  assign color_names = ss.color_option_names | default: 'Color, Colour, Färg' | downcase | split: ','
+  assign size_names = ss.size_option_names | default: 'Size, Storlek' | downcase | split: ','
+  assign product_count = 0
+  for block in section.blocks
+    if block.settings.product != blank
+      assign product_count = product_count | plus: 1
+    endif
+  endfor
+  if product_count == 0
+    assign shop_enabled = false
+  endif
+-%}
+<div class="wp wp-layers wp--case-{{ ss.style_heading_case }} wp--align-{{ ss.style_align }} wp--width-{{ ss.style_width }} wp--size-{{ ss.style_heading_size }} wp--btn-{{ ss.style_button_look }} wp--btn-{{ ss.style_button_shape }} wp--btn-{{ ss.style_button_size }} wp--btn-case-{{ ss.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ ss.background_color }}; --wp-pt: {{ ss.padding_top }}px; --wp-pb: {{ ss.padding_bottom }}px; --wp-radius: {{ ss.style_radius }}px;{%- if ss.style_heading_color != blank %} --wp-heading-user: {{ ss.style_heading_color }};{%- endif -%}{%- if ss.style_text_color != blank %} --wp-text: {{ ss.style_text_color }}; --wp-text-user: {{ ss.style_text_color }};{%- endif -%}{%- if ss.style_accent_color != blank %} --wp-cta: {{ ss.style_accent_color }};{%- endif -%}{%- if ss.style_button_text_color != blank %} --wp-cta-text: {{ ss.style_button_text_color }};{%- endif -%}{%- if ss.style_card_color != blank %} --wp-card: {{ ss.style_card_color }}; --wp-card-user: {{ ss.style_card_color }};{%- endif -%}">
+  <wp-layer-kit class="wp__inner">
     <div style="margin-bottom: 24px">
-      {%- if section.settings.heading != blank -%}<h2 class="wp-h2">{{ section.settings.heading }}</h2>{%- endif -%}
-      {%- if section.settings.text != blank -%}<p style="margin: 6px 0 0">{{ section.settings.text }}</p>{%- endif -%}
+      {%- if ss.heading != blank -%}<h2 class="wp-h2">{{ ss.heading }}</h2>{%- endif -%}
+      {%- if ss.text != blank -%}<p style="margin: 6px 0 0">{{ ss.text }}</p>{%- endif -%}
     </div>
-    <ol class="wp-layers__list">
+    <ol class="wp-layers__list{% if shop_enabled %} wp-layers__list--shop{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign p = block.settings.product
@@ -12,10 +27,20 @@
           if product and p != blank and p.id == product.id
             assign current = true
           endif
+          assign v0 = p.selected_or_first_available_variant
+          assign item_id = section.id | append: '-' | append: block.id
+          assign can_shop = false
+          if shop_enabled and p != blank and p.available
+            assign can_shop = true
+          endif
         -%}
-        <li class="wp-layers__item{% if current %} is-current{% endif %}" {{ block.shopify_attributes }}>
+        <li class="wp-layers__item{% if current %} is-current{% endif %}{% if can_shop %} is-shoppable{% endif %}" {{ block.shopify_attributes }}{% if can_shop %} data-layer data-title="{{ p.title | escape }}"{% endif %}>
+          {%- if can_shop -%}
+            <input type="checkbox" class="wp-layers__check" id="{{ item_id }}-pick" data-pick {% if block.settings.preselect %}checked{% endif %}>
+            <label for="{{ item_id }}-pick" class="wp-layers__pick"><span class="wp-visually-hidden">{{ ss.include_label | default: 'Include' }} {{ p.title | escape }}</span></label>
+          {%- endif -%}
           <a href="{{ p.url | default: '#' }}" class="wp-layers__link" {% if current %}aria-current="page"{% endif %}>
-            <span class="wp-media wp-layers__img">
+            <span class="wp-media wp-layers__img" data-img>
               {%- if p.featured_media -%}
                 {{ p.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}
               {%- else -%}
@@ -24,28 +49,346 @@
             </span>
             <span class="wp-layers__text">
               <span class="wp-layers__step">{{ block.settings.step }}</span>
-              <strong>{% if current %}{{ section.settings.current_prefix }} {% endif %}{{ p.title | default: 'Choose a product' }}</strong>
+              <strong>{% if current %}{{ ss.current_prefix }} {% endif %}{{ p.title | default: 'Choose a product' }}</strong>
               {%- if block.settings.note != blank -%}<span>{{ block.settings.note }}</span>{%- endif -%}
-              {%- if p != blank -%}<span class="wp-layers__price">{{ p.price | money }}</span>{%- endif -%}
+              {%- if p != blank -%}<span class="wp-layers__price" data-price>{{ v0.price | default: p.price | money }}</span>{%- endif -%}
             </span>
           </a>
+          {%- if p != blank and shop_enabled and p.available == false -%}
+            <p class="wp-layers__soldout">{{ ss.sold_out_label }}</p>
+          {%- endif -%}
+          {%- if can_shop -%}
+            {%- unless p.has_only_default_variant -%}
+              <div class="wp-layers__opts">
+                {%- for option in p.options_with_values -%}
+                  {%- liquid
+                    assign oname = option.name | downcase | strip
+                    assign is_color = false
+                    for n in color_names
+                      assign n = n | strip
+                      if oname == n
+                        assign is_color = true
+                      endif
+                    endfor
+                    assign is_size = false
+                    for n in size_names
+                      assign n = n | strip
+                      if oname == n
+                        assign is_size = true
+                      endif
+                    endfor
+                    if option.values.size == 1
+                      assign is_size = false
+                    endif
+                    assign preset = v0.options[forloop.index0]
+                    if is_size and ss.require_size
+                      unless current and p.selected_variant
+                        assign preset = ''
+                      endunless
+                    endif
+                    assign style = ss.size_style
+                    if is_color
+                      assign style = ss.color_style
+                    endif
+                  -%}
+                  <fieldset class="wp-layers__opt{% if is_color %} wp-layers__opt--color{% endif %}" data-option-index="{{ forloop.index0 }}"{% if is_size %} data-size{% endif %}>
+                    <legend>{{ option.name }}: <span data-option-label>{{ preset }}</span></legend>
+                    {%- if style == 'dropdown' -%}
+                      <div class="wp-layers__select-wrap">
+                        <select class="wp-layers__select" data-option-select aria-label="{{ option.name | escape }}">
+                          {%- if preset == '' -%}<option value="">{{ ss.choose_label | default: 'Choose' }}</option>{%- endif -%}
+                          {%- for value in option.values -%}
+                            <option value="{{ value | escape }}" {% if value == preset %}selected{% endif %}>{{ value }}</option>
+                          {%- endfor -%}
+                        </select>
+                      </div>
+                    {%- else -%}
+                      <div class="wp-layers__values">
+                        {%- for value in option.values -%}
+                          {%- capture input_id -%}{{ item_id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
+                          <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="{{ item_id }}-{{ option.position }}" value="{{ value | escape }}" {% if value == preset %}checked{% endif %}>
+                          {%- if is_color and style == 'swatch' -%}
+                            {%- liquid
+                              assign sw_image = nil
+                              if value.swatch.image and value.swatch.color == blank
+                                assign sw_image = value.swatch.image
+                              endif
+                            -%}
+                            {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
+                            <label for="{{ input_id }}" class="wp-layers__swatch" title="{{ value | escape }}">
+                              {%- if sw_image -%}
+                                <span class="wp-layers__swatch-fill">{{ sw_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', width: 40, height: 40 }}</span>
+                              {%- else -%}
+                                <span class="wp-layers__swatch-fill" style="background: {{ hex | strip }}"></span>
+                              {%- endif -%}
+                              <span class="wp-visually-hidden">{{ value }}</span>
+                            </label>
+                          {%- else -%}
+                            <label for="{{ input_id }}" class="wp-layers__chip">{{ value }}</label>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                  </fieldset>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+            <p class="wp-layers__msg" data-msg role="status" hidden></p>
+            <script type="application/json" data-variants>
+              [{%- for v in p.variants -%}{"id":{{ v.id }},"available":{{ v.available | json }},"price":{{ v.price }},"options":{{ v.options | json }},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 240 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+            </script>
+          {%- endif -%}
         </li>
       {%- endfor -%}
     </ol>
-  </div>
+
+    {%- if shop_enabled -%}
+      <div class="wp-layers__bar">
+        <div class="wp-layers__summary" aria-live="polite">
+          <span data-summary-count></span>
+          {%- if ss.show_total -%}<strong class="wp-layers__total" data-summary-total></strong>{%- endif -%}
+        </div>
+        <div class="wp-layers__actions">
+          {%- if ss.show_add_selected -%}
+            <button type="button" class="wp-btn wp-btn--outline" data-add-selected>{{ ss.add_selected_label }}</button>
+          {%- endif -%}
+          <button type="button" class="wp-btn wp-btn--primary" data-add-all>{{ ss.add_all_label }}</button>
+        </div>
+        <p class="wp-layers__status" data-status role="status" hidden></p>
+      </div>
+      <script type="application/json" data-settings>{"addUrl": {{ routes.cart_add_url | append: '.js' | json }}, "cartUrl": {{ routes.cart_url | json }}, "cartJs": {{ routes.cart_url | append: '.js' | json }}, "moneyFormat": {{ shop.money_format | json }}, "countOne": {{ ss.count_one_label | json }}, "countMany": {{ ss.count_many_label | json }}, "countNone": {{ ss.count_none_label | json }}, "pickSize": {{ ss.pick_size_message | json }}, "unavailable": {{ ss.unavailable_message | json }}, "nothing": {{ ss.nothing_selected_message | json }}, "added": {{ ss.added_message | json }}, "viewCart": {{ ss.view_cart_label | json }}}</script>
+    {%- endif -%}
+  </wp-layer-kit>
 </div>
 
 {% stylesheet %}
 .wp-layers__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.wp-layers__link { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: var(--wp-radius); background: var(--wp-card); border: 2px solid transparent; color: var(--wp-text); text-decoration: none; height: 100%; }
-.wp-layers__link:hover { border-color: var(--wp-line); }
-.wp-layers__item.is-current .wp-layers__link { border-color: var(--wp-ink); }
+.wp-layers__item { position: relative; display: flex; flex-direction: column; border-radius: var(--wp-radius); background: var(--wp-card); border: 2px solid transparent; transition: border-color 0.15s, opacity 0.15s; }
+.wp-layers__item:hover { border-color: var(--wp-line); }
+.wp-layers__item.is-current { border-color: var(--wp-ink); }
+.wp-layers__link { display: flex; align-items: center; gap: 16px; padding: 12px; color: var(--wp-text); text-decoration: none; }
+.wp-layers__list--shop .wp-layers__item.is-shoppable .wp-layers__link { padding-right: 52px; }
 .wp-layers__img { flex: none; width: 96px; height: 120px; border-radius: 8px; }
 .wp-layers__text { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .wp-layers__text strong { font-size: 15px; color: var(--wp-ink); }
 .wp-layers__step { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .wp-layers__price { font-size: 14px; font-weight: 700; color: var(--wp-ink); }
+.wp-layers__soldout { margin: 0 12px 12px; font-size: 13px; font-weight: 700; color: var(--wp-text); }
+
+/* Include checkbox */
+.wp-layers__check { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wp-layers__pick { position: absolute; top: 12px; right: 12px; z-index: 1; width: 28px; height: 28px; border-radius: 6px; border: 2px solid var(--wp-line); background: var(--wp-card); cursor: pointer; display: grid; place-items: center; }
+.wp-layers__pick::after { content: ""; width: 7px; height: 13px; border: solid transparent; border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); }
+.wp-layers__check:checked + .wp-layers__pick { background: var(--wp-ink); border-color: var(--wp-ink); }
+.wp-layers__check:checked + .wp-layers__pick::after { border-color: #FFFFFF; }
+.wp-layers__check:focus-visible + .wp-layers__pick { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+.wp-layers__item.is-shoppable:has(.wp-layers__check:checked) { border-color: var(--wp-ink); }
+.wp-layers__item.is-shoppable:not(:has(.wp-layers__check:checked)) .wp-layers__opts,
+.wp-layers__item.is-shoppable:not(:has(.wp-layers__check:checked)) .wp-layers__link { opacity: 0.55; }
+
+/* Options */
+.wp-layers__opts { display: grid; gap: 10px; padding: 0 12px 12px; margin-top: auto; }
+.wp-layers__opt { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp-layers__opt legend { padding: 0; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--wp-ink); }
+.wp-layers__opt legend span { font-weight: 400; color: var(--wp-text); }
+.wp-layers__values { display: flex; flex-wrap: wrap; gap: 6px; }
+.wp-layers__chip { display: flex; align-items: center; justify-content: center; min-width: 40px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+input:checked + .wp-layers__chip { background: var(--wp-ink); border-color: var(--wp-ink); color: #FFFFFF; }
+input:focus-visible + .wp-layers__chip, input:focus-visible + .wp-layers__swatch { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+.wp-layers__chip.is-unavailable { opacity: 0.45; text-decoration: line-through; }
+.wp-layers__swatch { position: relative; display: block; cursor: pointer; }
+.wp-layers__swatch-fill { display: block; width: 26px; height: 26px; margin: 4px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); outline: 2px solid transparent; outline-offset: 3px; }
+.wp-layers__swatch-fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
+input:checked + .wp-layers__swatch .wp-layers__swatch-fill { outline-color: var(--wp-ink); }
+.wp-layers__swatch.is-unavailable { opacity: 0.45; }
+.wp-layers__select-wrap { position: relative; }
+.wp-layers__select-wrap::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border: solid var(--wp-ink); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.wp-layers__select { width: 100%; min-height: 40px; padding: 0 36px 0 12px; border-radius: 8px; border: 1px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); font: inherit; font-size: 13px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.wp-layers__item.needs-choice .wp-layers__opt[data-size] .wp-layers__values,
+.wp-layers__item.needs-choice .wp-layers__opt[data-size] .wp-layers__select { outline: 2px solid #B3261E; outline-offset: 3px; border-radius: 8px; }
+.wp-layers__msg { margin: 0 12px 12px; font-size: 13px; font-weight: 700; color: #B3261E; }
+
+/* Bottom bar */
+.wp-layers__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; padding: 16px 20px; border-radius: var(--wp-radius); background: var(--wp-card); }
+.wp-layers__summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; color: var(--wp-text); }
+.wp-layers__total { font-size: 18px; color: var(--wp-ink); }
+.wp-layers__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.wp-layers__actions .wp-btn[hidden] { display: none; }
+.wp-layers__actions .wp-btn[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
+.wp-layers__status { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--wp-ink); }
+.wp-layers__status.is-error { color: #B3261E; font-weight: 700; }
+.wp-layers__status .wp-link { margin-left: 8px; }
+@media (max-width: 749px) {
+  .wp-layers__bar { flex-direction: column; align-items: stretch; }
+  .wp-layers__actions { flex-direction: column; }
+  .wp-layers__actions .wp-btn { width: 100%; }
+}
 {% endstylesheet %}
+
+{% javascript %}
+if (!customElements.get('wp-layer-kit')) {
+  customElements.define('wp-layer-kit', class extends HTMLElement {
+    connectedCallback() {
+      const s = this.querySelector('[data-settings]');
+      if (!s) return;
+      this.settings = JSON.parse(s.textContent);
+      this.items = [...this.querySelectorAll('[data-layer]')].map((el) => {
+        const item = { el, title: el.dataset.title, variants: JSON.parse(el.querySelector('[data-variants]').textContent), check: el.querySelector('[data-pick]') };
+        const img = el.querySelector('[data-img] img');
+        if (img) item.img = img;
+        el.addEventListener('change', (e) => {
+          if (e.target !== item.check && item.check && !item.check.checked) item.check.checked = true;
+          this.update(item);
+          this.summarize();
+        });
+        this.update(item, true);
+        return item;
+      });
+      this.querySelector('[data-add-all]')?.addEventListener('click', (e) => {
+        this.items.forEach((i) => { if (i.check) i.check.checked = true; });
+        this.summarize();
+        this.add(this.items, e.currentTarget);
+      });
+      this.querySelector('[data-add-selected]')?.addEventListener('click', (e) => {
+        this.add(this.items.filter((i) => !i.check || i.check.checked), e.currentTarget);
+      });
+      this.summarize();
+    }
+    selected(item) {
+      return [...item.el.querySelectorAll('[data-option-index]')].map((fs) => {
+        const sel = fs.querySelector('[data-option-select]');
+        if (sel) return sel.value;
+        const r = fs.querySelector('input[type="radio"]:checked');
+        return r ? r.value : '';
+      });
+    }
+    variant(item) {
+      const opts = this.selected(item);
+      if (opts.some((o) => o === '')) return null;
+      return item.variants.find((v) => v.options.every((o, i) => o === opts[i])) || null;
+    }
+    update(item, initial) {
+      const opts = this.selected(item);
+      item.el.querySelectorAll('[data-option-index]').forEach((fs) => {
+        const idx = Number(fs.dataset.optionIndex);
+        const label = fs.querySelector('[data-option-label]');
+        if (label) label.textContent = opts[idx];
+        fs.querySelectorAll('input[type="radio"]').forEach((input) => {
+          const ok = item.variants.some((v) => v.available && v.options[idx] === input.value && v.options.every((o, i) => i === idx || opts[i] === '' || o === opts[i]));
+          input.nextElementSibling?.classList.toggle('is-unavailable', !ok);
+        });
+      });
+      const v = this.variant(item) || (opts.length ? null : item.variants[0]);
+      item.current = v;
+      const price = item.el.querySelector('[data-price]');
+      if (price && v) price.textContent = this.money(v.price);
+      if (item.img && v && v.image) { item.img.srcset = ''; item.img.src = v.image; }
+      if (!initial) this.flag(item, '');
+    }
+    flag(item, message) {
+      const msg = item.el.querySelector('[data-msg]');
+      item.el.classList.toggle('needs-choice', !!message);
+      if (msg) { msg.textContent = message; msg.hidden = !message; }
+    }
+    summarize() {
+      const picked = this.items.filter((i) => !i.check || i.check.checked);
+      const s = this.settings;
+      const countEl = this.querySelector('[data-summary-count]');
+      const totalEl = this.querySelector('[data-summary-total]');
+      const n = picked.length;
+      if (countEl) countEl.textContent = (n === 0 ? s.countNone : n === 1 ? s.countOne : s.countMany).replace('[count]', n);
+      if (totalEl) {
+        const total = picked.reduce((sum, i) => sum + (i.current ? i.current.price : Math.min(...i.variants.map((v) => v.price))), 0);
+        totalEl.textContent = n ? this.money(total) : '';
+      }
+      const btn = this.querySelector('[data-add-selected]');
+      if (btn) {
+        btn.disabled = n === 0;
+        btn.hidden = n === this.items.length;
+      }
+    }
+    async add(list, btn) {
+      const status = this.querySelector('[data-status]');
+      const s = this.settings;
+      status.hidden = true;
+      status.classList.remove('is-error');
+      if (!list.length) { this.say(s.nothing, true); return; }
+      let firstBad = null;
+      const lines = [];
+      list.forEach((item) => {
+        const v = item.current;
+        if (!v) {
+          const missing = [...item.el.querySelectorAll('[data-option-index]')].find((fs) => !this.selected(item)[Number(fs.dataset.optionIndex)]);
+          const name = missing ? missing.querySelector('legend').firstChild.textContent.replace(':', '').trim().toLowerCase() : '';
+          this.flag(item, s.pickSize.replace('[option]', name));
+          firstBad = firstBad || item;
+        } else if (!v.available) {
+          this.flag(item, s.unavailable);
+          firstBad = firstBad || item;
+        } else {
+          this.flag(item, '');
+          lines.push({ id: v.id, quantity: 1 });
+        }
+      });
+      if (firstBad) {
+        firstBad.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focusable = firstBad.el.querySelector('[data-size] input, [data-size] select, .wp-layers__opts input, .wp-layers__opts select');
+        if (focusable) focusable.focus({ preventScroll: true });
+        return;
+      }
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        const res = await fetch(s.addUrl || '/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: lines }) });
+        const data = await res.json();
+        if (!res.ok || data.status) throw new Error(data.description || data.message || 'Could not add to cart');
+        this.say(s.added.replace('[count]', lines.length), false, true);
+        this.refreshCartCount();
+      } catch (err) {
+        this.say(err.message, true);
+      } finally {
+        btn.removeAttribute('aria-busy');
+      }
+    }
+    say(text, isError, withLink) {
+      const status = this.querySelector('[data-status]');
+      status.textContent = '';
+      const strong = document.createElement(isError ? 'span' : 'strong');
+      strong.textContent = text;
+      status.append(strong);
+      if (withLink) {
+        const a = document.createElement('a');
+        a.href = this.settings.cartUrl || '/cart'; a.className = 'wp-link'; a.textContent = this.settings.viewCart;
+        status.append(a);
+      }
+      status.classList.toggle('is-error', !!isError);
+      status.hidden = false;
+    }
+    money(cents) {
+      const fmt = this.settings.moneyFormat || '${{amount}}';
+      const fix = (n, d, t, dec) => {
+        const parts = (n / 100).toFixed(d).split('.');
+        return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, t) + (parts[1] ? dec + parts[1] : '');
+      };
+      return fmt.replace(/\{\{\s*(\w+)\s*\}\}/, (_, key) => {
+        switch (key) {
+          case 'amount_no_decimals': return fix(cents, 0, ',', '.');
+          case 'amount_with_comma_separator': return fix(cents, 2, '.', ',');
+          case 'amount_no_decimals_with_comma_separator': return fix(cents, 0, '.', ',');
+          case 'amount_with_apostrophe_separator': return fix(cents, 2, "'", '.');
+          default: return fix(cents, 2, ',', '.');
+        }
+      }).replace(/<[^>]*>/g, '');
+    }
+    async refreshCartCount() {
+      try {
+        const cart = await (await fetch(this.settings.cartJs || '/cart.js', { headers: { Accept: 'application/json' } })).json();
+        document.querySelectorAll('cart-icon').forEach((icon) => { if (typeof icon.renderCartBubble === 'function') icon.renderCartBubble(cart.item_count); });
+        document.dispatchEvent(new CustomEvent('wp:cart-updated', { detail: { cart } }));
+      } catch (e) { /* the cart count updates on the next page load */ }
+    }
+  });
+}
+{% endjavascript %}
 
 {% schema %}
 {
@@ -69,6 +412,191 @@
       "id": "current_prefix",
       "label": "Label before the product being viewed",
       "default": "This one:"
+    },
+    {
+      "type": "header",
+      "content": "Add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart",
+      "label": "Let shoppers add the layers to their cart",
+      "default": true,
+      "info": "Each layer gets a tick box and its own color and size picker, plus Add all and Add selected buttons."
+    },
+    {
+      "type": "text",
+      "id": "add_all_label",
+      "label": "Add all button",
+      "default": "Add all to cart",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_selected",
+      "label": "Show Add selected button",
+      "default": true,
+      "info": "Shows once a shopper unticks a layer.",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "add_selected_label",
+      "label": "Add selected button",
+      "default": "Add selected to cart",
+      "visible_if": "{{ section.settings.enable_cart and section.settings.show_add_selected }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_total",
+      "label": "Show total price",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "require_size",
+      "label": "Make shoppers pick a size",
+      "default": true,
+      "info": "When off, the first size in stock is chosen to start.",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "select",
+      "id": "color_style",
+      "label": "Color picker",
+      "options": [
+        {
+          "value": "swatch",
+          "label": "Swatches"
+        },
+        {
+          "value": "buttons",
+          "label": "Buttons"
+        },
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        }
+      ],
+      "default": "swatch",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "select",
+      "id": "size_style",
+      "label": "Size and other options picker",
+      "options": [
+        {
+          "value": "buttons",
+          "label": "Buttons"
+        },
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        }
+      ],
+      "default": "buttons",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "color_option_names",
+      "label": "Option names that count as color",
+      "default": "Color, Colour, Färg",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "size_option_names",
+      "label": "Option names that count as size",
+      "default": "Size, Storlek",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "header",
+      "content": "Add to cart wording"
+    },
+    {
+      "type": "paragraph",
+      "content": "[count] is replaced by the number of layers, and [option] by the option name, such as size."
+    },
+    {
+      "type": "text",
+      "id": "count_none_label",
+      "label": "Nothing ticked",
+      "default": "Tick the layers you want",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "count_one_label",
+      "label": "One layer ticked",
+      "default": "1 layer selected",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "count_many_label",
+      "label": "Several layers ticked",
+      "default": "[count] layers selected",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "choose_label",
+      "label": "Empty dropdown text",
+      "default": "Choose",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "pick_size_message",
+      "label": "Option missing message",
+      "default": "Choose a [option]",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "unavailable_message",
+      "label": "Sold out choice message",
+      "default": "Sold out in this choice",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "nothing_selected_message",
+      "label": "Nothing ticked message",
+      "default": "Tick at least one layer to add.",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "added_message",
+      "label": "Added message",
+      "default": "Added [count] items to your cart.",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "view_cart_label",
+      "label": "View cart link",
+      "default": "View cart",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out product label",
+      "default": "Sold out",
+      "visible_if": "{{ section.settings.enable_cart }}"
+    },
+    {
+      "type": "text",
+      "id": "include_label",
+      "label": "Tick box label for screen readers",
+      "default": "Include",
+      "visible_if": "{{ section.settings.enable_cart }}"
     },
     {
       "type": "header",
@@ -316,6 +844,13 @@
           "id": "note",
           "label": "Note",
           "default": "Moves moisture, keeps you dry"
+        },
+        {
+          "type": "checkbox",
+          "id": "preselect",
+          "label": "Ticked to start",
+          "default": true,
+          "info": "Shoppers can untick it to leave this layer out."
         }
       ]
     }
