@@ -72,7 +72,7 @@
     "close_cart_drawer_on_outside_click": true,
     "cart_drawer_overlay": true,
     "cart_drawer_overlay_opacity": 40,
-    "cart_drawer_speed": 400,
+    "cart_drawer_speed": 500,
     "show_cart_note": false,
     "show_add_discount_code": true,
     "drawer_background_color": "{{ settings.color_palette.background }}",
