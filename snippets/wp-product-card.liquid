@@ -155,3 +155,35 @@
     {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
   </span>
 </div>
+
+{% javascript %}
+  // Quick add on Woolpower product cards: add without leaving the page and open the
+  // cart drawer. Without JavaScript the form still posts to /cart/add as before.
+  if (!window.wpCardQuickAdd) {
+    window.wpCardQuickAdd = true;
+    document.addEventListener('submit', async (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || !form.matches('.wp-card__quick')) return;
+      const button = event.submitter;
+      if (!button || !button.value) return;
+      event.preventDefault();
+      if (button.getAttribute('aria-busy') === 'true') return;
+      button.setAttribute('aria-busy', 'true');
+      try {
+        const { addToCart } = await import('@theme/wp-cart');
+        await addToCart([{ id: button.value, quantity: Number(form.elements.quantity?.value) || 1 }], button);
+      } catch (err) {
+        const label = form.querySelector('.wp-card__quick-label');
+        if (label) {
+          const original = label.dataset.text || label.textContent;
+          label.dataset.text = original;
+          label.textContent = err.message || 'Could not add to cart';
+          label.setAttribute('role', 'alert');
+          window.setTimeout(() => { label.textContent = original; label.removeAttribute('role'); }, 4000);
+        }
+      } finally {
+        button.removeAttribute('aria-busy');
+      }
+    });
+  }
+{% endjavascript %}

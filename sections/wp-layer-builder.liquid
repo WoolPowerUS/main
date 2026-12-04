@@ -338,11 +338,10 @@ if (!customElements.get('wp-layer-kit')) {
       }
       btn.setAttribute('aria-busy', 'true');
       try {
-        const res = await fetch(s.addUrl || '/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: lines }) });
-        const data = await res.json();
-        if (!res.ok || data.status) throw new Error(data.description || data.message || 'Could not add to cart');
-        this.say(s.added.replace('[count]', lines.length), false, true);
-        this.refreshCartCount();
+        // Shared add: announces the standard cart event so the cart drawer refreshes and opens.
+        const { addToCart, hasCartDrawer } = await import('@theme/wp-cart');
+        await addToCart(lines, btn);
+        this.say(s.added.replace('[count]', lines.length), false, !hasCartDrawer());
       } catch (err) {
         this.say(err.message, true);
       } finally {
@@ -378,13 +377,6 @@ if (!customElements.get('wp-layer-kit')) {
           default: return fix(cents, 2, ',', '.');
         }
       }).replace(/<[^>]*>/g, '');
-    }
-    async refreshCartCount() {
-      try {
-        const cart = await (await fetch(this.settings.cartJs || '/cart.js', { headers: { Accept: 'application/json' } })).json();
-        document.querySelectorAll('cart-icon').forEach((icon) => { if (typeof icon.renderCartBubble === 'function') icon.renderCartBubble(cart.item_count); });
-        document.dispatchEvent(new CustomEvent('wp:cart-updated', { detail: { cart } }));
-      } catch (e) { /* the cart count updates on the next page load */ }
     }
   });
 }
