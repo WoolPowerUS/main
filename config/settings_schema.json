@@ -1526,6 +1526,13 @@
         "visible_if": "{{ settings.cart_type == 'drawer' }}"
       },
       {
+        "type": "checkbox",
+        "id": "close_cart_drawer_on_outside_click",
+        "label": "t:settings.close_cart_drawer_on_outside_click",
+        "default": true,
+        "visible_if": "{{ settings.cart_type == 'drawer' }}"
+      },
+      {
         "type": "header",
         "content": "t:content.cart_features"
       },

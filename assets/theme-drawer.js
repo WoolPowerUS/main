@@ -86,6 +86,7 @@ export class ThemeDrawer extends Component {
     document.addEventListener('keydown', this.#onKeyDown);
     panel.addEventListener('click', this.#onBackdropClick);
     panel.addEventListener('close', this.#onNativeClose);
+    this.#addOutsideClickListener();
   }
 
   disconnectedCallback() {
@@ -113,6 +114,47 @@ export class ThemeDrawer extends Component {
       this.close();
     }
   };
+
+  /**
+   * Closes the drawer when the user clicks anywhere on the page outside it.
+   * Opt-in with the `close-on-outside-click` attribute. Covers the wide-viewport
+   * squeeze mode, where the panel is non-modal and has no backdrop; in modal
+   * mode the click lands on the panel's backdrop and `#onBackdropClick` handles it.
+   *
+   * @param {MouseEvent} event - The mouse event.
+   */
+  #onOutsideClick = (event) => {
+    if (!this.hasAttribute('close-on-outside-click')) return;
+    if (!this.isOpen || this.#isClosing) return;
+    if (event.button !== 0) return;
+
+    const path = event.composedPath();
+    const { panel } = this.refs;
+    if (path.includes(panel)) return;
+
+    for (const node of path) {
+      if (!(node instanceof Element)) continue;
+      // Other dialogs, popovers and overlays opened above the page (quick add,
+      // localization, payment terms) are not "outside" the shopper's task.
+      if (node instanceof HTMLDialogElement && node.open) return;
+      if (node.matches(':popover-open')) return;
+      // Controls that already open or toggle this drawer (e.g. the cart icon).
+      const action = node.getAttribute('on:click');
+      if (this.id && action?.startsWith(`#${this.id}/`)) return;
+    }
+
+    if (this.#hasOpenNestedDialog()) return;
+
+    this.close();
+  };
+
+  #addOutsideClickListener() {
+    if (!this.hasAttribute('close-on-outside-click')) return;
+    // Defer so the click that opened the drawer does not reach this listener.
+    setTimeout(() => {
+      if (this.isOpen) document.addEventListener('click', this.#onOutsideClick);
+    });
+  }
 
   /**
    * Closes the drawer when the browser closes the panel itself, e.g. on a close
@@ -182,6 +224,7 @@ export class ThemeDrawer extends Component {
     document.addEventListener('keydown', this.#onKeyDown);
     panel.addEventListener('click', this.#onBackdropClick);
     panel.addEventListener('close', this.#onNativeClose);
+    this.#addOutsideClickListener();
   };
 
   /**
@@ -249,6 +292,7 @@ export class ThemeDrawer extends Component {
     document.addEventListener('keydown', this.#onKeyDown);
     panel.addEventListener('click', this.#onBackdropClick);
     panel.addEventListener('close', this.#onNativeClose);
+    this.#addOutsideClickListener();
   }
 
   /**
@@ -289,6 +333,7 @@ export class ThemeDrawer extends Component {
     document.removeEventListener('keydown', this.#onKeyDown);
     panel.removeEventListener('click', this.#onBackdropClick);
     panel.removeEventListener('close', this.#onNativeClose);
+    document.removeEventListener('click', this.#onOutsideClick);
   }
 
   /**
