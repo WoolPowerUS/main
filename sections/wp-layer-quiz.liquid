@@ -765,7 +765,8 @@ if (!customElements.get('wp-layer-quiz')) {
       status.hidden = false;
     }
     money(cents) {
-      const fmt = this.settings.moneyFormat || '${{amount}}';
+      const fmt = this.settings.moneyFormat;
+      if (!fmt) return (cents / 100).toFixed(2);
       const fix = (n, d, t, dec) => {
         const parts = (n / 100).toFixed(d).split('.');
         return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, t) + (parts[1] ? dec + parts[1] : '');
@@ -869,7 +870,6 @@ if (!customElements.get('wp-layer-quiz')) {
       "type": "text",
       "id": "who_3_match",
       "label": "Option 3 matches tags",
-      "default": "",
       "info": "Leave empty to show products for everyone.",
       "visible_if": "{{ section.settings.show_who }}"
     },
