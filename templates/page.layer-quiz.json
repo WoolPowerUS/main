@@ -71,7 +71,10 @@
         "socks",
         "hat"
       ],
-      "settings": {}
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
