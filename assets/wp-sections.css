@@ -84,27 +84,56 @@
 .wp-card__media { position: relative; aspect-ratio: 4 / 5; }
 .wp-card__media > a { display: block; height: 100%; }
 .wp-card__media img { transition: opacity .2s; }
-.wp-card__media .wp-card__alt { position: absolute; inset: 0; opacity: 0; }
-@media (hover: hover) { .wp-card:hover .wp-card__alt { opacity: 1; } }
+/* Hover image: covers the whole frame and the first image fades out, so the two never show together. */
+.wp-card__media .wp-card__alt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+@media (hover: hover) {
+  .wp-card.has-alt:hover .wp-card__alt { opacity: 1; }
+  .wp-card.has-alt:hover .wp-card__img { opacity: 0; }
+}
 .wp-card__badge { position: absolute; left: 12px; top: 12px; z-index: 1; }
 .wp-card__quick {
   position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; padding: 10px; border-radius: 10px;
-  background: rgba(255,255,255,0.96); display: flex; flex-direction: column; gap: 8px;
+  background: rgba(255,255,255,0.96); display: flex; flex-direction: column; gap: 10px;
   opacity: 0; transform: translateY(6px); transition: opacity .15s, transform .15s; pointer-events: none;
 }
-.wp-card__quick-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp-ink); }
+.wp-card__quick-row { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.wp-card__quick-label { padding: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp-ink); }
+.wp-card__quick-label span { font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+.wp-card__colors { display: flex; flex-wrap: wrap; gap: 8px; }
+.wp-card__color {
+  width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, #9AA0A2);
+  outline: 1.5px solid transparent; outline-offset: 2px; cursor: pointer;
+}
+.wp-card__color[aria-pressed="true"] { outline-color: var(--wp-ink); border-color: transparent; }
+.wp-card__color:focus-visible { outline: 2px solid var(--wp-ink); }
 .wp-card__sizes { display: flex; flex-wrap: wrap; gap: 6px; }
 .wp-card__size {
   min-width: 40px; height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--wp-line); background: #FFFFFF;
   font-family: inherit; font-size: 12px; font-weight: 700; color: var(--wp-ink); cursor: pointer;
 }
+.wp-card__size[hidden] { display: none; }
 .wp-card__size:hover { background: var(--wp-ink); border-color: var(--wp-ink); color: #FFFFFF; }
 .wp-card__size:disabled { color: #8C979B; text-decoration: line-through; background: var(--wp-bg); cursor: not-allowed; }
+.wp-card__size[aria-busy="true"] { opacity: 0.6; }
+.wp-card__quick-close { display: none; position: absolute; top: 2px; right: 2px; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; font-size: 22px; line-height: 1; color: var(--wp-ink); cursor: pointer; }
+.wp-card__quick-open {
+  display: none; position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 36px; height: 36px; padding: 0;
+  align-items: center; justify-content: center; border: 0; border-radius: 999px; background: rgba(255,255,255,0.96); color: var(--wp-ink); cursor: pointer;
+}
 @media (hover: hover) { .wp-card:hover .wp-card__quick, .wp-card:focus-within .wp-card__quick { opacity: 1; transform: none; pointer-events: auto; } }
-@media (hover: none) { .wp-card__quick { display: none; } }
+/* Touch screens: a + button opens the same color and size picker. */
+@media (hover: none) {
+  .wp-card__quick-open { display: flex; }
+  .wp-card__quick-close { display: block; }
+  .wp-card__quick { left: 6px; right: 6px; bottom: 6px; padding: 10px 8px 8px; }
+  .wp-card__quick .wp-card__quick-row:first-of-type { padding-right: 28px; }
+  .wp-card.is-quick-open .wp-card__quick { opacity: 1; transform: none; pointer-events: auto; }
+  .wp-card.is-quick-open .wp-card__quick-open { display: none; }
+  .wp-card__size { min-width: 36px; height: 34px; padding: 0 6px; }
+}
 .wp-card__swatches { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; }
 .wp-swatch { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, #9AA0A2); flex: none; }
-.wp-swatch:first-child { outline: 1.5px solid var(--wp-ink); outline-offset: 2px; border-color: transparent; }
+.wp-swatch.is-current { outline: 1.5px solid var(--wp-ink); outline-offset: 2px; border-color: transparent; }
 .wp-card__title { font-size: 15px; font-weight: 700; color: var(--wp-ink); text-decoration: none; line-height: 1.35; }
 .wp-card__title:hover { color: var(--wp-cta); }
 .wp-card__sub { font-size: 13px; }
