@@ -65,8 +65,8 @@
   assign card_color = ''
   if color_option and color != blank
     for value in color_option.values
-      if value == color
-        assign card_color = value
+      if value.name == color
+        assign card_color = value.name
       endif
     endfor
   endif
