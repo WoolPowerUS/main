@@ -66,8 +66,9 @@
 
     {%- if chart == 'socks' -%}
       {%- liquid
-        # Sock variants are named in US sizes. Sock lines come in two EU
+        # Sock variants are named S / M / L (/ XL). Sock lines come in two EU
         # systems: three sizes (36-39, 40-44, 45-48) or four (37-39 to 46-48).
+        # Row format: letter|EU|US men's|US women's.
         assign size_count = 0
         for option in product.options_with_values
           assign oname = option.name | downcase
@@ -76,21 +77,21 @@
           endif
         endfor
         if size_count == 4
-          assign sock_rows = '37-39|4.5–6.5|6–8.5~40-42|7–8.5|9–10.5~43-45|9.5–11|11.5–13~46-48|12–14|14+' | split: '~'
+          assign sock_rows = 'S|37–39|4.5–6|6.5–8~M|40–42|7–9.5|9–11.5~L|43–45|10–11.5|12–13.5~XL|46–48|12–14|14+' | split: '~'
         else
-          assign sock_rows = '36-39|4–6.5|5.5–8.5~40-44|7–10.5|9–12~45-48|11–14|13+' | split: '~'
+          assign sock_rows = 'S|36–39|3.5–6|5.5–8~M|40–44|7–11|9–13~L|45–48|11.5–14|13.5+' | split: '~'
         endif
       -%}
-      <p class="wp-size-chart__intro">Pick your usual US shoe size. Woolpower socks are made in European (EU) sizes, shown here so you can match the label on the sock.</p>
+      <p class="wp-size-chart__intro">Find your usual US shoe size to pick your sock size. The EU size matches the label on the sock.</p>
       <div class="wp-size-chart__scroll">
         <table class="wp-size-chart__table">
           <thead>
-            <tr><th scope="col">US men's shoe size</th><th scope="col">US women's shoe size</th><th scope="col">EU size</th></tr>
+            <tr><th scope="col">Size</th><th scope="col">US men's</th><th scope="col">US women's</th><th scope="col">EU</th></tr>
           </thead>
           <tbody>
             {%- for row in sock_rows -%}
               {%- assign cells = row | split: '|' -%}
-              <tr><th scope="row">{{ cells[1] }}</th><td>{{ cells[2] }}</td><td>{{ cells[0] }}</td></tr>
+              <tr><th scope="row">{{ cells[0] }}</th><td>{{ cells[2] }}</td><td>{{ cells[3] }}</td><td>{{ cells[1] }}</td></tr>
             {%- endfor -%}
           </tbody>
         </table>
