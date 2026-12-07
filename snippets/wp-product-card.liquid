@@ -250,7 +250,7 @@
               {%- endfor -%}
             ],
             "images": {
-              {%- if color_option and has_color_images -%}
+              {%- if color_option and has_color_images and card_color == '' -%}
                 {%- for value in color_option.values -%}
                   {%- liquid
                     assign key = value | downcase | strip
