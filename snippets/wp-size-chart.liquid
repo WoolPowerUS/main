@@ -1,0 +1,207 @@
+{% doc %}
+  Size chart for the product page, built from the Woolpower US size guide
+  (body measurements in inches). Picks the chart from the product type and
+  title. Renders nothing for one-size products or types without a chart.
+
+  @param {object} product - The product to show the chart for.
+  @param {string} [label] - Text of the button that opens the chart.
+{% enddoc %}
+{%- liquid
+  assign label = label | default: 'Size guide'
+  assign ptype = product.type | downcase
+  assign ptitle = product.title | downcase
+  assign chart = ''
+
+  assign one_size = true
+  for option in product.options_with_values
+    for value in option.values
+      assign v = value | downcase
+      unless v == 'one size'
+        assign one_size = false
+      endunless
+    endfor
+  endfor
+
+  assign is_women = false
+  if ptitle contains "women" or ptitle contains "w´s" or ptitle contains "w's"
+    assign is_women = true
+  endif
+
+  if one_size == false
+    if ptype == 'socks'
+      assign chart = 'socks'
+    elsif ptype == 'shirts' or ptype == 'jackets & vests' or ptype == 'long johns' or ptype == 'underwear'
+      if is_women
+        if ptitle contains 'lite'
+          if ptype == 'long johns' or ptype == 'underwear'
+            assign chart = 'women_lite_bottoms'
+          else
+            assign chart = 'women_lite_uppers'
+          endif
+        else
+          assign chart = 'women_original'
+        endif
+      else
+        assign chart = 'men'
+      endif
+    endif
+  endif
+-%}
+{%- if chart != blank -%}
+  <button type="button" class="wp-link wp-size-chart__open" data-size-chart-open aria-haspopup="dialog">{{ label }}</button>
+  <dialog class="wp-size-chart" data-size-chart aria-labelledby="SizeChartTitle-{{ product.id }}">
+    <div class="wp-size-chart__inner">
+    <div class="wp-size-chart__head">
+      <h2 class="wp-size-chart__title" id="SizeChartTitle-{{ product.id }}">
+        {%- case chart -%}
+          {%- when 'socks' -%}Sock size guide
+          {%- when 'men' -%}Men's size guide
+          {%- when 'women_lite_bottoms' -%}Women's LITE bottoms size guide
+          {%- when 'women_lite_uppers' -%}Women's LITE uppers size guide
+          {%- else -%}Women's Ullfrotté Original size guide
+        {%- endcase -%}
+      </h2>
+      <button type="button" class="wp-size-chart__close" data-size-chart-close aria-label="Close size guide">×</button>
+    </div>
+
+    {%- if chart == 'socks' -%}
+      {%- liquid
+        assign size_values = ''
+        for option in product.options_with_values
+          assign oname = option.name | downcase
+          if oname == 'size' or oname == 'storlek'
+            assign size_values = option.values
+          endif
+        endfor
+      -%}
+      <p class="wp-size-chart__intro">Woolpower socks are sized in European (EU) shoe sizes. Find your usual US shoe size below to pick the right pair.</p>
+      <div class="wp-size-chart__scroll">
+        <table class="wp-size-chart__table">
+          <thead>
+            <tr><th scope="col">Sock size (EU)</th><th scope="col">US men's shoe size</th><th scope="col">US women's shoe size</th></tr>
+          </thead>
+          <tbody>
+            {%- for value in size_values -%}
+              {%- liquid
+                assign eu = value | append: ''
+                case eu
+                  when '36-39'
+                    assign us_m = '4–6.5'
+                    assign us_w = '5.5–8.5'
+                  when '37-39'
+                    assign us_m = '4.5–6.5'
+                    assign us_w = '6–8.5'
+                  when '40-42'
+                    assign us_m = '7–8.5'
+                    assign us_w = '9–10.5'
+                  when '40-44'
+                    assign us_m = '7–10.5'
+                    assign us_w = '9–12'
+                  when '43-45'
+                    assign us_m = '9.5–11'
+                    assign us_w = '11.5–13'
+                  when '45-48'
+                    assign us_m = '11–14'
+                    assign us_w = '13+'
+                  when '46-48'
+                    assign us_m = '12–14'
+                    assign us_w = '14+'
+                  else
+                    assign us_m = '–'
+                    assign us_w = '–'
+                endcase
+              -%}
+              <tr><th scope="row">{{ eu }}</th><td>{{ us_m }}</td><td>{{ us_w }}</td></tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      <p class="wp-size-chart__note">US sizes are approximate. If you are between sizes, choose the larger size.</p>
+
+    {%- else -%}
+      {%- liquid
+        case chart
+          when 'men'
+            assign sizes = 'XS|S|M|L|XL|XXL|XXXL' | split: '|'
+            assign numeric = ''
+            assign rows = 'Chest;-34|34-37|37-40|40-43.5|43.5-46.5|46.5-49.5|49.5+~Arm length;-24|24-25|25-25.5|25.5-26.5|26.5-27|27|27+~Waist;-29|29-32|32-35.5|35.5-38.5|38.5-41.5|41.5-45|45+~Seat;-35.5|35.5-38.5|38.5-41.5|41.5-45|45-48|48-51|51+~Inner leg length;-31.5|32.5|33|33.5|34|34|34.5+'
+          when 'women_lite_bottoms'
+            assign sizes = 'XXS|XS|S|M|L|XL' | split: '|'
+            assign numeric = '00|0-2|4-6|8-10|12-14|16-18' | split: '|'
+            assign rows = 'Waist;-23.5|23.5-26|26-29|29-32.5|32.5-35.5|35.5+~Seat;-32.5|32.5-35.5|35.5-38.5|38.5-42|42-45|45+~Inner leg length;-30|30.5|30.5|31.5|32|32+'
+          else
+            assign sizes = 'XXS|XS|S|M|L|XL|XXL' | split: '|'
+            assign numeric = '0-2|4-6|8-10|12-14|16-18|20-22|24-26' | split: '|'
+            assign rows = 'Chest;-32|32-35.5|35.5-38.5|38.5-41.5|41.5-45.5|45.5-51|51+~Arm length;-23|23|23.5|24|24.5|25|25+~Waist;-26|26-29|29-32|32-35.5|35.5-39.5|39.5-45|45+~Seat;-35.5|35.5-38.5|38.5-41.5|41.5-45|45-48|48-51|51+~Inner leg length;-30|30.5|31.5|32|32|32.5|32.5+'
+        endcase
+        assign rows = rows | split: '~'
+      -%}
+      <p class="wp-size-chart__intro">Body measurements in inches. A value like “-34” means up to 34 inches.</p>
+      <div class="wp-size-chart__scroll">
+        <table class="wp-size-chart__table">
+          <thead>
+            <tr>
+              <th scope="col">Size</th>
+              {%- for s in sizes -%}<th scope="col">{{ s }}</th>{%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- if numeric != blank -%}
+              <tr><th scope="row">US numeric size</th>{%- for n in numeric -%}<td>{{ n }}</td>{%- endfor -%}</tr>
+            {%- endif -%}
+            {%- for row in rows -%}
+              {%- assign parts = row | split: ';' -%}
+              {%- assign cells = parts[1] | split: '|' -%}
+              <tr><th scope="row">{{ parts[0] }}</th>{%- for c in cells -%}<td>{{ c }}</td>{%- endfor -%}</tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if chart != 'men' -%}
+        <p class="wp-size-chart__note"><strong>For women:</strong> Our sizes started as unisex, so please double-check your size.</p>
+      {%- endif -%}
+      <dl class="wp-size-chart__how">
+        <dt>How to measure</dt>
+        {%- unless chart == 'women_lite_bottoms' -%}
+          <dd><strong>Chest:</strong> around the widest point, under the armpits.</dd>
+          <dd><strong>Arm length:</strong> from the outer shoulder point to the wrist.</dd>
+        {%- endunless -%}
+        <dd><strong>Waist:</strong> around your natural waist.</dd>
+        <dd><strong>Seat:</strong> around the widest point of the seat.</dd>
+        <dd><strong>Inner leg length:</strong> from the crotch to the floor.</dd>
+      </dl>
+    {%- endif -%}
+
+    <p class="wp-size-chart__contact">Questions about fit? Email <a href="mailto:info@woolpower.com">info@woolpower.com</a> or call <a href="tel:+16173133533">617-313-3533</a>.</p>
+    </div>
+  </dialog>
+{%- endif -%}
+
+{% stylesheet %}
+.wp-size-chart__open { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; font-family: inherit; }
+.wp-size-chart { width: min(94vw, 760px); max-height: 90vh; padding: 0; border: 0; border-radius: var(--wp-radius, 12px); background: #FFFFFF; color: var(--wp-text); overflow: auto; }
+.wp-size-chart__inner { padding: 28px; }
+.wp-size-chart::backdrop { background: rgba(31,45,64,0.7); }
+.wp-size-chart__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.wp-size-chart__title { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800; text-transform: uppercase; color: var(--wp-ink); }
+.wp-size-chart__close { flex: none; width: 40px; height: 40px; margin: -8px -8px 0 0; border: 0; border-radius: 999px; background: var(--wp-card); color: var(--wp-ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.wp-size-chart__close:focus-visible, .wp-size-chart__open:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+.wp-size-chart__intro, .wp-size-chart__note, .wp-size-chart__contact { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+.wp-size-chart__contact { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--wp-line); }
+.wp-size-chart__contact a { color: var(--wp-ink); font-weight: 700; }
+.wp-size-chart__scroll { overflow-x: auto; margin-bottom: 16px; border: 1px solid var(--wp-line); border-radius: 8px; }
+.wp-size-chart__table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: center; white-space: nowrap; }
+.wp-size-chart__table th, .wp-size-chart__table td { padding: 10px 12px; border-bottom: 1px solid var(--wp-line); }
+.wp-size-chart__table tbody tr:last-child > * { border-bottom: 0; }
+.wp-size-chart__table thead th { background: var(--wp-ink); color: #FFFFFF; font-weight: 800; }
+.wp-size-chart__table tbody th { position: sticky; left: 0; background: var(--wp-card, #F5F5F2); color: var(--wp-ink); font-weight: 700; text-align: start; }
+.wp-size-chart__table thead th:first-child { position: sticky; left: 0; text-align: start; }
+.wp-size-chart__how { margin: 0; font-size: 14px; line-height: 1.5; }
+.wp-size-chart__how dt { margin-bottom: 6px; font-weight: 800; color: var(--wp-ink); text-transform: uppercase; font-size: 13px; letter-spacing: 0.04em; }
+.wp-size-chart__how dd { margin: 0 0 4px; }
+@media (max-width: 749px) {
+  .wp-size-chart__inner { padding: 20px 16px; }
+  .wp-size-chart__table { font-size: 13px; }
+  .wp-size-chart__table th, .wp-size-chart__table td { padding: 8px 10px; }
+}
+{% endstylesheet %}

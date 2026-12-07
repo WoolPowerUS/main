@@ -250,10 +250,15 @@
                         </div>
                       {%- endif -%}
                       {%- if is_size -%}
-                        {%- if bs.fit_note != blank or bs.size_guide_link != blank -%}
+                        {%- capture size_chart -%}{%- render 'wp-size-chart', product: product, label: bs.size_guide_label -%}{%- endcapture -%}
+                        {%- if bs.fit_note != blank or bs.size_guide_link != blank or size_chart != blank -%}
                           <div class="wp-pdp__fit">
                             {%- if bs.fit_note != blank -%}<span>{{ bs.fit_note }}</span>{%- endif -%}
-                            {%- if bs.size_guide_link != blank -%}<a href="{{ bs.size_guide_link }}" class="wp-link">{{ bs.size_guide_label }}</a>{%- endif -%}
+                            {%- if size_chart != blank -%}
+                              {{ size_chart }}
+                            {%- elsif bs.size_guide_link != blank -%}
+                              <a href="{{ bs.size_guide_link }}" class="wp-link">{{ bs.size_guide_label }}</a>
+                            {%- endif -%}
                           </div>
                         {%- endif -%}
                         <span class="wp-pdp__stock" data-low-stock hidden></span>
@@ -529,6 +534,12 @@ if (!customElements.get('wp-product')) {
       this.querySelectorAll('[data-add-id]').forEach((btn) => btn.addEventListener('click', () => {
         const fd = new FormData(); fd.append('id', btn.dataset.addId); fd.append('quantity', '1'); this.add(fd, btn);
       }));
+      const sizeDlg = this.querySelector('[data-size-chart]');
+      const sizeOpen = this.querySelector('[data-size-chart-open]');
+      if (sizeDlg && sizeOpen && sizeDlg.showModal) {
+        sizeOpen.addEventListener('click', () => sizeDlg.showModal());
+        sizeDlg.addEventListener('click', (e) => { if (e.target === sizeDlg || e.target.closest('[data-size-chart-close]')) sizeDlg.close(); });
+      }
       const dlg = this.querySelector('[data-zoom-dialog]');
       if (dlg && dlg.showModal) {
         this.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
@@ -1276,7 +1287,7 @@ if (!customElements.get('wp-product')) {
           "id": "size_option_names",
           "label": "Treat as size",
           "default": "Size, Storlek",
-          "info": "The fit note and size guide link show under these options."
+          "info": "The fit note and size guide show under these options."
         },
         {
           "type": "header",
@@ -1297,7 +1308,8 @@ if (!customElements.get('wp-product')) {
         {
           "type": "url",
           "id": "size_guide_link",
-          "label": "Size guide link"
+          "label": "Size guide link",
+          "info": "Only used for products without a built-in size chart (apparel and socks have one)."
         }
       ]
     },
