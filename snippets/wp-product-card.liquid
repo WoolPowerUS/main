@@ -73,17 +73,17 @@
   if card_color != ''
     assign first_color = card_color
   elsif color_option
-    assign first_color = color_option.values.first
+    assign first_color = color_option.values.first.name
     for value in color_option.values
       assign has_stock = false
       for variant in product.variants
-        if variant.available and variant.options[color_idx] == value
+        if variant.available and variant.options[color_idx] == value.name
           assign has_stock = true
           break
         endif
       endfor
       if has_stock
-        assign first_color = value
+        assign first_color = value.name
         break
       endif
     endfor
@@ -193,7 +193,7 @@
                   type="button"
                   class="wp-card__color"
                   data-color="{{ value | escape }}"
-                  aria-pressed="{% if value == first_color %}true{% else %}false{% endif %}"
+                  aria-pressed="{% if value.name == first_color %}true{% else %}false{% endif %}"
                   aria-label="{{ value | escape }}"
                   title="{{ value | escape }}"
                   style="--sw: {{ hex | strip }}"
@@ -291,9 +291,9 @@
       {%- assign swatch_limit = 4 -%}
       {%- if card_color != '' -%}{%- assign swatch_limit = color_option.values.size -%}{%- endif -%}
       {%- for value in color_option.values limit: swatch_limit -%}
-        {%- if card_color != '' and value != card_color -%}{%- continue -%}{%- endif -%}
+        {%- if card_color != '' and value.name != card_color -%}{%- continue -%}{%- endif -%}
         {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
-        <span class="wp-swatch{% if value == first_color %} is-current{% endif %}" style="--sw: {{ hex | strip }}" title="{{ value | escape }}" data-swatch="{{ value | escape }}"></span>
+        <span class="wp-swatch{% if value.name == first_color %} is-current{% endif %}" style="--sw: {{ hex | strip }}" title="{{ value | escape }}" data-swatch="{{ value | escape }}"></span>
       {%- endfor -%}
       <span>
         {%- if card_color != '' -%}
