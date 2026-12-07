@@ -86,7 +86,7 @@
   endif
 -%}
 {%- if chart != blank -%}
-  <button type="button" class="wp-link wp-size-chart__open" data-size-chart-open aria-haspopup="dialog">{{ label }}</button>
+  <button type="button" class="wp-link wp-size-chart__open" data-size-chart-open aria-haspopup="dialog">{%- render 'wp-icon-ruler' -%}{{ label }}</button>
   <dialog class="wp-size-chart" data-size-chart aria-labelledby="SizeChartTitle-{{ product.id }}">
     <div class="wp-size-chart__inner">
     <div class="wp-size-chart__head">
@@ -130,7 +130,8 @@
 {%- endif -%}
 
 {% stylesheet %}
-.wp-size-chart__open { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; font-family: inherit; }
+.wp-size-chart__open { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.wp-size-chart__icon { flex: none; width: 18px; height: 18px; }
 .wp-size-chart { width: min(94vw, 760px); max-height: 90vh; padding: 0; border: 0; border-radius: var(--wp-radius, 12px); background: #FFFFFF; color: var(--wp-text); overflow: auto; }
 .wp-size-chart__inner { padding: 28px; }
 .wp-size-chart::backdrop { background: rgba(31,45,64,0.7); }

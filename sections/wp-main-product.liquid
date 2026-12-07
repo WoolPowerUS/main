@@ -201,8 +201,28 @@
                         assign layout = 'inline'
                       endif
                     -%}
-                    <fieldset class="wp-pdp__option wp-pdp__option--{{ layout }}{% if is_color %} wp-pdp__option--is-color{% endif %}" data-option-index="{{ forloop.index0 }}">
+                    {%- liquid
+                      assign size_chart = ''
+                      assign size_guide = ''
+                      if is_size
+                        capture size_chart
+                          render 'wp-size-chart', product: product, settings: bs, label: bs.size_guide_label
+                        endcapture
+                        if size_chart != blank
+                          assign size_guide = size_chart
+                        elsif bs.size_guide_link != blank
+                          capture size_guide
+                            echo '<a href="' | append: bs.size_guide_link | append: '" class="wp-link wp-size-chart__open">'
+                            render 'wp-icon-ruler'
+                            echo bs.size_guide_label | escape
+                            echo '</a>'
+                          endcapture
+                        endif
+                      endif
+                    -%}
+                    <fieldset class="wp-pdp__option wp-pdp__option--{{ layout }}{% if is_color %} wp-pdp__option--is-color{% endif %}{% if size_guide != blank %} wp-pdp__option--has-guide{% endif %}" data-option-index="{{ forloop.index0 }}">
                       <legend><strong>{{ option.name }}:</strong> <span data-option-label>{{ option.selected_value }}</span></legend>
+                      {%- if size_guide != blank -%}<div class="wp-pdp__guide">{{ size_guide }}</div>{%- endif -%}
                       {%- if style == 'dropdown' -%}
                         {%- capture select_id -%}{{ section.id }}-{{ option.position }}-select{%- endcapture -%}
                         <label for="{{ select_id }}" class="wp-visually-hidden">{{ option.name }}</label>
@@ -250,16 +270,8 @@
                         </div>
                       {%- endif -%}
                       {%- if is_size -%}
-                        {%- capture size_chart -%}{%- render 'wp-size-chart', product: product, settings: bs, label: bs.size_guide_label -%}{%- endcapture -%}
-                        {%- if bs.fit_note != blank or bs.size_guide_link != blank or size_chart != blank -%}
-                          <div class="wp-pdp__fit">
-                            {%- if bs.fit_note != blank -%}<span>{{ bs.fit_note }}</span>{%- endif -%}
-                            {%- if size_chart != blank -%}
-                              {{ size_chart }}
-                            {%- elsif bs.size_guide_link != blank -%}
-                              <a href="{{ bs.size_guide_link }}" class="wp-link">{{ bs.size_guide_label }}</a>
-                            {%- endif -%}
-                          </div>
+                        {%- if bs.fit_note != blank -%}
+                          <div class="wp-pdp__fit"><span>{{ bs.fit_note }}</span></div>
                         {%- endif -%}
                         <span class="wp-pdp__stock" data-low-stock hidden></span>
                       {%- endif -%}
@@ -426,6 +438,9 @@
 .wp-pdp__option { border: 0; margin: 0; padding: 0; min-width: 0; }
 .wp-pdp__option legend { padding: 0; margin-bottom: 10px; font-size: 13px; }
 .wp-pdp__option legend strong { color: var(--wp-ink); text-transform: uppercase; letter-spacing: 0.08em; }
+.wp-pdp__option--has-guide { position: relative; }
+.wp-pdp__option--has-guide legend { padding-inline-end: 120px; }
+.wp-pdp__guide { position: absolute; inset-block-start: 0; inset-inline-end: 0; line-height: 1.4; }
 .wp-pdp__values { display: flex; flex-wrap: wrap; gap: 10px; }
 .wp-pdp__option--grid .wp-pdp__values { display: grid; grid-template-columns: repeat(var(--wp-size-cols, 6), minmax(0, 1fr)); gap: 8px; }
 .wp-pdp__option--inline .wp-pdp__values { gap: 8px; }
