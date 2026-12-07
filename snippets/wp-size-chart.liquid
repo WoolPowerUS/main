@@ -66,52 +66,31 @@
 
     {%- if chart == 'socks' -%}
       {%- liquid
-        assign size_values = ''
+        # Sock variants are named in US sizes. Sock lines come in two EU
+        # systems: three sizes (36-39, 40-44, 45-48) or four (37-39 to 46-48).
+        assign size_count = 0
         for option in product.options_with_values
           assign oname = option.name | downcase
           if oname == 'size' or oname == 'storlek'
-            assign size_values = option.values
+            assign size_count = option.values.size
           endif
         endfor
+        if size_count == 4
+          assign sock_rows = '37-39|4.5–6.5|6–8.5~40-42|7–8.5|9–10.5~43-45|9.5–11|11.5–13~46-48|12–14|14+' | split: '~'
+        else
+          assign sock_rows = '36-39|4–6.5|5.5–8.5~40-44|7–10.5|9–12~45-48|11–14|13+' | split: '~'
+        endif
       -%}
-      <p class="wp-size-chart__intro">Woolpower socks are sized in European (EU) shoe sizes. Find your usual US shoe size below to pick the right pair.</p>
+      <p class="wp-size-chart__intro">Pick your usual US shoe size. Woolpower socks are made in European (EU) sizes, shown here so you can match the label on the sock.</p>
       <div class="wp-size-chart__scroll">
         <table class="wp-size-chart__table">
           <thead>
-            <tr><th scope="col">Sock size (EU)</th><th scope="col">US men's shoe size</th><th scope="col">US women's shoe size</th></tr>
+            <tr><th scope="col">US men's shoe size</th><th scope="col">US women's shoe size</th><th scope="col">EU size</th></tr>
           </thead>
           <tbody>
-            {%- for value in size_values -%}
-              {%- liquid
-                assign eu = value | append: ''
-                case eu
-                  when '36-39'
-                    assign us_m = '4–6.5'
-                    assign us_w = '5.5–8.5'
-                  when '37-39'
-                    assign us_m = '4.5–6.5'
-                    assign us_w = '6–8.5'
-                  when '40-42'
-                    assign us_m = '7–8.5'
-                    assign us_w = '9–10.5'
-                  when '40-44'
-                    assign us_m = '7–10.5'
-                    assign us_w = '9–12'
-                  when '43-45'
-                    assign us_m = '9.5–11'
-                    assign us_w = '11.5–13'
-                  when '45-48'
-                    assign us_m = '11–14'
-                    assign us_w = '13+'
-                  when '46-48'
-                    assign us_m = '12–14'
-                    assign us_w = '14+'
-                  else
-                    assign us_m = '–'
-                    assign us_w = '–'
-                endcase
-              -%}
-              <tr><th scope="row">{{ eu }}</th><td>{{ us_m }}</td><td>{{ us_w }}</td></tr>
+            {%- for row in sock_rows -%}
+              {%- assign cells = row | split: '|' -%}
+              <tr><th scope="row">{{ cells[1] }}</th><td>{{ cells[2] }}</td><td>{{ cells[0] }}</td></tr>
             {%- endfor -%}
           </tbody>
         </table>
