@@ -1,0 +1,35 @@
+{% doc %}
+  Renders a size chart table from editor text: one row per line, cells
+  separated by "|", first line is the header row. The first cell of each body
+  row is the row heading. Styled by wp-size-chart.
+
+  @param {string} data - The chart text.
+
+  @example
+  {% render 'wp-size-chart-table', data: "Size | S | M\nChest | 34-37 | 37-40" %}
+{% enddoc %}
+{%- assign lines = data | newline_to_br | split: '<br />' -%}
+<div class="wp-size-chart__scroll">
+  <table class="wp-size-chart__table">
+    {%- assign started = false -%}
+    {%- for line in lines -%}
+      {%- assign line = line | strip -%}
+      {%- if line == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign cells = line | split: '|' -%}
+      {%- if started == false -%}
+        <thead><tr>
+          {%- for c in cells -%}<th scope="col">{{ c | strip | escape }}</th>{%- endfor -%}
+        </tr></thead>
+        <tbody>
+        {%- assign started = true -%}
+      {%- else -%}
+        <tr>
+          {%- for c in cells -%}
+            {%- if forloop.first -%}<th scope="row">{{ c | strip | escape }}</th>{%- else -%}<td>{{ c | strip | escape }}</td>{%- endif -%}
+          {%- endfor -%}
+        </tr>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if started -%}</tbody>{%- endif -%}
+  </table>
+</div>
