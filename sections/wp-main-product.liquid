@@ -439,8 +439,9 @@
 .wp-pdp__option legend { padding: 0; margin-bottom: 10px; font-size: 13px; }
 .wp-pdp__option legend strong { color: var(--wp-ink); text-transform: uppercase; letter-spacing: 0.08em; }
 .wp-pdp__option--has-guide { position: relative; }
-.wp-pdp__option--has-guide legend { padding-inline-end: 120px; }
-.wp-pdp__guide { position: absolute; inset-block-start: 0; inset-inline-end: 0; line-height: 1.4; }
+.wp-pdp__option--has-guide legend { padding-inline-end: 120px; line-height: 20px; }
+/* A rendered legend sits above the fieldset's content box, so pull the guide up by the legend's line height plus its 10px margin. */
+.wp-pdp__guide { position: absolute; inset-block-start: -30px; inset-inline-end: 0; display: flex; align-items: center; height: 20px; }
 .wp-pdp__values { display: flex; flex-wrap: wrap; gap: 10px; }
 .wp-pdp__option--grid .wp-pdp__values { display: grid; grid-template-columns: repeat(var(--wp-size-cols, 6), minmax(0, 1fr)); gap: 8px; }
 .wp-pdp__option--inline .wp-pdp__values { gap: 8px; }
