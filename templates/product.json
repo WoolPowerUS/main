@@ -80,8 +80,8 @@
         "delivery": {
           "type": "wp_delivery",
           "settings": {
-            "line_1": "<strong>Free shipping</strong> on US orders over $[X]",
-            "line_2": "<strong>Free exchanges</strong> within [X] days",
+            "line_1": "<strong>US shipping $15</strong>, 4 to 8 business days",
+            "line_2": "<strong>30-day returns</strong> on unworn items with tags",
             "line_3": "<strong>Made in Östersund, Sweden</strong>"
           }
         },
