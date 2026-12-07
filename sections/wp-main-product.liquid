@@ -34,6 +34,50 @@
   if crumb == blank
     assign crumb = product.collections.first
   endif
+
+  # Color-filtered gallery. Each image belongs to the color named after the last
+  # " - " in its alt text ("Crewneck 200 - Pine Green"). Images with no matching
+  # color show for every color. If the selected color has no images, all show.
+  assign gallery_names = 'Color, Colour, Färg'
+  for b in section.blocks
+    if b.type == 'wp_variants' and b.settings.color_option_names != blank
+      assign gallery_names = b.settings.color_option_names
+    endif
+  endfor
+  assign gallery_names = gallery_names | downcase | split: ','
+  assign color_index = -1
+  assign color_values = ''
+  for option in product.options_with_values
+    assign oname = option.name | downcase | strip
+    for n in gallery_names
+      assign n = n | strip
+      if oname == n and color_index == -1
+        assign color_index = forloop.parentloop.index0
+        assign color_values = option.values | join: '|' | downcase | split: '|'
+      endif
+    endfor
+  endfor
+  assign media_colors = ''
+  assign selected_color = ''
+  assign filter_gallery = false
+  if color_index > -1 and section.settings.filter_media_by_color
+    assign selected_color = current.options[color_index] | downcase | strip
+    for media in product.media
+      assign mc = ''
+      assign alt_parts = media.alt | split: ' - '
+      if alt_parts.size > 1
+        assign mc = alt_parts | last | downcase | strip
+        unless color_values contains mc
+          assign mc = ''
+        endunless
+      endif
+      if mc == selected_color
+        assign filter_gallery = true
+      endif
+      assign media_colors = media_colors | append: mc | append: '|~|'
+    endfor
+  endif
+  assign media_colors = media_colors | split: '|~|'
 -%}
 
 <div class="wp wp-pdp-section wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
@@ -47,11 +91,19 @@
     {%- endif -%}
 
     <wp-product class="wp-pdp" data-section="{{ section.id }}" data-url="{{ product.url }}">
-      <div class="wp-pdp__gallery">
+      <div class="wp-pdp__gallery" data-color-index="{% if section.settings.filter_media_by_color %}{{ color_index }}{% else %}-1{% endif %}">
         {%- if product.media.size > 1 -%}
           <div class="wp-pdp__thumbs" role="list">
+            {%- assign first_shown = true -%}
             {%- for media in product.media -%}
-              <button type="button" class="wp-pdp__thumb" role="listitem" data-thumb="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }} of {{ product.media.size }}" {% if forloop.first %}aria-current="true"{% endif %}>
+              {%- liquid
+                assign mc = media_colors[forloop.index0] | default: ''
+                assign hide_media = false
+                if filter_gallery and mc != '' and mc != selected_color
+                  assign hide_media = true
+                endif
+              -%}
+              <button type="button" class="wp-pdp__thumb" role="listitem" data-thumb="{{ forloop.index0 }}" data-color="{{ mc | escape }}" aria-label="Show image {{ forloop.index }} of {{ product.media.size }}" {% if hide_media %}hidden{% elsif first_shown %}aria-current="true"{% assign first_shown = false %}{% endif %}>
                 {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100, 200', sizes: '84px', alt: '' }}
               </button>
             {%- endfor -%}
@@ -59,15 +111,23 @@
         {%- endif -%}
         <div class="wp-pdp__stage wp-media">
           <div class="wp-pdp__track" data-track tabindex="0" aria-label="Product images">
+            {%- assign first_shown = true -%}
             {%- for media in product.media -%}
-              <div class="wp-pdp__slide" data-media-id="{{ media.id }}">
+              {%- liquid
+                assign mc = media_colors[forloop.index0] | default: ''
+                assign hide_media = false
+                if filter_gallery and mc != '' and mc != selected_color
+                  assign hide_media = true
+                endif
+              -%}
+              <div class="wp-pdp__slide" data-media-id="{{ media.id }}" data-color="{{ mc | escape }}" {% if hide_media %}hidden{% endif %}>
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
                     {%- liquid
-                      if forloop.first
+                      assign img_loading = 'lazy'
+                      if first_shown and hide_media == false
                         assign img_loading = 'eager'
-                      else
-                        assign img_loading = 'lazy'
+                        assign first_shown = false
                       endif
                     -%}
                     <button type="button" class="wp-pdp__zoom-btn" data-zoom="{{ media | image_url: width: 2400 }}" aria-label="Zoom image {{ forloop.index }}">{{ media | image_url: width: 1600 | image_tag: loading: img_loading, widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title }}</button>
@@ -87,7 +147,17 @@
           {%- endif -%}
           {%- if product.media.size > 1 -%}
             <div class="wp-pdp__dots" aria-hidden="true">
-              {%- for media in product.media -%}<span class="wp-pdp__dot{% if forloop.first %} is-active{% endif %}"></span>{%- endfor -%}
+              {%- assign first_shown = true -%}
+              {%- for media in product.media -%}
+                {%- liquid
+                  assign mc = media_colors[forloop.index0] | default: ''
+                  assign hide_media = false
+                  if filter_gallery and mc != '' and mc != selected_color
+                    assign hide_media = true
+                  endif
+                -%}
+                <span class="wp-pdp__dot{% if first_shown and hide_media == false %} is-active{% assign first_shown = false %}{% endif %}" data-color="{{ mc | escape }}" {% if hide_media %}hidden{% endif %}></span>
+              {%- endfor -%}
             </div>
           {%- endif -%}
         </div>
@@ -119,14 +189,46 @@
               </div>
 
             {%- when 'wp_bullets' -%}
-              <ul class="wp-pdp__bullets" {{ block.shopify_attributes }}>
-                {%- for i in (1..4) -%}
-                  {%- capture key -%}bullet_{{ i }}{%- endcapture -%}
-                  {%- if block.settings[key] != blank -%}
-                    <li><span aria-hidden="true">✓</span>{{ block.settings[key] }}</li>
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
+              {%- liquid
+                assign mf_benefits = ''
+                if block.settings.use_metafields
+                  for i in (1..3)
+                    assign mkey = 'benefit_' | append: i
+                    assign mval = product.metafields.custom[mkey].value | strip
+                    if mval != blank
+                      assign mf_benefits = mf_benefits | append: mval | append: '|||'
+                    endif
+                  endfor
+                endif
+                assign mf_list = mf_benefits | split: '|||'
+              -%}
+              {%- if mf_list.size > 0 -%}
+                <ul class="wp-pdp__bullets" {{ block.shopify_attributes }}>
+                  {%- for b in mf_list -%}
+                    <li><span aria-hidden="true">✓</span>{{ b | escape }}</li>
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                {%- liquid
+                  assign has_manual = false
+                  for i in (1..4)
+                    assign key = 'bullet_' | append: i
+                    if block.settings[key] != blank
+                      assign has_manual = true
+                    endif
+                  endfor
+                -%}
+                {%- if has_manual -%}
+                  <ul class="wp-pdp__bullets" {{ block.shopify_attributes }}>
+                    {%- for i in (1..4) -%}
+                      {%- capture key -%}bullet_{{ i }}{%- endcapture -%}
+                      {%- if block.settings[key] != blank -%}
+                        <li><span aria-hidden="true">✓</span>{{ block.settings[key] }}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              {%- endif -%}
 
             {%- when 'wp_text' -%}
               <div class="wp-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
@@ -326,10 +428,41 @@
               {%- endif -%}
 
             {%- when 'wp_accordion' -%}
-              <details class="wp-pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-                <summary>{{ block.settings.title }}<span aria-hidden="true" class="wp-faq__icon"></span></summary>
-                <div class="wp-rte wp-pdp__acc-body">{{ block.settings.content }}</div>
-              </details>
+              {%- liquid
+                # A source other than 'none' reads that product metafield first and
+                # falls back to the block's own content when the metafield is empty.
+                assign acc_body = block.settings.content
+                assign acc_symbols = blank
+                case block.settings.source
+                  when 'fit'
+                    if product.metafields.custom.fit != blank
+                      assign acc_body = product.metafields.custom.fit | metafield_tag
+                    endif
+                  when 'care'
+                    if product.metafields.custom.care != blank
+                      assign acc_body = product.metafields.custom.care | metafield_tag
+                    endif
+                    assign acc_symbols = product.metafields.custom.care_symbols.value
+                  when 'shipping_returns'
+                    if product.metafields.custom.shipping_returns != blank
+                      assign acc_body = product.metafields.custom.shipping_returns | metafield_tag
+                    endif
+                endcase
+                assign acc_text = acc_body | strip_html | strip
+              -%}
+              {%- if acc_text != blank or acc_symbols != blank -%}
+                <details class="wp-pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title }}<span aria-hidden="true" class="wp-faq__icon"></span></summary>
+                  <div class="wp-pdp__acc-body">
+                    {%- if acc_text != blank -%}<div class="wp-rte">{{ acc_body }}</div>{%- endif -%}
+                    {%- if acc_symbols != blank -%}
+                      <ul class="wp-care" role="list">
+                        {%- for sym in acc_symbols -%}{%- render 'wp-care-symbol', label: sym -%}{%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- endif -%}
 
             {%- when 'wp_specs' -%}
               <details class="wp-pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
@@ -337,15 +470,45 @@
                 <div class="wp-pdp__acc-body">
                   {%- if block.settings.intro != blank -%}<div class="wp-rte" style="margin-bottom: 8px">{{ block.settings.intro }}</div>{%- endif -%}
                   <dl class="wp-pdp__specs">
-                    {%- if block.settings.auto_weight and weight != '' -%}
+                    {%- liquid
+                      # With use_metafields on, Weight, Layer, Fabric and Composition come from
+                      # product metafields; Weight and Layer fall back to the title-based values.
+                      # Manual rows with one of those labels are then skipped.
+                      assign shown = ''
+                      if block.settings.use_metafields
+                        assign mf = product.metafields.custom
+                        assign spec_weight = mf.fabric_weight.value
+                        if spec_weight == blank and weight != ''
+                          if weight == 'LITE'
+                            assign spec_weight = 'LITE'
+                          else
+                            assign spec_weight = weight | append: ' g/m²'
+                          endif
+                        endif
+                        assign spec_layer = mf.layer.value | join: ', '
+                        if spec_layer == blank and weight != ''
+                          assign spec_layer = layer_name
+                        endif
+                        assign shown = '|weight|layer|fabric|composition|'
+                      endif
+                    -%}
+                    {%- if block.settings.use_metafields -%}
+                      {%- if spec_weight != blank -%}<div><dt>Weight</dt><dd>{{ spec_weight | escape }}</dd></div>{%- endif -%}
+                      {%- if spec_layer != blank -%}<div><dt>Layer</dt><dd>{{ spec_layer | escape }}</dd></div>{%- endif -%}
+                      {%- if mf.fabric != blank -%}<div><dt>Fabric</dt><dd>{{ mf.fabric.value | escape }}</dd></div>{%- endif -%}
+                      {%- if mf.composition != blank -%}<div><dt>Composition</dt><dd>{{ mf.composition.value | escape }}</dd></div>{%- endif -%}
+                    {%- elsif block.settings.auto_weight and weight != '' -%}
                       <div><dt>Weight</dt><dd>{% if weight == 'LITE' %}LITE{% else %}{{ weight }} g/m²{% endif %}</dd></div>
                       <div><dt>Layer</dt><dd>{{ layer_name }}</dd></div>
                     {%- endif -%}
                     {%- for i in (1..5) -%}
                       {%- capture k -%}label_{{ i }}{%- endcapture -%}
                       {%- capture v -%}value_{{ i }}{%- endcapture -%}
+                      {%- capture key -%}|{{ block.settings[k] | downcase | strip }}|{%- endcapture -%}
                       {%- if block.settings[k] != blank and block.settings[v] != blank -%}
-                        <div><dt>{{ block.settings[k] }}</dt><dd>{{ block.settings[v] }}</dd></div>
+                        {%- unless shown contains key -%}
+                          <div><dt>{{ block.settings[k] }}</dt><dd>{{ block.settings[v] }}</dd></div>
+                        {%- endunless -%}
                       {%- endif -%}
                     {%- endfor -%}
                   </dl>
@@ -420,6 +583,8 @@
 .wp-pdp__dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
 .wp-pdp__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--wp-line); }
 .wp-pdp__dot.is-active { background: var(--wp-ink); }
+.wp-pdp__slide[hidden], .wp-pdp__thumb[hidden], .wp-pdp__dot[hidden] { display: none; }
+.wp-pdp__gallery.is-single .wp-pdp__thumbs, .wp-pdp__gallery.is-single .wp-pdp__dots { display: none; }
 .wp-pdp__info { display: flex; flex-direction: column; gap: 20px; max-width: 520px; position: sticky; top: 16px; }
 .wp-pdp__title { margin: 0; font-family: var(--font-heading--family, inherit); font-size: calc(32px * var(--wp-hs, 1)); line-height: 1.15; font-weight: 800; text-transform: uppercase; color: var(--wp-heading-user, var(--wp-ink)); }
 .wp--case-normal .wp-pdp__title { text-transform: none; }
@@ -511,6 +676,9 @@ input:checked + .wp-pdp__chip { background: var(--wp-size-sel-bg, var(--wp-ink))
 .wp-pdp__specs div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--wp-line-soft); }
 .wp-pdp__specs dt { margin: 0; }
 .wp-pdp__specs dd { margin: 0; font-weight: 700; color: var(--wp-ink); text-align: right; }
+.wp-care { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 12px; }
+.wp-care__item { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; font-size: 12px; line-height: 1.35; color: var(--wp-ink); }
+.wp-care__icon { flex: none; }
 .wp-pdp__sticky { display: none; }
 @media (max-width: 989px) {
   .wp-pdp { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -540,7 +708,10 @@ if (!customElements.get('wp-product')) {
       this.addBtn = this.querySelector('[data-add]');
       this.track = this.querySelector('[data-track]');
       this.querySelectorAll('.wp-pdp__option input[type="radio"], .wp-pdp__option [data-option-select]').forEach((input) => input.addEventListener('change', () => this.onOptionChange()));
-      this.querySelectorAll('[data-thumb]').forEach((btn) => btn.addEventListener('click', () => this.goTo(Number(btn.dataset.thumb))));
+      this.gallery = this.querySelector('.wp-pdp__gallery');
+      this.colorIndex = this.gallery ? Number(this.gallery.dataset.colorIndex) : -1;
+      this.querySelectorAll('[data-thumb]').forEach((btn) => btn.addEventListener('click', () => this.goTo(this.visible('[data-thumb]').indexOf(btn))));
+      this.markSingle();
       if (this.track) this.track.addEventListener('scroll', () => { window.clearTimeout(this._st); this._st = window.setTimeout(() => this.syncGallery(), 60); }, { passive: true });
       this.querySelectorAll('[data-qty]').forEach((btn) => btn.addEventListener('click', () => {
         const input = this.querySelector('[data-qty-input]');
@@ -625,10 +796,12 @@ if (!customElements.get('wp-product')) {
         btn.textContent = variant.available ? btn.dataset.label + (btn.dataset.priceInButton === 'true' ? ' · ' + variant.price : '') : btn.dataset.soldOut;
       }
       this.updateStock(variant);
-      if (variant.media && !keepStatus) {
-        const slides = Array.from(this.querySelectorAll('.wp-pdp__slide'));
-        const idx = slides.findIndex((s) => Number(s.dataset.mediaId) === variant.media);
-        if (idx > -1) this.goTo(idx);
+      if (!keepStatus) {
+        const changed = this.filterMedia(variant);
+        const slides = this.visible('.wp-pdp__slide');
+        const idx = variant.media ? slides.findIndex((s) => Number(s.dataset.mediaId) === variant.media) : -1;
+        if (idx > -1) this.goTo(idx, changed);
+        else if (changed) this.goTo(0, true);
       }
       if (keepStatus) return;
       const url = new URL(window.location.href);
@@ -643,9 +816,33 @@ if (!customElements.get('wp-product')) {
       el.hidden = !show;
       if (show) el.textContent = 'Only ' + n + ' left in this size';
     }
-    goTo(i) {
+    visible(selector) {
+      return Array.from(this.querySelectorAll(selector)).filter((el) => !el.hidden);
+    }
+    filterMedia(variant) {
+      // Show the selected color's images plus any image not tied to a color.
+      if (!this.gallery || this.colorIndex < 0 || !variant) return false;
+      const color = String(variant.options[this.colorIndex] || '').toLowerCase().trim();
+      const slides = Array.from(this.querySelectorAll('.wp-pdp__slide'));
+      const hasOwn = slides.some((s) => s.dataset.color === color);
+      if (color === this._color) return false;
+      this._color = color;
+      let changed = false;
+      ['.wp-pdp__slide', '[data-thumb]', '.wp-pdp__dot'].forEach((sel) => {
+        this.querySelectorAll(sel).forEach((el) => {
+          const hide = hasOwn && !!el.dataset.color && el.dataset.color !== color;
+          if (el.hidden !== hide) { el.hidden = hide; changed = true; }
+        });
+      });
+      this.markSingle();
+      return changed;
+    }
+    markSingle() {
+      if (this.gallery) this.gallery.classList.toggle('is-single', this.visible('.wp-pdp__slide').length < 2);
+    }
+    goTo(i, instant) {
       if (!this.track) return;
-      this.track.scrollTo({ left: this.track.clientWidth * i, behavior: 'smooth' });
+      this.track.scrollTo({ left: this.track.clientWidth * i, behavior: instant ? 'instant' : 'smooth' });
       this.markActive(i);
     }
     syncGallery() {
@@ -653,8 +850,8 @@ if (!customElements.get('wp-product')) {
       this.markActive(Math.round(this.track.scrollLeft / this.track.clientWidth));
     }
     markActive(i) {
-      this.querySelectorAll('[data-thumb]').forEach((t, j) => t.setAttribute('aria-current', j === i ? 'true' : 'false'));
-      this.querySelectorAll('.wp-pdp__dot').forEach((d, j) => d.classList.toggle('is-active', j === i));
+      this.visible('[data-thumb]').forEach((t, j) => t.setAttribute('aria-current', j === i ? 'true' : 'false'));
+      this.visible('.wp-pdp__dot').forEach((d, j) => d.classList.toggle('is-active', j === i));
     }
     setupSticky() {
       const bar = this.querySelector('[data-sticky]');
@@ -727,6 +924,13 @@ if (!customElements.get('wp-product')) {
       "label": "Show weight badge on the image",
       "default": true,
       "info": "Read from LITE, 200, 400, 600 or 800 in the product title."
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_media_by_color",
+      "label": "Show only the selected color's images",
+      "info": "An image belongs to a color when its alt text ends in \" - Color\", for example \"Crewneck 200 - Pine Green\". Images without a color show for every color.",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -1023,6 +1227,13 @@ if (!customElements.get('wp-product')) {
       "type": "wp_bullets",
       "name": "Benefit bullets",
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_metafields",
+          "label": "Use the product's Benefit 1–3 metafields",
+          "info": "When a product has any Benefit metafield filled in, only those show. Otherwise the bullets below are used.",
+          "default": true
+        },
         {
           "type": "text",
           "id": "bullet_1",
@@ -1439,6 +1650,19 @@ if (!customElements.get('wp-product')) {
           "default": "Details"
         },
         {
+          "type": "select",
+          "id": "source",
+          "label": "Product metafield",
+          "info": "Shows the product's own text from this metafield. Edit it on each product in Shopify admin. When it is empty, the content below is shown.",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "fit", "label": "PDP · Fit" },
+            { "value": "care", "label": "PDP · Care, with care symbols" },
+            { "value": "shipping_returns", "label": "PDP · Shipping and returns" }
+          ],
+          "default": "none"
+        },
+        {
           "type": "richtext",
           "id": "content",
           "label": "Content",
@@ -1469,9 +1693,17 @@ if (!customElements.get('wp-product')) {
         },
         {
           "type": "checkbox",
+          "id": "use_metafields",
+          "label": "Use product metafields",
+          "info": "Shows Weight, Layer, Fabric and Composition from each product's PDP metafields. The rows below add more lines.",
+          "default": true
+        },
+        {
+          "type": "checkbox",
           "id": "auto_weight",
           "label": "Add weight and layer from the title",
-          "default": true
+          "default": true,
+          "visible_if": "{{ block.settings.use_metafields == false }}"
         },
         {
           "type": "text",
