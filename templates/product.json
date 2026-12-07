@@ -31,6 +31,7 @@
         "bullets": {
           "type": "wp_bullets",
           "settings": {
+            "use_metafields": true,
             "bullet_1": "Warm when you stop, breathable when you move",
             "bullet_2": "Terry loops inside trap warm air",
             "bullet_3": "No side seams, so nothing rubs under a pack",
