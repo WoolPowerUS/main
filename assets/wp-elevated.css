@@ -304,3 +304,10 @@ body .wp-size-chart__how dt { font-weight: 600; font-size: 11px; letter-spacing:
 body .wp-size-chart__contact a { font-weight: 500; }
 body .wp-size-chart__open { border: 0; box-shadow: none; background-color: transparent; padding: 0 0 4px; min-height: 0; text-decoration: none; color: var(--wp-ink); }
 @media (max-width: 749px) { body .wp-pdp__add { letter-spacing: 0.12em; } }
+
+/* Size guide on the Size line. The legend sits above the fieldset's content
+   box, so pin both to a fixed line box and lift the guide onto the legend. */
+body .wp-pdp__option--has-guide > legend { line-height: 20px; margin-bottom: 14px; }
+body .wp-pdp__guide { inset-block-start: -34px; height: 20px; display: flex; align-items: center; line-height: 1; }
+body .wp-pdp__guide .wp-size-chart__open { font-size: 11px; letter-spacing: 0.18em; gap: 8px; padding-bottom: 3px; }
+body .wp-size-chart__icon { width: 16px; height: 16px; }
