@@ -24,6 +24,8 @@ body .wp {
 body .wp__inner:not(.wp-hero__bleed) { max-width: 1440px; padding-inline: clamp(20px, 4vw, 64px); }
 body :is(wp-tabs, wp-layer-kit, wp-recommendations).wp__inner { display: block; }
 body .wp__inner--wide:not(.wp-hero__bleed) { max-width: 1600px; }
+/* A section set to Full width runs edge to edge, with a smaller side gutter. */
+body .wp--width-full .wp__inner:not(.wp-hero__bleed) { max-width: none; padding-inline: clamp(16px, 2.5vw, 40px); }
 @media (min-width: 750px) {
   body .wp { padding-block: calc(var(--wp-pt, 48px) * 1.35) calc(var(--wp-pb, 48px) * 1.35); }
 }
