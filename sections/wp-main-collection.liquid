@@ -150,6 +150,20 @@
         <div class="wp-plp__results">
           {%- if collection.products.size > 0 -%}
             <div class="wp-grid wp-plp__grid" data-grid style="--wp-cols: {{ section.settings.columns }}; --wp-cols-mobile: {{ section.settings.columns_mobile }};">
+              {%- liquid
+                # Per-color cards: the active color filter values, as |value| for matching.
+                assign active_colors = ''
+                if section.settings.card_per_color
+                  for filter in collection.filters
+                    assign cflabel = filter.label | downcase
+                    if filter.presentation == 'swatch' or cflabel contains 'color' or cflabel contains 'colour' or cflabel contains 'färg'
+                      for value in filter.active_values
+                        assign active_colors = active_colors | append: '|' | append: value.label | downcase | strip | append: '|'
+                      endfor
+                    endif
+                  endfor
+                endif
+              -%}
               {%- assign promo_at = -1 -%}
               {%- for block in section.blocks -%}
                 {%- if block.type == 'promo' -%}{%- assign promo_at = block.settings.position | minus: 1 -%}{%- endif -%}
@@ -177,7 +191,43 @@
                     {%- endif -%}
                   {%- endfor -%}
                 {%- endif -%}
-                {% render 'wp-product-card', product: product, quick_add: section.settings.quick_add, image_loading: img_loading %}
+                {%- liquid
+                  assign card_colors = nil
+                  if section.settings.card_per_color
+                    for option in product.options_with_values
+                      assign oname = option.name | downcase
+                      if oname == 'color' or oname == 'colour' or oname == 'färg'
+                        if option.values.size > 1
+                          assign card_colors = option.values
+                        endif
+                      endif
+                    endfor
+                  endif
+                  assign rendered = 0
+                -%}
+                {%- if card_colors -%}
+                  {%- for value in card_colors -%}
+                    {%- liquid
+                      assign show_color = true
+                      if active_colors != ''
+                        assign ckey = value | downcase | strip | prepend: '|' | append: '|'
+                        unless active_colors contains ckey
+                          assign show_color = false
+                        endunless
+                      endif
+                      if show_color and rendered > 0
+                        assign img_loading = 'lazy'
+                      endif
+                    -%}
+                    {%- if show_color -%}
+                      {%- assign rendered = rendered | plus: 1 -%}
+                      {% render 'wp-product-card', product: product, quick_add: section.settings.quick_add, image_loading: img_loading, color: value.name %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                {%- if rendered == 0 -%}
+                  {% render 'wp-product-card', product: product, quick_add: section.settings.quick_add, image_loading: img_loading %}
+                {%- endif -%}
               {%- endfor -%}
             </div>
           {%- else -%}
@@ -346,7 +396,7 @@ if (!customElements.get('wp-collection')) {
         const grid = this.querySelector('[data-grid]');
         fresh.querySelectorAll('[data-grid] > *').forEach((card) => grid.appendChild(card));
         const total = Number(link.dataset.total) || 0;
-        const shown = grid.querySelectorAll('.wp-card').length;
+        const shown = new Set(Array.from(grid.querySelectorAll('.wp-card[data-product-id]'), (c) => c.dataset.productId)).size;
         const label = this.querySelector('[data-shown-label]'); if (label) label.textContent = 'Showing ' + shown + ' of ' + total;
         const bar = this.querySelector('[data-progress]'); if (bar && total) bar.style.width = Math.round(shown / total * 100) + '%';
         const next = fresh.querySelector('[data-load-more]');
@@ -380,6 +430,13 @@ if (!customElements.get('wp-collection')) {
       "step": 1,
       "default": 3,
       "info": "Tablets show up to 3 per row."
+    },
+    {
+      "type": "checkbox",
+      "id": "card_per_color",
+      "label": "Show each color as its own card",
+      "info": "Products with more than one color get a card per color, with that color's images and quick add. Uses images whose alt text ends in \" - Color\". Product counts and pages still count products.",
+      "default": false
     },
     {
       "type": "select",
