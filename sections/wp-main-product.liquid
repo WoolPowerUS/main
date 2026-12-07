@@ -326,10 +326,41 @@
               {%- endif -%}
 
             {%- when 'wp_accordion' -%}
-              <details class="wp-pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-                <summary>{{ block.settings.title }}<span aria-hidden="true" class="wp-faq__icon"></span></summary>
-                <div class="wp-rte wp-pdp__acc-body">{{ block.settings.content }}</div>
-              </details>
+              {%- liquid
+                # A source other than 'none' reads that product metafield first and
+                # falls back to the block's own content when the metafield is empty.
+                assign acc_body = block.settings.content
+                assign acc_symbols = blank
+                case block.settings.source
+                  when 'fit'
+                    if product.metafields.custom.fit != blank
+                      assign acc_body = product.metafields.custom.fit | metafield_tag
+                    endif
+                  when 'care'
+                    if product.metafields.custom.care != blank
+                      assign acc_body = product.metafields.custom.care | metafield_tag
+                    endif
+                    assign acc_symbols = product.metafields.custom.care_symbols.value
+                  when 'shipping_returns'
+                    if product.metafields.custom.shipping_returns != blank
+                      assign acc_body = product.metafields.custom.shipping_returns | metafield_tag
+                    endif
+                endcase
+                assign acc_text = acc_body | strip_html | strip
+              -%}
+              {%- if acc_text != blank or acc_symbols != blank -%}
+                <details class="wp-pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title }}<span aria-hidden="true" class="wp-faq__icon"></span></summary>
+                  <div class="wp-pdp__acc-body">
+                    {%- if acc_text != blank -%}<div class="wp-rte">{{ acc_body }}</div>{%- endif -%}
+                    {%- if acc_symbols != blank -%}
+                      <ul class="wp-care" role="list">
+                        {%- for sym in acc_symbols -%}{%- render 'wp-care-symbol', label: sym -%}{%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- endif -%}
 
             {%- when 'wp_specs' -%}
               <details class="wp-pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
@@ -337,15 +368,45 @@
                 <div class="wp-pdp__acc-body">
                   {%- if block.settings.intro != blank -%}<div class="wp-rte" style="margin-bottom: 8px">{{ block.settings.intro }}</div>{%- endif -%}
                   <dl class="wp-pdp__specs">
-                    {%- if block.settings.auto_weight and weight != '' -%}
+                    {%- liquid
+                      # With use_metafields on, Weight, Layer, Fabric and Composition come from
+                      # product metafields; Weight and Layer fall back to the title-based values.
+                      # Manual rows with one of those labels are then skipped.
+                      assign shown = ''
+                      if block.settings.use_metafields
+                        assign mf = product.metafields.custom
+                        assign spec_weight = mf.fabric_weight.value
+                        if spec_weight == blank and weight != ''
+                          if weight == 'LITE'
+                            assign spec_weight = 'LITE'
+                          else
+                            assign spec_weight = weight | append: ' g/m²'
+                          endif
+                        endif
+                        assign spec_layer = mf.layer.value | join: ', '
+                        if spec_layer == blank and weight != ''
+                          assign spec_layer = layer_name
+                        endif
+                        assign shown = '|weight|layer|fabric|composition|'
+                      endif
+                    -%}
+                    {%- if block.settings.use_metafields -%}
+                      {%- if spec_weight != blank -%}<div><dt>Weight</dt><dd>{{ spec_weight | escape }}</dd></div>{%- endif -%}
+                      {%- if spec_layer != blank -%}<div><dt>Layer</dt><dd>{{ spec_layer | escape }}</dd></div>{%- endif -%}
+                      {%- if mf.fabric != blank -%}<div><dt>Fabric</dt><dd>{{ mf.fabric.value | escape }}</dd></div>{%- endif -%}
+                      {%- if mf.composition != blank -%}<div><dt>Composition</dt><dd>{{ mf.composition.value | escape }}</dd></div>{%- endif -%}
+                    {%- elsif block.settings.auto_weight and weight != '' -%}
                       <div><dt>Weight</dt><dd>{% if weight == 'LITE' %}LITE{% else %}{{ weight }} g/m²{% endif %}</dd></div>
                       <div><dt>Layer</dt><dd>{{ layer_name }}</dd></div>
                     {%- endif -%}
                     {%- for i in (1..5) -%}
                       {%- capture k -%}label_{{ i }}{%- endcapture -%}
                       {%- capture v -%}value_{{ i }}{%- endcapture -%}
+                      {%- capture key -%}|{{ block.settings[k] | downcase | strip }}|{%- endcapture -%}
                       {%- if block.settings[k] != blank and block.settings[v] != blank -%}
-                        <div><dt>{{ block.settings[k] }}</dt><dd>{{ block.settings[v] }}</dd></div>
+                        {%- unless shown contains key -%}
+                          <div><dt>{{ block.settings[k] }}</dt><dd>{{ block.settings[v] }}</dd></div>
+                        {%- endunless -%}
                       {%- endif -%}
                     {%- endfor -%}
                   </dl>
@@ -511,6 +572,9 @@ input:checked + .wp-pdp__chip { background: var(--wp-size-sel-bg, var(--wp-ink))
 .wp-pdp__specs div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--wp-line-soft); }
 .wp-pdp__specs dt { margin: 0; }
 .wp-pdp__specs dd { margin: 0; font-weight: 700; color: var(--wp-ink); text-align: right; }
+.wp-care { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 12px; }
+.wp-care__item { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; font-size: 12px; line-height: 1.35; color: var(--wp-ink); }
+.wp-care__icon { flex: none; }
 .wp-pdp__sticky { display: none; }
 @media (max-width: 989px) {
   .wp-pdp { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -1439,6 +1503,19 @@ if (!customElements.get('wp-product')) {
           "default": "Details"
         },
         {
+          "type": "select",
+          "id": "source",
+          "label": "Product metafield",
+          "info": "Shows the product's own text from this metafield. Edit it on each product in Shopify admin. When it is empty, the content below is shown.",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "fit", "label": "PDP · Fit" },
+            { "value": "care", "label": "PDP · Care, with care symbols" },
+            { "value": "shipping_returns", "label": "PDP · Shipping and returns" }
+          ],
+          "default": "none"
+        },
+        {
           "type": "richtext",
           "id": "content",
           "label": "Content",
@@ -1469,9 +1546,17 @@ if (!customElements.get('wp-product')) {
         },
         {
           "type": "checkbox",
+          "id": "use_metafields",
+          "label": "Use product metafields",
+          "info": "Shows Weight, Layer, Fabric and Composition from each product's PDP metafields. The rows below add more lines.",
+          "default": true
+        },
+        {
+          "type": "checkbox",
           "id": "auto_weight",
           "label": "Add weight and layer from the title",
-          "default": true
+          "default": true,
+          "visible_if": "{{ block.settings.use_metafields == false }}"
         },
         {
           "type": "text",

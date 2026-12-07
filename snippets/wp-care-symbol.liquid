@@ -1,0 +1,56 @@
+{% doc %}
+  Renders one care-label symbol as inline SVG, with its text as the label.
+
+  @param {string} label - A choice from the product metafield custom.care_symbols.
+
+  @example
+  {% render 'wp-care-symbol', label: 'Machine wash 60°C / 140°F' %}
+{% enddoc %}
+{%- liquid
+  assign l = label | downcase
+  assign kind = ''
+  assign temp = ''
+  if l contains 'machine wash'
+    assign kind = 'wash'
+    assign temp = l | split: '°' | first | split: ' ' | last
+  elsif l contains 'hand wash'
+    assign kind = 'hand'
+  elsif l contains 'bleach'
+    assign kind = 'nobleach'
+  elsif l contains 'do not tumble'
+    assign kind = 'notumble'
+  elsif l contains 'tumble'
+    assign kind = 'tumble'
+  elsif l contains 'do not iron'
+    assign kind = 'noiron'
+  elsif l contains 'iron medium'
+    assign kind = 'iron2'
+  elsif l contains 'iron'
+    assign kind = 'iron1'
+  elsif l contains 'do not dry clean'
+    assign kind = 'noclean'
+  elsif l contains 'dry clean'
+    assign kind = 'clean'
+  endif
+-%}
+<li class="wp-care__item">
+  <svg class="wp-care__icon" aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    {%- case kind -%}
+      {%- when 'wash' or 'hand' -%}
+        <path d="M5 12l3.5 20h23L35 12"/><path d="M5 12c3 2.5 5 2.5 7.5 0s5-2.5 7.5 0 5 2.5 7.5 0 5-2.5 7.5 0"/>
+        {%- if kind == 'wash' -%}<text x="20" y="27" text-anchor="middle" font-size="10" font-family="inherit" fill="currentColor" stroke="none">{{ temp }}</text>{%- else -%}<path d="M15 26c2-5 5-6 10-6"/>{%- endif -%}
+      {%- when 'nobleach' -%}
+        <path d="M20 7L35 33H5z"/><path d="M8 8l24 26M32 8L8 34"/>
+      {%- when 'tumble' or 'notumble' -%}
+        <rect x="6" y="6" width="28" height="28"/><circle cx="20" cy="20" r="10"/>
+        {%- if kind == 'tumble' -%}<circle cx="20" cy="20" r="1.8" fill="currentColor" stroke="none"/>{%- else -%}<path d="M6 6l28 28M34 6L6 34"/>{%- endif -%}
+      {%- when 'iron1' or 'iron2' or 'noiron' -%}
+        <path d="M6 30h29l-3-14c-.4-2-2-3-4-3H15"/><path d="M6 30c0-6 4-10 12-10h15"/>
+        {%- if kind == 'iron1' -%}<circle cx="21" cy="25" r="1.6" fill="currentColor" stroke="none"/>{%- elsif kind == 'iron2' -%}<circle cx="18" cy="25" r="1.6" fill="currentColor" stroke="none"/><circle cx="24" cy="25" r="1.6" fill="currentColor" stroke="none"/>{%- else -%}<path d="M8 8l24 26M32 8L8 34"/>{%- endif -%}
+      {%- when 'clean' or 'noclean' -%}
+        <circle cx="20" cy="20" r="13"/>
+        {%- if kind == 'clean' -%}<text x="20" y="25" text-anchor="middle" font-size="14" font-family="inherit" fill="currentColor" stroke="none">P</text>{%- else -%}<path d="M8 8l24 24M32 8L8 32"/>{%- endif -%}
+    {%- endcase -%}
+  </svg>
+  <span>{{ label | escape }}</span>
+</li>
