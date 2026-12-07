@@ -84,6 +84,18 @@
   if chart_data == blank
     assign chart = ''
   endif
+
+  # Show only the measurements that matter: tops get chest and arm length,
+  # bottoms and underwear get waist, seat and inner leg length.
+  assign is_bottom = false
+  if ptype == 'long johns' or ptype == 'underwear'
+    assign is_bottom = true
+  endif
+  if is_bottom
+    assign hide_rows = 'chest|arm length'
+  else
+    assign hide_rows = 'waist|seat|inner leg length'
+  endif
 -%}
 {%- if chart != blank -%}
   <button type="button" class="wp-link wp-size-chart__open" data-size-chart-open aria-haspopup="dialog">{%- render 'wp-icon-ruler' -%}{{ label }}</button>
@@ -108,19 +120,20 @@
       <p class="wp-size-chart__note">US sizes are approximate. If you are between sizes, choose the larger size.</p>
     {%- else -%}
       <p class="wp-size-chart__intro">Body measurements in inches. A value like “-34” means up to 34 inches.</p>
-      {%- render 'wp-size-chart-table', data: chart_data -%}
+      {%- render 'wp-size-chart-table', data: chart_data, hide_rows: hide_rows -%}
       {%- if chart != 'men' -%}
         <p class="wp-size-chart__note"><strong>For women:</strong> Our sizes started as unisex, so please double-check your size.</p>
       {%- endif -%}
       <dl class="wp-size-chart__how">
         <dt>How to measure</dt>
-        {%- unless chart == 'women_lite_bottoms' -%}
+        {%- if is_bottom -%}
+          <dd><strong>Waist:</strong> around your natural waist.</dd>
+          <dd><strong>Seat:</strong> around the widest point of the seat.</dd>
+          <dd><strong>Inner leg length:</strong> from the crotch to the floor.</dd>
+        {%- else -%}
           <dd><strong>Chest:</strong> around the widest point, under the armpits.</dd>
           <dd><strong>Arm length:</strong> from the outer shoulder point to the wrist.</dd>
-        {%- endunless -%}
-        <dd><strong>Waist:</strong> around your natural waist.</dd>
-        <dd><strong>Seat:</strong> around the widest point of the seat.</dd>
-        <dd><strong>Inner leg length:</strong> from the crotch to the floor.</dd>
+        {%- endif -%}
       </dl>
     {%- endif -%}
 
