@@ -243,6 +243,7 @@
         "heading": "",
         "text": "",
         "columns": 4,
+        "mobile_swipe": true,
         "style": "plain",
         "layout": "stacked",
         "icon_color": "{{ settings.color_palette.color2 }}",

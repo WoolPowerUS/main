@@ -323,3 +323,13 @@ body :is(.wp p, .wp-rte, .wp-rte p, .wp-rte li, .wp-hero__text, .wp-icons__text,
   font-size: var(--font-paragraph--size, 12px);
 }
 body .wp-quotes__item blockquote { font-weight: 400; }
+
+/* ---------- Product page on phones ----------
+   Title, rating and price sit above the gallery; the rest of the buy column follows it. */
+@media (max-width: 749px) {
+  body .wp-pdp__info { display: contents; }
+  body .wp-pdp__gallery { order: 1; }
+  body .wp-pdp__info > * { order: 2; }
+  body .wp-pdp__info > :is(.wp-pdp__crumbs, .wp-pdp__title, .wp-pdp__rating, .wp-pdp__price) { order: 0; }
+  body .wp-icons--swipe { --wp-gutter: 20px; }
+}
