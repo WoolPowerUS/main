@@ -117,7 +117,8 @@
             "value_4": "",
             "label_5": "",
             "value_5": "",
-            "open": false
+            "open": false,
+            "use_metafields": true
           }
         },
         "fit": {
@@ -125,23 +126,26 @@
           "settings": {
             "title": "Fit",
             "content": "<p>Close fit with room for a base layer underneath. If you are between sizes, see the size guide.</p>",
-            "open": false
+            "open": false,
+            "source": "fit"
           }
         },
         "care": {
           "type": "wp_accordion",
           "settings": {
             "title": "Care",
-            "content": "<p>[Care instructions to confirm.]</p>",
-            "open": false
+            "content": "<p>Machine wash up to 140°F (60°C) with a wool detergent, and skip fabric softener. Between washes, airing is often enough.</p>",
+            "open": false,
+            "source": "care"
           }
         },
         "shipping": {
           "type": "wp_accordion",
           "settings": {
             "title": "Shipping and returns",
-            "content": "<p>Free US shipping over $[X]. Free exchanges within [X] days. Read our <a href=\"/policies/shipping-policy\" title=\"Shipping policy\">shipping policy</a> and <a href=\"/policies/refund-policy\" title=\"Refund policy\">refund policy</a>.</p>",
-            "open": false
+            "content": "<p>We ship within the United States. Standard delivery takes 4 to 8 business days for a flat $15.</p><p>Return or exchange unworn, unwashed items with their original tags within 30 days of purchase. Email <a href=\"mailto:support@woolpower.com\" title=\"Email Woolpower support\">support@woolpower.com</a> for a return number before you send anything back. Return shipping is paid by the customer, and underwear cannot be returned.</p><p>Read the full <a href=\"/policies/shipping-policy\" title=\"Shipping policy\">shipping policy</a> and <a href=\"/policies/refund-policy\" title=\"Refund policy\">refund policy</a>.</p>",
+            "open": false,
+            "source": "shipping_returns"
           }
         },
         "disclosures": {
