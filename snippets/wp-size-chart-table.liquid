@@ -4,11 +4,13 @@
   row is the row heading. Styled by wp-size-chart.
 
   @param {string} data - The chart text.
+  @param {string} [hide_rows] - Row headings to leave out, separated by "|", matched without case (e.g. "waist|seat").
 
   @example
   {% render 'wp-size-chart-table', data: "Size | S | M\nChest | 34-37 | 37-40" %}
 {% enddoc %}
 {%- assign lines = data | newline_to_br | split: '<br />' -%}
+{%- assign hidden = hide_rows | default: '' | downcase | split: '|' -%}
 <div class="wp-size-chart__scroll">
   <table class="wp-size-chart__table">
     {%- assign started = false -%}
@@ -23,6 +25,8 @@
         <tbody>
         {%- assign started = true -%}
       {%- else -%}
+        {%- assign row_name = cells[0] | strip | downcase -%}
+        {%- if hidden contains row_name -%}{%- continue -%}{%- endif -%}
         <tr>
           {%- for c in cells -%}
             {%- if forloop.first -%}<th scope="row">{{ c | strip | escape }}</th>{%- else -%}<td>{{ c | strip | escape }}</td>{%- endif -%}
