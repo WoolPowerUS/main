@@ -99,6 +99,7 @@
 .wp-card__quick-row { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .wp-card__quick-label { padding: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp-ink); }
 .wp-card__quick-label span { font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+legend.wp-card__quick-label { margin-bottom: 8px; }
 .wp-card__colors { display: flex; flex-wrap: wrap; gap: 8px; }
 .wp-card__color {
   width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, #9AA0A2);
