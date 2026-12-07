@@ -97,13 +97,15 @@ body .wp-grid { gap: 56px 24px; }
 body .wp-card { gap: 4px; }
 body .wp-card__media { background: var(--wp-frame); margin-bottom: 10px; }
 body .wp-card__media img { mix-blend-mode: multiply; }
-@media (hover: hover) { body .wp-card:hover .wp-card__media > a > img:first-child { transform: scale(1.025); } }
+@media (hover: hover) { body .wp-card:not(.has-alt):hover .wp-card__img { transform: scale(1.025); } }
 body .wp-card__quick { left: 0; right: 0; bottom: 0; padding: 14px; border-radius: 0; background: rgba(255,255,255,0.97); }
 body .wp-card__quick-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; }
 body .wp-card__size { border-radius: 0; height: 34px; font-weight: 500; }
 body .wp-card__swatches { order: 9; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--wp-text); }
 body .wp-swatch { width: 11px; height: 11px; }
-body .wp-swatch:first-child { outline-width: 1px; }
+body .wp-swatch.is-current { outline-width: 1px; }
+body .wp-card__color { width: 20px; height: 20px; }
+body .wp-card__quick-open { border-radius: 0; }
 body .wp-card__title { font-size: 14px; font-weight: 500; letter-spacing: 0.01em; line-height: 1.4; }
 body .wp-card__title:hover { color: var(--wp-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 body .wp-card__sub { font-size: 12.5px; color: var(--wp-text); }
@@ -311,3 +313,11 @@ body .wp-pdp__option--has-guide > legend { line-height: 20px; margin-bottom: 14p
 body .wp-pdp__guide { inset-block-start: -34px; height: 20px; display: flex; align-items: center; line-height: 1; }
 body .wp-pdp__guide .wp-size-chart__open { font-size: 11px; letter-spacing: 0.18em; gap: 8px; padding-bottom: 3px; }
 body .wp-size-chart__icon { width: 16px; height: 16px; }
+
+/* ---------- Paragraph size ----------
+   Body copy across the wp-* sections follows the theme's Paragraph size setting
+   (Theme settings > Typography), so one setting sizes all paragraph text. */
+body :is(.wp p, .wp-rte, .wp-rte p, .wp-rte li, .wp-hero__text, .wp-icons__text, .wp-finder__text, .wp-colhead__text, .wp-faq__intro, .wp-itiles__text, .wp-layers__text, .wp-pdp__bullets, .wp-pdp__acc-body, .wp-pdp__delivery, .wp-pdp__fit, .wp-quotes__item blockquote, .wp-quotes__row blockquote, .wp-size-chart__intro, .wp-size-chart__note, .wp-size-chart__contact, .wp-size-chart__how, .wp-quiz__intro, .wp-quiz__text) {
+  font-size: var(--font-paragraph--size, 12px);
+}
+body .wp-quotes__item blockquote { font-weight: 400; }
