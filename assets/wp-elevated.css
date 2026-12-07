@@ -170,7 +170,7 @@ body .wp-quotes__fit-track span { top: -4px; width: 9px; height: 9px; margin-lef
 
 /* ---------- Image with text (story) ---------- */
 body .wp-iwt__card { border-radius: 0; }
-body .wp-iwt__media { min-height: 560px; }
+@media (min-width: 750px) { body .wp-iwt__media { min-height: 560px; } }
 body .wp-iwt__body { padding: clamp(40px, 6vw, 104px); gap: 22px; }
 body .wp-iwt__body .wp-rte { font-size: 16px; line-height: 1.75; }
 body .wp-iwt__body .wp-btn { margin-top: 16px; }
@@ -208,7 +208,7 @@ body .wp-plp__progress { height: 1px; }
 body .wp-plp__more { margin-top: 72px; }
 
 /* ---------- Product page ---------- */
-body .wp-pdp { gap: clamp(40px, 5vw, 88px); grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+@media (min-width: 990px) { body .wp-pdp { gap: clamp(40px, 5vw, 88px); grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
 body .wp-pdp__crumbs { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 28px; }
 body .wp-pdp__crumbs [aria-current] { font-weight: 500; }
 body .wp-pdp__thumb { width: 72px; border-radius: 0; border-width: 1px; background: var(--wp-frame); }
@@ -217,7 +217,8 @@ body .wp-pdp__slide { background: var(--wp-frame); }
 body .wp-pdp__slide img { mix-blend-mode: multiply; }
 body .wp-pdp__dot { width: 5px; height: 5px; }
 body .wp-pdp__zoom-hint { border-radius: 0; font-weight: 500; letter-spacing: 0.08em; white-space: nowrap; }
-body .wp-pdp__info { gap: 24px; max-width: 480px; top: calc(var(--header-height, 0px) + 24px); }
+body .wp-pdp__info { gap: 24px; top: calc(var(--header-height, 0px) + 24px); }
+@media (min-width: 990px) { body .wp-pdp__info { max-width: 480px; } }
 body .wp-pdp__title {
   font-weight: 600; letter-spacing: 0.06em; line-height: 1.2;
   font-size: calc(clamp(22px, 2vw, 28px) * var(--wp-hs, 1));
@@ -289,3 +290,17 @@ body .wp-pills__img img { mix-blend-mode: multiply; }
   body .announcement-bar__text, body .announcement-bar__message, body .header-announcements p { font-size: 10px; letter-spacing: 0.12em; }
   body .wp-hero__text { font-size: 15px; }
 }
+
+/* ---------- Size guide dialog ---------- */
+body .wp-size-chart { border-radius: 0; }
+body .wp-size-chart__inner { padding: clamp(20px, 4vw, 40px); }
+body .wp-size-chart__title { font-weight: 600; letter-spacing: 0.08em; font-size: 18px; }
+body .wp-size-chart__close { border-radius: 0; background: transparent; font-weight: 300; }
+body .wp-size-chart__scroll { border-radius: 0; border-color: var(--wp-line-soft); }
+body .wp-size-chart__table thead th { font-weight: 600; font-size: 11.5px; letter-spacing: 0.14em; }
+body .wp-size-chart__table tbody th { font-weight: 500; background: #FFFFFF; }
+body .wp-size-chart__table th, body .wp-size-chart__table td { border-color: var(--wp-line-soft); }
+body .wp-size-chart__how dt { font-weight: 600; font-size: 11px; letter-spacing: 0.2em; }
+body .wp-size-chart__contact a { font-weight: 500; }
+body .wp-size-chart__open { border: 0; box-shadow: none; background-color: transparent; padding: 0 0 4px; min-height: 0; text-decoration: none; color: var(--wp-ink); }
+@media (max-width: 749px) { body .wp-pdp__add { letter-spacing: 0.12em; } }
