@@ -1,29 +1,23 @@
 <div class="wp wp-pills wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
   <div class="wp__inner">
     <nav class="wp-pills__row" aria-label="{{ section.settings.label | escape }}">
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign c = block.settings.collection
-          assign img = block.settings.image
-          if img == blank and c != blank
-            assign img = c.featured_image
-          endif
-          assign label = block.settings.label | default: c.title
-          assign url = block.settings.link | default: c.url
-          assign active = false
-          if collection and c != blank and c.handle == collection.handle
-            assign active = true
-          endif
-        -%}
-        <a class="wp-pills__pill{% if active %} is-active{% endif %}" href="{{ url | default: '#' }}" {% if active %}aria-current="page"{% endif %} {{ block.shopify_attributes }}>
-          {%- if section.settings.show_images -%}
-            <span class="wp-pills__img">
-              {%- if img != blank -%}{{ img | image_url: width: 96, height: 96, crop: 'top' | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
-            </span>
-          {%- endif -%}
-          <span>{{ label | default: 'Category' }}</span>
-        </a>
-      {%- endfor -%}
+      {%- liquid
+        # A collection's own Category pills metafield (a list of Category pill entries)
+        # replaces the pills set here in the theme editor.
+        assign custom_pills = nil
+        if collection and collection.metafields.custom.category_pills != blank
+          assign custom_pills = collection.metafields.custom.category_pills.value
+        endif
+      -%}
+      {%- if custom_pills -%}
+        {%- for pill in custom_pills -%}
+          {% render 'wp-category-pill', pill_collection: pill.collection.value, label: pill.label.value, url: pill.link.value, image: pill.image.value, show_image: section.settings.show_images %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {% render 'wp-category-pill', pill_collection: block.settings.collection, label: block.settings.label, url: block.settings.link, image: block.settings.image, show_image: section.settings.show_images, attributes: block.shopify_attributes %}
+        {%- endfor -%}
+      {%- endif -%}
     </nav>
   </div>
 </div>
@@ -44,6 +38,10 @@
   "name": "WP Category pills",
   "class": "wp-section",
   "settings": [
+    {
+      "type": "paragraph",
+      "content": "These pills are the default. To show different pills on one collection, fill in that collection's Category pills metafield in the admin."
+    },
     {
       "type": "text",
       "id": "label",

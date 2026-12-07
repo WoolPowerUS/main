@@ -1,0 +1,30 @@
+{%- doc -%}
+  One pill in the WP Category pills row.
+
+  @param {collection} [pill_collection] - The collection the pill points to
+  @param {string} [label] - Text on the pill (default: the collection's title)
+  @param {string} [url] - Link (default: the collection's URL)
+  @param {image} [image] - Image (default: the collection's image)
+  @param {boolean} [show_image] - Show the round image
+  @param {string} [attributes] - Theme editor attributes for a section block
+{%- enddoc -%}
+{%- liquid
+  assign img = image
+  if img == blank and pill_collection != blank
+    assign img = pill_collection.featured_image
+  endif
+  assign pill_label = label | default: pill_collection.title
+  assign pill_url = url | default: pill_collection.url
+  assign active = false
+  if collection and pill_collection != blank and pill_collection.handle == collection.handle
+    assign active = true
+  endif
+-%}
+<a class="wp-pills__pill{% if active %} is-active{% endif %}" href="{{ pill_url | default: '#' }}" {% if active %}aria-current="page"{% endif %} {{ attributes }}>
+  {%- if show_image -%}
+    <span class="wp-pills__img">
+      {%- if img != blank -%}{{ img | image_url: width: 96, height: 96, crop: 'top' | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+    </span>
+  {%- endif -%}
+  <span>{{ pill_label | default: 'Category' }}</span>
+</a>
