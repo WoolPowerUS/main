@@ -333,3 +333,11 @@ body .wp-quotes__item blockquote { font-weight: 400; }
   body .wp-pdp__info > :is(.wp-pdp__crumbs, .wp-pdp__title, .wp-pdp__rating, .wp-pdp__price) { order: 0; }
   body .wp-icons--swipe { --wp-gutter: 20px; }
 }
+
+/* ---------- Brand type weights ----------
+   Gotham (Montserrat until the Gotham files are in): Black for the hero headline only,
+   Bold for headlines, Book for body copy, Light for supporting text. */
+body :is(.wp-h2, .wp-pdp__title, .wp-colhead__title, .wp-finder__title, .wp-itiles__title, .wp-plp__promo strong, .wp-size-chart__title, .wp-iwt__body h2, .wp-quiz__title) { font-weight: var(--wp-weight-bold, 700); }
+body .wp-hero__heading { font-weight: var(--wp-weight-black, 900); }
+body :is(.wp-rte, .wp p, .wp-pdp__bullets, .wp-pdp__acc-body, .wp-icons__text) { font-weight: var(--wp-weight-book, 400); }
+body :is(.wp-hero__text, .wp-card__sub, .wp-pdp__price-note, .wp-quotes__score, .wp-size-chart__note) { font-weight: var(--wp-weight-light, 300); }

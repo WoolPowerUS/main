@@ -15,7 +15,7 @@
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "type_body_font": "montserrat_n4",
     "type_subheading_font": "montserrat_n4",
-    "type_heading_font": "montserrat_n6",
+    "type_heading_font": "montserrat_n7",
     "type_accent_font": "montserrat_n4",
     "type_size_paragraph": "12",
     "type_line_height_paragraph": "body-loose",

@@ -31,6 +31,7 @@
 
     {{ content_for_header }}
     {{ 'wp-elevated.css' | asset_url | stylesheet_tag }}
+    {%- render 'wp-brand-fonts' -%}
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
