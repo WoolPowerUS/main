@@ -25,7 +25,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",
