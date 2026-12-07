@@ -1,14 +1,15 @@
 {%- doc -%}
-  Woolpower product card: image with hover image, weight badge, quick add by size, color swatches, title, use and price.
+  Woolpower product card: image with hover image, weight badge, quick add by color and size, color swatches, title, use and price.
 
   @param {product} product - The product to show
-  @param {boolean} [quick_add] - Show size buttons on hover (default true)
+  @param {boolean} [quick_add] - Show the quick add panel (default true)
   @param {string} [image_loading] - lazy or eager (default lazy)
 {%- enddoc -%}
 
 {%- liquid
   assign quick_add = quick_add | default: true
   assign image_loading = image_loading | default: 'lazy'
+  assign img_sizes = '(min-width: 990px) 25vw, 50vw'
 
   assign weight = ''
   assign title_words = product.title | upcase | split: ' '
@@ -44,25 +45,82 @@
     endif
   endfor
 
-  assign first_color = ''
   assign color_idx = 0
   assign size_idx = 0
   if color_option
-    assign first_color = color_option.values.first
     assign color_idx = color_option.position | minus: 1
   endif
   if size_option
     assign size_idx = size_option.position | minus: 1
   endif
+
+  # Start on the first color that has something in stock, so quick add opens on a buyable color.
+  assign first_color = ''
+  if color_option
+    assign first_color = color_option.values.first
+    for value in color_option.values
+      assign has_stock = false
+      for variant in product.variants
+        if variant.available and variant.options[color_idx] == value
+          assign has_stock = true
+          break
+        endif
+      endfor
+      if has_stock
+        assign first_color = value
+        break
+      endif
+    endfor
+  endif
+
+  # Card images. An image belongs to a color when its alt text ends in " - Color"
+  # (the same rule as the product page gallery). The card shows the first two images
+  # of the starting color; images with no color are shared by every color.
+  assign main_media = product.featured_media
+  assign alt_media = nil
+  if product.media.size > 1
+    assign alt_media = product.media[1]
+  endif
+  assign has_color_images = false
+  if color_option
+    assign color_key = first_color | downcase | strip
+    assign picked = 0
+    for media in product.media
+      assign mc = ''
+      assign alt_parts = media.alt | split: ' - '
+      if alt_parts.size > 1
+        assign mc = alt_parts | last | downcase | strip
+        assign has_color_images = true
+      endif
+      if mc == '' or mc == color_key
+        if picked == 0
+          assign main_media = media
+        elsif picked == 1
+          assign alt_media = media
+        endif
+        assign picked = picked | plus: 1
+      endif
+    endfor
+    if picked == 1
+      assign alt_media = nil
+    endif
+  endif
+
+  assign show_quick = false
+  if quick_add and product.available
+    if size_option or color_option.values.size > 1
+      assign show_quick = true
+    endif
+  endif
 -%}
 
-<div class="wp-card">
+<div class="wp-card{% if alt_media %} has-alt{% endif %}"{% if show_quick %} data-wp-card{% endif %}>
   <div class="wp-card__media wp-media">
-    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1">
-      {%- if product.featured_media -%}
-        {{ product.featured_media | image_url: width: 900 | image_tag: loading: image_loading, sizes: '(min-width: 990px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.featured_media.alt | default: product.title }}
-        {%- if product.media.size > 1 -%}
-          {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', class: 'wp-card__alt', sizes: '(min-width: 990px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: '' }}
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1" data-card-link>
+      {%- if main_media -%}
+        {{ main_media | image_url: width: 900 | image_tag: loading: image_loading, class: 'wp-card__img', sizes: img_sizes, widths: '360, 540, 720, 900', alt: main_media.alt | default: product.title, data-card-img: '' }}
+        {%- if alt_media -%}
+          {{ alt_media | image_url: width: 900 | image_tag: loading: 'lazy', class: 'wp-card__alt', sizes: img_sizes, widths: '360, 540, 720, 900', alt: '', data-card-alt: '' }}
         {%- endif -%}
       {%- else -%}
         {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
@@ -72,36 +130,113 @@
       <span class="wp-card__badge wp-badge wp-badge--{{ weight | downcase }}">{{ weight }}</span>
     {%- endif -%}
 
-    {%- if quick_add and product.available and size_option -%}
-      <form class="wp-card__quick" action="{{ routes.cart_add_url }}" method="post">
+    {%- if show_quick -%}
+      {%- assign quick_id = 'wp-quick-' | append: product.id | append: '-' | append: section.id -%}
+      <button type="button" class="wp-card__quick-open" data-quick-open aria-expanded="false" aria-controls="{{ quick_id }}" aria-label="Quick add {{ product.title | escape }}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg>
+      </button>
+      <form class="wp-card__quick" id="{{ quick_id }}" action="{{ routes.cart_add_url }}" method="post">
         <input type="hidden" name="quantity" value="1">
-        <span class="wp-card__quick-label">Quick add{% if first_color != '' %} · {{ first_color }}{% endif %}</span>
-        <div class="wp-card__sizes">
-          {%- for variant in product.variants -%}
-            {%- liquid
-              assign show = true
-              if color_option
-                assign vcolor = variant.options[color_idx]
-                if vcolor != first_color
-                  assign show = false
-                endif
-              endif
-            -%}
-            {%- if show -%}
-              {%- assign vsize = variant.options[size_idx] -%}
-              <button
-                type="submit"
-                name="id"
-                value="{{ variant.id }}"
-                class="wp-card__size"
-                aria-label="Add size {{ vsize | escape }} to cart"
-                {% unless variant.available %}disabled{% endunless %}
-              >
-                {{ vsize }}
-              </button>
+        <button type="button" class="wp-card__quick-close" data-quick-close aria-label="Close quick add">×</button>
+        {%- if color_option and color_option.values.size > 1 -%}
+          <fieldset class="wp-card__quick-row">
+            <legend class="wp-card__quick-label">Color: <span data-color-name>{{ first_color }}</span></legend>
+            <div class="wp-card__colors">
+              {%- for value in color_option.values -%}
+                {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
+                <button
+                  type="button"
+                  class="wp-card__color"
+                  data-color="{{ value | escape }}"
+                  aria-pressed="{% if value == first_color %}true{% else %}false{% endif %}"
+                  aria-label="{{ value | escape }}"
+                  title="{{ value | escape }}"
+                  style="--sw: {{ hex | strip }}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+        <div class="wp-card__quick-row">
+          <span class="wp-card__quick-label">
+            {%- if size_option -%}
+              {%- if color_option.values.size > 1 -%}Size · add to cart{%- else -%}Quick add{% if first_color != '' %} · {{ first_color }}{% endif %}{%- endif -%}
+            {%- else -%}
+              Add to cart
             {%- endif -%}
-          {%- endfor -%}
+          </span>
+          <div class="wp-card__sizes" data-sizes>
+            {%- for variant in product.variants -%}
+              {%- liquid
+                assign show = true
+                if color_option
+                  if variant.options[color_idx] != first_color
+                    assign show = false
+                  endif
+                endif
+              -%}
+              {%- if show -%}
+                {%- if size_option -%}
+                  {%- assign vsize = variant.options[size_idx] -%}
+                {%- else -%}
+                  {%- assign vsize = 'Add' -%}
+                {%- endif -%}
+                <button
+                  type="submit"
+                  name="id"
+                  value="{{ variant.id }}"
+                  class="wp-card__size"
+                  aria-label="Add {% if color_option %}{{ variant.options[color_idx] | escape }}, {% endif %}size {{ vsize | escape }} to cart"
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ vsize }}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
         </div>
+        <script type="application/json" data-card-data>
+          {
+            "colorIndex": {% if color_option %}{{ color_idx }}{% else %}null{% endif %},
+            "sizeIndex": {% if size_option %}{{ size_idx }}{% else %}null{% endif %},
+            "variants": [
+              {%- for variant in product.variants -%}
+                {"id": {{ variant.id }}, "options": {{ variant.options | json }}, "available": {{ variant.available | json }}}{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ],
+            "images": {
+              {%- if color_option and has_color_images -%}
+                {%- for value in color_option.values -%}
+                  {%- liquid
+                    assign key = value | downcase | strip
+                    assign picked = 0
+                    assign img_a = nil
+                    assign img_b = nil
+                    for media in product.media
+                      assign mc = ''
+                      assign alt_parts = media.alt | split: ' - '
+                      if alt_parts.size > 1
+                        assign mc = alt_parts | last | downcase | strip
+                      endif
+                      if mc == '' or mc == key
+                        if picked == 0
+                          assign img_a = media
+                        elsif picked == 1
+                          assign img_b = media
+                        endif
+                        assign picked = picked | plus: 1
+                      endif
+                    endfor
+                  -%}
+                  {{ value | json }}: [
+                    {%- if img_a -%}{"src": {{ img_a | image_url: width: 900 | json }}, "srcset": "{{ img_a | image_url: width: 360 }} 360w, {{ img_a | image_url: width: 540 }} 540w, {{ img_a | image_url: width: 720 }} 720w, {{ img_a | image_url: width: 900 }} 900w", "alt": {{ img_a.alt | default: product.title | json }}}{%- else -%}null{%- endif -%},
+                    {%- if img_b -%}{"src": {{ img_b | image_url: width: 900 | json }}, "srcset": "{{ img_b | image_url: width: 360 }} 360w, {{ img_b | image_url: width: 540 }} 540w, {{ img_b | image_url: width: 720 }} 720w, {{ img_b | image_url: width: 900 }} 900w", "alt": ""}{%- else -%}null{%- endif -%}
+                  ]{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              {%- endif -%}
+            }
+          }
+        </script>
       </form>
     {%- endif -%}
   </div>
@@ -109,33 +244,8 @@
   {%- if color_option and color_option.values.size > 0 -%}
     <div class="wp-card__swatches">
       {%- for value in color_option.values limit: 4 -%}
-        {%- liquid
-          assign v = value | downcase
-          assign hex = '#9AA0A2'
-          if v contains 'black' or v contains 'svart'
-            assign hex = '#1A1A1A'
-          elsif v contains 'navy' or v contains 'blue'
-            assign hex = '#1F2D40'
-          elsif v contains 'green' or v contains 'grön'
-            assign hex = '#414A44'
-          elsif v contains 'melange' or v contains 'light grey'
-            assign hex = '#9AA0A2'
-          elsif v contains 'grey' or v contains 'gray' or v contains 'grå'
-            assign hex = '#6E7577'
-          elsif v contains 'red' or v contains 'röd' or v contains 'rust'
-            assign hex = '#8A3B2E'
-          elsif v contains 'orange'
-            assign hex = '#D2691E'
-          elsif v contains 'brown' or v contains 'brun'
-            assign hex = '#6B4F3A'
-          elsif v contains 'white' or v contains 'vit' or v contains 'nature'
-            assign hex = '#F4F1EA'
-          endif
-          if value.swatch.color
-            assign hex = value.swatch.color
-          endif
-        -%}
-        <span class="wp-swatch" style="--sw: {{ hex }}" title="{{ value | escape }}"></span>
+        {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
+        <span class="wp-swatch{% if value == first_color %} is-current{% endif %}" style="--sw: {{ hex | strip }}" title="{{ value | escape }}" data-swatch="{{ value | escape }}"></span>
       {%- endfor -%}
       <span>
         {%- if color_option.values.size > 1 -%}
@@ -157,10 +267,95 @@
 </div>
 
 {% javascript %}
-  // Quick add on Woolpower product cards: add without leaving the page and open the
-  // cart drawer. Without JavaScript the form still posts to /cart/add as before.
+  // Quick add on Woolpower product cards. Shoppers pick a color (which also swaps the
+  // card images to that color) and then a size, which adds that variant without
+  // leaving the page and opens the cart drawer. Without JavaScript the form still
+  // posts the starting color's size to /cart/add.
   if (!window.wpCardQuickAdd) {
     window.wpCardQuickAdd = true;
+
+    const cardData = (card) => {
+      if (card._wpData === undefined) {
+        const node = card.querySelector('[data-card-data]');
+        try { card._wpData = node ? JSON.parse(node.textContent) : null; } catch (e) { card._wpData = null; }
+      }
+      return card._wpData;
+    };
+
+    const setImage = (img, data) => {
+      if (!img || !data) return;
+      img.removeAttribute('loading');
+      img.srcset = data.srcset;
+      img.src = data.src;
+      if (!img.hasAttribute('data-card-alt')) img.alt = data.alt;
+    };
+
+    const selectColor = (card, color) => {
+      const data = cardData(card);
+      if (!data || data.colorIndex === null) return;
+      card.querySelectorAll('.wp-card__color').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === color)));
+      const name = card.querySelector('[data-color-name]');
+      if (name) name.textContent = color;
+      card.querySelectorAll('[data-swatch]').forEach((s) => s.classList.toggle('is-current', s.dataset.swatch === color));
+
+      const sizes = card.querySelector('[data-sizes]');
+      const buttons = Array.from(sizes.querySelectorAll('.wp-card__size'));
+      const variants = data.variants.filter((v) => v.options[data.colorIndex] === color);
+      variants.forEach((v, i) => {
+        let b = buttons[i];
+        if (!b) { b = buttons[0].cloneNode(true); sizes.appendChild(b); }
+        const size = data.sizeIndex === null ? 'Add' : v.options[data.sizeIndex];
+        b.value = v.id;
+        b.textContent = size;
+        b.disabled = !v.available;
+        b.setAttribute('aria-label', 'Add ' + color + ', size ' + size + ' to cart');
+        b.hidden = false;
+      });
+      buttons.slice(variants.length).forEach((b) => { b.hidden = true; b.disabled = true; });
+
+      const imgs = data.images && data.images[color];
+      if (imgs) {
+        setImage(card.querySelector('[data-card-img]'), imgs[0]);
+        const alt = card.querySelector('[data-card-alt]');
+        if (alt && imgs[1]) setImage(alt, imgs[1]);
+        card.classList.toggle('has-alt', Boolean(alt && imgs[1]));
+      }
+      const link = card.querySelector('[data-card-link]');
+      const match = variants.find((v) => v.available) || variants[0];
+      if (link && match) {
+        const url = new URL(link.href, window.location.origin);
+        url.searchParams.set('variant', match.id);
+        card.querySelectorAll('a[href]').forEach((a) => { if (a.pathname === url.pathname) a.href = url.pathname + url.search; });
+      }
+    };
+
+    const setOpen = (card, open) => {
+      card.classList.toggle('is-quick-open', open);
+      const toggle = card.querySelector('[data-quick-open]');
+      if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const card = target.closest('[data-wp-card]');
+      document.querySelectorAll('[data-wp-card].is-quick-open').forEach((c) => { if (c !== card) setOpen(c, false); });
+      if (!card) return;
+      const color = target.closest('.wp-card__color');
+      if (color) { event.preventDefault(); selectColor(card, color.dataset.color); return; }
+      if (target.closest('[data-quick-open]')) { event.preventDefault(); setOpen(card, !card.classList.contains('is-quick-open')); return; }
+      if (target.closest('[data-quick-close]')) { event.preventDefault(); setOpen(card, false); }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('[data-wp-card].is-quick-open').forEach((c) => {
+        setOpen(c, false);
+        const toggle = c.querySelector('[data-quick-open]');
+        if (toggle && c.contains(document.activeElement)) toggle.focus();
+      });
+    });
+
     document.addEventListener('submit', async (event) => {
       const form = event.target;
       if (!(form instanceof HTMLFormElement) || !form.matches('.wp-card__quick')) return;
@@ -172,8 +367,11 @@
       try {
         const { addToCart } = await import('@theme/wp-cart');
         await addToCart([{ id: button.value, quantity: Number(form.elements.quantity?.value) || 1 }], button);
+        const card = form.closest('[data-wp-card]');
+        if (card) setOpen(card, false);
       } catch (err) {
-        const label = form.querySelector('.wp-card__quick-label');
+        const labels = form.querySelectorAll('.wp-card__quick-label');
+        const label = labels[labels.length - 1];
         if (label) {
           const original = label.dataset.text || label.textContent;
           label.dataset.text = original;
