@@ -33,6 +33,10 @@
     else
       assign use = product.type
   endcase
+  # The product's Card tagline metafield wins; the weight line above is the fallback.
+  if product.metafields.custom.card_tagline != blank
+    assign use = product.metafields.custom.card_tagline.value
+  endif
 
   assign color_option = nil
   assign size_option = nil
