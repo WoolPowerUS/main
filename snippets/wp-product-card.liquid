@@ -4,6 +4,7 @@
   @param {product} product - The product to show
   @param {boolean} [quick_add] - Show the quick add panel (default true)
   @param {string} [image_loading] - lazy or eager (default lazy)
+  @param {string} [color] - Show the card for this one color: its images, its sizes in quick add, and a link with it selected
 {%- enddoc -%}
 
 {%- liquid
@@ -59,8 +60,19 @@
   endif
 
   # Start on the first color that has something in stock, so quick add opens on a buyable color.
+  # A card made for one color (the color param) always uses that color.
   assign first_color = ''
-  if color_option
+  assign card_color = ''
+  if color_option and color != blank
+    for value in color_option.values
+      if value == color
+        assign card_color = value
+      endif
+    endfor
+  endif
+  if card_color != ''
+    assign first_color = card_color
+  elsif color_option
     assign first_color = color_option.values.first
     for value in color_option.values
       assign has_stock = false
@@ -111,16 +123,42 @@
   endif
 
   assign show_quick = false
-  if quick_add and product.available
-    if size_option or color_option.values.size > 1
+  assign card_available = product.available
+  assign card_url = product.url
+  if card_color != ''
+    assign card_available = false
+    assign card_variant = nil
+    for variant in product.variants
+      if variant.options[color_idx] == card_color
+        if card_variant == nil
+          assign card_variant = variant
+        endif
+        if variant.available
+          if card_available == false
+            assign card_variant = variant
+          endif
+          assign card_available = true
+        endif
+      endif
+    endfor
+    if card_variant
+      assign card_url = card_variant.url
+    endif
+  endif
+  if quick_add and card_available
+    if size_option or card_color == '' and color_option.values.size > 1
       assign show_quick = true
     endif
   endif
+  assign card_label = product.title
+  if card_color != ''
+    assign card_label = product.title | append: ', ' | append: card_color
+  endif
 -%}
 
-<div class="wp-card{% if alt_media %} has-alt{% endif %}"{% if show_quick %} data-wp-card{% endif %}>
+<div class="wp-card{% if alt_media %} has-alt{% endif %}" data-product-id="{{ product.id }}"{% if show_quick %} data-wp-card{% endif %}>
   <div class="wp-card__media wp-media">
-    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1" data-card-link>
+    <a href="{{ card_url }}" aria-label="{{ card_label | escape }}" tabindex="-1" data-card-link>
       {%- if main_media -%}
         {{ main_media | image_url: width: 900 | image_tag: loading: image_loading, class: 'wp-card__img', sizes: img_sizes, widths: '360, 540, 720, 900', alt: main_media.alt | default: product.title, data-card-img: '' }}
         {%- if alt_media -%}
@@ -136,13 +174,16 @@
 
     {%- if show_quick -%}
       {%- assign quick_id = 'wp-quick-' | append: product.id | append: '-' | append: section.id -%}
-      <button type="button" class="wp-card__quick-open" data-quick-open aria-expanded="false" aria-controls="{{ quick_id }}" aria-label="Quick add {{ product.title | escape }}">
+      {%- if card_color != '' -%}
+        {%- assign quick_id = quick_id | append: '-' | append: card_color | handleize -%}
+      {%- endif -%}
+      <button type="button" class="wp-card__quick-open" data-quick-open aria-expanded="false" aria-controls="{{ quick_id }}" aria-label="Quick add {{ card_label | escape }}">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg>
       </button>
       <form class="wp-card__quick" id="{{ quick_id }}" action="{{ routes.cart_add_url }}" method="post">
         <input type="hidden" name="quantity" value="1">
         <button type="button" class="wp-card__quick-close" data-quick-close aria-label="Close quick add">×</button>
-        {%- if color_option and color_option.values.size > 1 -%}
+        {%- if color_option and color_option.values.size > 1 and card_color == '' -%}
           <fieldset class="wp-card__quick-row">
             <legend class="wp-card__quick-label">Color: <span data-color-name>{{ first_color }}</span></legend>
             <div class="wp-card__colors">
@@ -164,7 +205,7 @@
         <div class="wp-card__quick-row">
           <span class="wp-card__quick-label">
             {%- if size_option -%}
-              {%- if color_option.values.size > 1 -%}Size · add to cart{%- else -%}Quick add{% if first_color != '' %} · {{ first_color }}{% endif %}{%- endif -%}
+              {%- if color_option.values.size > 1 and card_color == '' -%}Size · add to cart{%- else -%}Quick add{% if first_color != '' %} · {{ first_color }}{% endif %}{%- endif -%}
             {%- else -%}
               Add to cart
             {%- endif -%}
@@ -247,12 +288,17 @@
 
   {%- if color_option and color_option.values.size > 0 -%}
     <div class="wp-card__swatches">
-      {%- for value in color_option.values limit: 4 -%}
+      {%- assign swatch_limit = 4 -%}
+      {%- if card_color != '' -%}{%- assign swatch_limit = color_option.values.size -%}{%- endif -%}
+      {%- for value in color_option.values limit: swatch_limit -%}
+        {%- if card_color != '' and value != card_color -%}{%- continue -%}{%- endif -%}
         {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
         <span class="wp-swatch{% if value == first_color %} is-current{% endif %}" style="--sw: {{ hex | strip }}" title="{{ value | escape }}" data-swatch="{{ value | escape }}"></span>
       {%- endfor -%}
       <span>
-        {%- if color_option.values.size > 1 -%}
+        {%- if card_color != '' -%}
+          {{ card_color }}
+        {%- elsif color_option.values.size > 1 -%}
           {{ color_option.values.size }} colors
         {%- else -%}
           {{ color_option.values.first }}
@@ -261,7 +307,7 @@
     </div>
   {%- endif -%}
 
-  <a class="wp-card__title" href="{{ product.url }}">{{ product.title }}</a>
+  <a class="wp-card__title" href="{{ card_url }}">{{ product.title }}</a>
   {%- if use != blank -%}<span class="wp-card__sub">{{ use }}</span>{%- endif -%}
   <span class="wp-card__price">
     {%- if product.price_varies -%}From {% endif -%}
