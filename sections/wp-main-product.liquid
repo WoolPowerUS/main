@@ -250,7 +250,7 @@
                         </div>
                       {%- endif -%}
                       {%- if is_size -%}
-                        {%- capture size_chart -%}{%- render 'wp-size-chart', product: product, label: bs.size_guide_label -%}{%- endcapture -%}
+                        {%- capture size_chart -%}{%- render 'wp-size-chart', product: product, settings: bs, label: bs.size_guide_label -%}{%- endcapture -%}
                         {%- if bs.fit_note != blank or bs.size_guide_link != blank or size_chart != blank -%}
                           <div class="wp-pdp__fit">
                             {%- if bs.fit_note != blank -%}<span>{{ bs.fit_note }}</span>{%- endif -%}
@@ -1309,8 +1309,16 @@ if (!customElements.get('wp-product')) {
           "type": "url",
           "id": "size_guide_link",
           "label": "Size guide link",
-          "info": "Only used for products without a built-in size chart (apparel and socks have one)."
-        }
+          "info": "Only used for products without a size guide chart below."
+        },
+        {"type": "header", "content": "Size guide charts"},
+        {"type": "paragraph", "content": "One row per line, cells separated by |. The first line is the header row. Leave blank to hide the size guide for these products."},
+        {"type": "textarea", "id": "size_chart_men", "label": "Men's apparel (inches)", "default": "Size | XS | S | M | L | XL | XXL | XXXL\nChest | -34 | 34-37 | 37-40 | 40-43.5 | 43.5-46.5 | 46.5-49.5 | 49.5+\nArm length | -24 | 24-25 | 25-25.5 | 25.5-26.5 | 26.5-27 | 27 | 27+\nWaist | -29 | 29-32 | 32-35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45+\nSeat | -35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45-48 | 48-51 | 51+\nInner leg length | -31.5 | 32.5 | 33 | 33.5 | 34 | 34 | 34.5+"},
+        {"type": "textarea", "id": "size_chart_women_original", "label": "Women's Ullfrotté Original (inches)", "default": "Size | XXS | XS | S | M | L | XL | XXL\nUS numeric size | 0-2 | 4-6 | 8-10 | 12-14 | 16-18 | 20-22 | 24-26\nChest | -32 | 32-35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45.5 | 45.5-51 | 51+\nArm length | -23 | 23 | 23.5 | 24 | 24.5 | 25 | 25+\nWaist | -26 | 26-29 | 29-32 | 32-35.5 | 35.5-39.5 | 39.5-45 | 45+\nSeat | -35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45-48 | 48-51 | 51+\nInner leg length | -30 | 30.5 | 31.5 | 32 | 32 | 32.5 | 32.5+"},
+        {"type": "textarea", "id": "size_chart_women_lite_uppers", "label": "Women's LITE tops (inches)", "default": "Size | XXS | XS | S | M | L | XL | XXL\nUS numeric size | 0-2 | 4-6 | 8-10 | 12-14 | 16-18 | 20-22 | 24-26\nChest | -32 | 32-35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45.5 | 45.5-51 | 51+\nArm length | -23 | 23 | 23.5 | 24 | 24.5 | 25 | 25+\nWaist | -26 | 26-29 | 29-32 | 32-35.5 | 35.5-39.5 | 39.5-45 | 45+\nSeat | -35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45-48 | 48-51 | 51+\nInner leg length | -30 | 30.5 | 31.5 | 32 | 32 | 32.5 | 32.5+"},
+        {"type": "textarea", "id": "size_chart_women_lite_bottoms", "label": "Women's LITE bottoms and briefs (inches)", "default": "Size | XXS | XS | S | M | L | XL\nUS numeric size | 00 | 0-2 | 4-6 | 8-10 | 12-14 | 16-18\nWaist | -23.5 | 23.5-26 | 26-29 | 29-32.5 | 32.5-35.5 | 35.5+\nSeat | -32.5 | 32.5-35.5 | 35.5-38.5 | 38.5-42 | 42-45 | 45+\nInner leg length | -30 | 30.5 | 30.5 | 31.5 | 32 | 32+"},
+        {"type": "textarea", "id": "size_chart_socks_3", "label": "Socks with 3 sizes", "default": "Size | US men's | US women's | EU\nS | 3.5–6 | 5.5–8 | 36–39\nM | 7–11 | 9–13 | 40–44\nL | 11.5–14 | 13.5+ | 45–48"},
+        {"type": "textarea", "id": "size_chart_socks_4", "label": "Socks with 4 sizes (Classic 800)", "default": "Size | US men's | US women's | EU\nS | 4.5–6 | 6.5–8 | 37–39\nM | 7–9.5 | 9–11.5 | 40–42\nL | 10–11.5 | 12–13.5 | 43–45\nXL | 12–14 | 14+ | 46–48"}
       ]
     },
     {
