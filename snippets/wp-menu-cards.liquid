@@ -1,45 +1,39 @@
 {%- doc -%}
-  Renders the photo cards set on the header menu block for one top-level menu item.
-  Cards are matched by the "Show under menu item" text, compared without case.
+  Renders the photo cards for one top-level menu item. Cards are "Menu photo card"
+  metaobject entries (Content > Metaobjects), matched on their "Show under menu item"
+  field without case and sorted by their "Order" field.
 
-  @param {object} block_settings - The header menu block's settings.
   @param {string} menu_title - Title of the top-level menu item being rendered.
   @param {string} [variant] - 'desktop' (mega menu) or 'drawer' (mobile drill-down). Defaults to desktop.
 
   @example
-  {% render 'wp-menu-cards', block_settings: block.settings, menu_title: link.title, variant: 'drawer' %}
+  {% render 'wp-menu-cards', menu_title: link.title, variant: 'drawer' %}
 {%- enddoc -%}
 {%- liquid
   assign wanted = menu_title | strip | downcase
   assign variant = variant | default: 'desktop'
-  assign card_count = 0
-  for i in (1..8)
-    assign key_menu = 'card_' | append: i | append: '_menu'
-    assign card_menu = block_settings[key_menu] | strip | downcase
-    if card_menu != blank and card_menu == wanted
-      assign card_count = card_count | plus: 1
+  assign card_keys = ''
+  for entry in shop.metaobjects.menu_card.values
+    assign entry_menu = entry.menu_item.value | strip | downcase
+    if entry_menu == wanted
+      assign entry_pos = entry.position.value | default: 999 | plus: 1000
+      assign card_keys = card_keys | append: entry_pos | append: ':' | append: entry.system.handle | append: ','
     endif
   endfor
+  assign card_keys = card_keys | split: ',' | sort
 -%}
-{%- if card_count > 0 -%}
-  <div class="wp-menu-cards wp-menu-cards--{{ variant }}" style="--wp-menu-card-count: {{ card_count }};">
-    {%- for i in (1..8) -%}
+{%- if card_keys.size > 0 -%}
+  <div class="wp-menu-cards wp-menu-cards--{{ variant }}" style="--wp-menu-card-count: {{ card_keys.size }};">
+    {%- for card_key in card_keys -%}
       {%- liquid
-        assign key_menu = 'card_' | append: i | append: '_menu'
-        assign card_menu = block_settings[key_menu] | strip | downcase
-        if card_menu == blank or card_menu != wanted
-          continue
-        endif
-        assign key_image = 'card_' | append: i | append: '_image'
-        assign key_product = 'card_' | append: i | append: '_product'
-        assign key_heading = 'card_' | append: i | append: '_heading'
-        assign key_text = 'card_' | append: i | append: '_text'
-        assign key_link = 'card_' | append: i | append: '_link'
-        assign card_product = block_settings[key_product]
-        assign card_image = block_settings[key_image] | default: card_product.featured_image
-        assign card_heading = block_settings[key_heading] | default: card_product.title
-        assign card_text = block_settings[key_text]
-        assign card_link = block_settings[key_link] | default: card_product.url
+        assign card_handle = card_key | split: ':' | last
+        assign card = shop.metaobjects.menu_card[card_handle]
+        assign card_product = card.product.value
+        assign card_collection = card.collection.value
+        assign card_image = card.image.value | default: card_product.featured_image
+        assign card_heading = card.heading.value | default: card_product.title | default: card_collection.title
+        assign card_text = card.text.value
+        assign card_link = card.link.value | default: card_collection.url | default: card_product.url
         assign card_alt = card_image.alt | default: card_heading | escape
       -%}
       <a class="wp-menu-card" href="{{ card_link | default: '#' }}">

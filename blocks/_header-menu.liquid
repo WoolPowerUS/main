@@ -161,7 +161,7 @@
                       content_aspect_ratio: ratio,
                       image_border_radius: image_border_radius
                     %}
-                    {% render 'wp-menu-cards', block_settings: block_settings, menu_title: link.title, variant: 'desktop' %}
+                    {% render 'wp-menu-cards', menu_title: link.title, variant: 'desktop' %}
                   </div>
                 </div>
               </div>
@@ -1208,62 +1208,8 @@
       "visible_if": "{{ block.settings.drawer_dividers }}"
     }
 ,
-    { "type": "header", "content": "Photo card 1" },
-    { "type": "text", "id": "card_1_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_1_image", "label": "Image", "visible_if": "{{ block.settings.card_1_menu != blank }}" },
-    { "type": "product", "id": "card_1_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_1_menu != blank }}" },
-    { "type": "text", "id": "card_1_heading", "label": "Heading", "visible_if": "{{ block.settings.card_1_menu != blank }}" },
-    { "type": "text", "id": "card_1_text", "label": "Text", "visible_if": "{{ block.settings.card_1_menu != blank }}" },
-    { "type": "url", "id": "card_1_link", "label": "Link", "visible_if": "{{ block.settings.card_1_menu != blank }}" },
-    { "type": "header", "content": "Photo card 2" },
-    { "type": "text", "id": "card_2_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_2_image", "label": "Image", "visible_if": "{{ block.settings.card_2_menu != blank }}" },
-    { "type": "product", "id": "card_2_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_2_menu != blank }}" },
-    { "type": "text", "id": "card_2_heading", "label": "Heading", "visible_if": "{{ block.settings.card_2_menu != blank }}" },
-    { "type": "text", "id": "card_2_text", "label": "Text", "visible_if": "{{ block.settings.card_2_menu != blank }}" },
-    { "type": "url", "id": "card_2_link", "label": "Link", "visible_if": "{{ block.settings.card_2_menu != blank }}" },
-    { "type": "header", "content": "Photo card 3" },
-    { "type": "text", "id": "card_3_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_3_image", "label": "Image", "visible_if": "{{ block.settings.card_3_menu != blank }}" },
-    { "type": "product", "id": "card_3_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_3_menu != blank }}" },
-    { "type": "text", "id": "card_3_heading", "label": "Heading", "visible_if": "{{ block.settings.card_3_menu != blank }}" },
-    { "type": "text", "id": "card_3_text", "label": "Text", "visible_if": "{{ block.settings.card_3_menu != blank }}" },
-    { "type": "url", "id": "card_3_link", "label": "Link", "visible_if": "{{ block.settings.card_3_menu != blank }}" },
-    { "type": "header", "content": "Photo card 4" },
-    { "type": "text", "id": "card_4_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_4_image", "label": "Image", "visible_if": "{{ block.settings.card_4_menu != blank }}" },
-    { "type": "product", "id": "card_4_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_4_menu != blank }}" },
-    { "type": "text", "id": "card_4_heading", "label": "Heading", "visible_if": "{{ block.settings.card_4_menu != blank }}" },
-    { "type": "text", "id": "card_4_text", "label": "Text", "visible_if": "{{ block.settings.card_4_menu != blank }}" },
-    { "type": "url", "id": "card_4_link", "label": "Link", "visible_if": "{{ block.settings.card_4_menu != blank }}" },
-    { "type": "header", "content": "Photo card 5" },
-    { "type": "text", "id": "card_5_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_5_image", "label": "Image", "visible_if": "{{ block.settings.card_5_menu != blank }}" },
-    { "type": "product", "id": "card_5_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_5_menu != blank }}" },
-    { "type": "text", "id": "card_5_heading", "label": "Heading", "visible_if": "{{ block.settings.card_5_menu != blank }}" },
-    { "type": "text", "id": "card_5_text", "label": "Text", "visible_if": "{{ block.settings.card_5_menu != blank }}" },
-    { "type": "url", "id": "card_5_link", "label": "Link", "visible_if": "{{ block.settings.card_5_menu != blank }}" },
-    { "type": "header", "content": "Photo card 6" },
-    { "type": "text", "id": "card_6_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_6_image", "label": "Image", "visible_if": "{{ block.settings.card_6_menu != blank }}" },
-    { "type": "product", "id": "card_6_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_6_menu != blank }}" },
-    { "type": "text", "id": "card_6_heading", "label": "Heading", "visible_if": "{{ block.settings.card_6_menu != blank }}" },
-    { "type": "text", "id": "card_6_text", "label": "Text", "visible_if": "{{ block.settings.card_6_menu != blank }}" },
-    { "type": "url", "id": "card_6_link", "label": "Link", "visible_if": "{{ block.settings.card_6_menu != blank }}" },
-    { "type": "header", "content": "Photo card 7" },
-    { "type": "text", "id": "card_7_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_7_image", "label": "Image", "visible_if": "{{ block.settings.card_7_menu != blank }}" },
-    { "type": "product", "id": "card_7_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_7_menu != blank }}" },
-    { "type": "text", "id": "card_7_heading", "label": "Heading", "visible_if": "{{ block.settings.card_7_menu != blank }}" },
-    { "type": "text", "id": "card_7_text", "label": "Text", "visible_if": "{{ block.settings.card_7_menu != blank }}" },
-    { "type": "url", "id": "card_7_link", "label": "Link", "visible_if": "{{ block.settings.card_7_menu != blank }}" },
-    { "type": "header", "content": "Photo card 8" },
-    { "type": "text", "id": "card_8_menu", "label": "Show under menu item", "info": "Type the top-level menu title exactly, such as Men. Leave empty to hide this card." },
-    { "type": "image_picker", "id": "card_8_image", "label": "Image", "visible_if": "{{ block.settings.card_8_menu != blank }}" },
-    { "type": "product", "id": "card_8_product", "label": "Product", "info": "Optional. Fills in the image, heading and link when they are empty.", "visible_if": "{{ block.settings.card_8_menu != blank }}" },
-    { "type": "text", "id": "card_8_heading", "label": "Heading", "visible_if": "{{ block.settings.card_8_menu != blank }}" },
-    { "type": "text", "id": "card_8_text", "label": "Text", "visible_if": "{{ block.settings.card_8_menu != blank }}" },
-    { "type": "url", "id": "card_8_link", "label": "Link", "visible_if": "{{ block.settings.card_8_menu != blank }}" }
+    { "type": "header", "content": "Photo cards" },
+    { "type": "paragraph", "content": "Add, edit and reorder the photo cards in the mega menu under Content > Metaobjects > Menu photo card. There is no limit on how many you add." }
   ]
 }
 {% endschema %}
