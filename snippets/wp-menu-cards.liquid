@@ -1,0 +1,62 @@
+{%- doc -%}
+  Renders the photo cards set on the header menu block for one top-level menu item.
+  Cards are matched by the "Show under menu item" text, compared without case.
+
+  @param {object} block_settings - The header menu block's settings.
+  @param {string} menu_title - Title of the top-level menu item being rendered.
+  @param {string} [variant] - 'desktop' (mega menu) or 'drawer' (mobile drill-down). Defaults to desktop.
+
+  @example
+  {% render 'wp-menu-cards', block_settings: block.settings, menu_title: link.title, variant: 'drawer' %}
+{%- enddoc -%}
+{%- liquid
+  assign wanted = menu_title | strip | downcase
+  assign variant = variant | default: 'desktop'
+  assign card_count = 0
+  for i in (1..8)
+    assign key_menu = 'card_' | append: i | append: '_menu'
+    assign card_menu = block_settings[key_menu] | strip | downcase
+    if card_menu != blank and card_menu == wanted
+      assign card_count = card_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if card_count > 0 -%}
+  <div class="wp-menu-cards wp-menu-cards--{{ variant }}" style="--wp-menu-card-count: {{ card_count }};">
+    {%- for i in (1..8) -%}
+      {%- liquid
+        assign key_menu = 'card_' | append: i | append: '_menu'
+        assign card_menu = block_settings[key_menu] | strip | downcase
+        if card_menu == blank or card_menu != wanted
+          continue
+        endif
+        assign key_image = 'card_' | append: i | append: '_image'
+        assign key_product = 'card_' | append: i | append: '_product'
+        assign key_heading = 'card_' | append: i | append: '_heading'
+        assign key_text = 'card_' | append: i | append: '_text'
+        assign key_link = 'card_' | append: i | append: '_link'
+        assign card_product = block_settings[key_product]
+        assign card_image = block_settings[key_image] | default: card_product.featured_image
+        assign card_heading = block_settings[key_heading] | default: card_product.title
+        assign card_text = block_settings[key_text]
+        assign card_link = block_settings[key_link] | default: card_product.url
+        assign card_alt = card_image.alt | default: card_heading | escape
+      -%}
+      <a class="wp-menu-card" href="{{ card_link | default: '#' }}">
+        <span class="wp-menu-card__media">
+          {%- if card_image != blank -%}
+            {{ card_image | image_url: width: 720 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 240px, 45vw', widths: '240, 360, 480, 720', alt: card_alt, class: 'wp-menu-card__img' }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'wp-menu-card__img' }}
+          {%- endif -%}
+        </span>
+        {%- if card_heading != blank -%}
+          <span class="wp-menu-card__heading">{{ card_heading | escape }}</span>
+        {%- endif -%}
+        {%- if card_text != blank -%}
+          <span class="wp-menu-card__text">{{ card_text | escape }}</span>
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
