@@ -1,0 +1,240 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "What to wear",
+        "heading": "Get the whole family outside",
+        "text": "<p>Time outdoors with kids doesn't need a big plan. A short walk, a snack in the woods or a pile of leaves is enough, as long as everyone stays warm and dry.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-family-hero.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "intro": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "Keep it simple",
+        "heading": "Comfort keeps you out longer",
+        "text": "<p>Cold, wet clothes are the most common reason a family outing ends early. Wool keeps insulating even when it is damp, and it moves moisture away from the skin, so kids and adults can play longer and rest without getting chilled.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40
+      }
+    },
+    "layers": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "01",
+            "figure": "",
+            "title": "Next to the skin",
+            "text": "<p>A wool base layer that moves moisture away and keeps warmth in.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "02",
+            "figure": "",
+            "title": "Warmth in the middle",
+            "text": "<p>Add an insulating layer when it is cold, and take it off when everyone is running around.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "03",
+            "figure": "",
+            "title": "Protection on top",
+            "text": "<p>Finish with a shell that blocks wind and rain. Add and remove layers during play and breaks.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 3,
+        "eyebrow": "How to layer",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    },
+    "ideas": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Follow a trail",
+            "text": "<p>Pick a short, marked trail and let the kids lead. Balancing on logs and jumping over roots turns a walk into an adventure.</p>",
+            "image": "shopify://shop_images/guide-family-kids-playing.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Collect treasures",
+            "text": "<p>Pine cones, smooth stones, interesting leaves. A small bag for finds gives everyone a mission.</p>",
+            "image": "shopify://shop_images/guide-family-kids-dog.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Snack outside",
+            "text": "<p>Hot chocolate from a thermos or pancakes on a camp stove taste better outdoors, and a break to eat keeps energy up.</p>",
+            "image": "shopify://shop_images/guide-family-autumn.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "large",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "gear": {
+      "type": "wp-explore-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "womens-crewneck-200",
+            "note": "Warm base for cold days"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "mens-crewneck-200",
+            "note": "Warm base for cold days"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "womens-beanie-lite",
+            "note": "Light merino warmth"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "mens-socks-classic-800",
+            "note": "Our warmest socks"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "columns": 4,
+        "eyebrow": "Layers for grown-ups",
+        "heading": "Our picks",
+        "text": "",
+        "link_label": "Shop base layers",
+        "link": "/collections/base-layer",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-running-hero.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Winter running",
+        "eyebrow_color": "#E8B435",
+        "heading": "Run warm, not hot",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/what-to-wear-winter-running",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "intro",
+    "layers",
+    "ideas",
+    "gear",
+    "next"
+  ]
+}

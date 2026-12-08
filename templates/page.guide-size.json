@@ -1,0 +1,335 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "light",
+        "eyebrow": "Guides",
+        "heading": "Size guide",
+        "text": "<p>Measure yourself, then compare with the charts below. All measurements are in inches.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "measure": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "01",
+            "figure": "",
+            "title": "Chest",
+            "text": "<p>Around the fullest part of your chest, under the armpits.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "02",
+            "figure": "",
+            "title": "Arm length",
+            "text": "<p>From the outer point of your shoulder down to your wrist.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "03",
+            "figure": "",
+            "title": "Waist",
+            "text": "<p>Around your natural waistline.</p>"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "marker": "04",
+            "figure": "",
+            "title": "Seat",
+            "text": "<p>Around the widest part of your seat.</p>"
+          }
+        },
+        "point_5": {
+          "type": "point",
+          "settings": {
+            "marker": "05",
+            "figure": "",
+            "title": "Inner leg",
+            "text": "<p>From your crotch down to the floor.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "point_5"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 5,
+        "eyebrow": "How to measure",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 48,
+        "padding_bottom": 24
+      }
+    },
+    "men": {
+      "type": "wp-explore-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "cells": "Chest | Up to 34 | 34-37 | 37-40 | 40-43.5 | 43.5-46.5 | 46.5-49.5 | 49.5+"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "cells": "Arm length | Up to 24 | 24-25 | 25-25.5 | 25.5-26.5 | 26.5-27 | 27 | 27+"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "cells": "Waist | Up to 29 | 29-32 | 32-35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45+"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "cells": "Seat | Up to 35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45-48 | 48-51 | 51+"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "cells": "Inner leg | Up to 31.5 | 32.5 | 33 | 33.5 | 34 | 34 | 34.5+"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "eyebrow": "Men",
+        "heading": "Tops and bottoms",
+        "text": "<p>Ullfrotté Original and LITE.</p>",
+        "columns": "Measurement | XS | S | M | L | XL | XXL | XXXL",
+        "note": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 24
+      }
+    },
+    "women_tops": {
+      "type": "wp-explore-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "cells": "Chest | Up to 32 | 32-35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45.5 | 45.5-51 | 51+"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "cells": "Arm length | Up to 23 | 23 | 23.5 | 24 | 24.5 | 25 | 25+"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "cells": "Waist | Up to 26 | 26-29 | 29-32 | 32-35.5 | 35.5-39.5 | 39.5-45 | 45+"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "cells": "Seat | Up to 35.5 | 35.5-38.5 | 38.5-41.5 | 41.5-45 | 45-48 | 48-51 | 51+"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "cells": "Inner leg | Up to 30 | 30.5 | 31.5 | 32 | 32 | 32.5 | 32.5+"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "eyebrow": "Women",
+        "heading": "Ullfrotté Original, and LITE tops",
+        "text": "<p>US dress sizes in brackets.</p>",
+        "columns": "Measurement | XXS (0-2) | XS (4-6) | S (8-10) | M (12-14) | L (16-18) | XL (20-22) | XXL (24-26)",
+        "note": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "women_lite": {
+      "type": "wp-explore-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "cells": "Waist | Up to 23.5 | 23.5-26 | 26-29 | 29-32.5 | 32.5-35.5 | 35.5+"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "cells": "Seat | Up to 32.5 | 32.5-35.5 | 35.5-38.5 | 38.5-42 | 42-45 | 45+"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "cells": "Inner leg | Up to 30 | 30.5 | 30.5 | 31.5 | 32 | 32+"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ],
+      "settings": {
+        "eyebrow": "Women",
+        "heading": "LITE bottoms",
+        "text": "<p>US dress sizes in brackets.</p>",
+        "columns": "Measurement | XXS (00) | XS (0-2) | S (4-6) | M (8-10) | L (12-14) | XL (16-18)",
+        "note": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    },
+    "fit": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Started as unisex",
+            "text": "<p>Our sizing began as unisex and was later refined for women. If you are between sizes, check the chart for your exact garment.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Base layers sit close",
+            "text": "<p>A base layer should fit close to the skin to move moisture. Mid layers can be a little looser.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Still unsure?",
+            "text": "<p>Email support@woolpower.com with your measurements and the garment you're looking at, and we'll help you choose.</p>",
+            "link_label": "Contact us",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Fit tips",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-factory-packing.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · FAQs",
+        "eyebrow_color": "#E8B435",
+        "heading": "Questions about orders and returns",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/faq",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "measure",
+    "men",
+    "women_tops",
+    "women_lite",
+    "fit",
+    "next"
+  ]
+}
