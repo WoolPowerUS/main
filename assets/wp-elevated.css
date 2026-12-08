@@ -387,3 +387,12 @@ body .menu-drawer__title .menu-drawer__menu-item-text { text-transform: uppercas
   body header-menu .menu-list__link-title,
   body header-menu .menu-list__link { letter-spacing: 0.06em; font-size: 10.5px; }
 }
+/* One card size across the whole nav: each desktop card is one column of the 6-column mega menu grid; drawer cards are always 42% */
+@media screen and (min-width: 990px) {
+  .mega-menu__grid:has(.mega-menu__link--parent) > .wp-menu-cards--desktop,
+  .mega-menu__grid:has(.mega-menu__link--parent) > .wp-menu-cards--desktop:has(> .wp-menu-card:nth-child(3)) { grid-column: 5 / -1; grid-auto-columns: calc((100% - var(--menu-horizontal-gap, 12px)) / 2); }
+  .mega-menu__grid:not(:has(.mega-menu__link--parent)) > .wp-menu-cards--desktop,
+  .mega-menu__grid:not(:has(.mega-menu__link--parent)) > .wp-menu-cards--desktop:has(> .wp-menu-card:nth-child(3)) { grid-column: 2 / -1; grid-auto-columns: calc((100% - 4 * var(--menu-horizontal-gap, 12px)) / 5); }
+}
+.wp-menu-cards--drawer,
+.wp-menu-cards--drawer:has(> .wp-menu-card:nth-child(3)) { grid-auto-columns: 42%; }

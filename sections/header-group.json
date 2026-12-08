@@ -79,7 +79,118 @@
             "drawer_dividers": false,
             "drawer_divider_color": ""
           },
-          "blocks": {}
+          "blocks": {
+            "menu-1-photo-1": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/jackets-and-vests-06-autumn-hike-1418159.webp",
+                "heading": "Full Zip Jacket 400",
+                "text": "",
+                "link": "/products/mens-full-zip-jacket-400"
+              }
+            },
+            "menu-1-photo-2": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/After-ski__-_large__290404.webp",
+                "heading": "Long Johns",
+                "text": "",
+                "link": "/collections/men-long-johns"
+              }
+            },
+            "menu-2-photo-1": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/shirts-08-lite-summer-hiking-tent-1708542.webp",
+                "heading": "LITE base layers",
+                "text": "Fine merino for year-round use",
+                "link": "/collections/women-lite"
+              }
+            },
+            "menu-2-photo-2": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/long-johns-04-winter-running-1520575.webp",
+                "heading": "Long johns",
+                "text": "From LITE to 400 for real winter cold",
+                "link": "/collections/women-long-johns"
+              }
+            },
+            "menu-3-photo-1": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/socks-04-hiking-summer-284469.webp",
+                "heading": "Liner socks",
+                "text": "The first layer for your feet",
+                "link": "/collections/socks-liner"
+              }
+            },
+            "menu-3-photo-2": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/socks-classic-800-large-325687.webp",
+                "heading": "Classic 800",
+                "text": "Our thickest, most cushioned sock",
+                "link": "/collections/socks-800"
+              }
+            },
+            "menu-4-photo-1": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/pulka-skiing-4-original-1081980.webp",
+                "heading": "How to layer",
+                "text": "Base, mid and outer layers, explained",
+                "link": "/pages/how-to-layer"
+              }
+            },
+            "menu-4-photo-2": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/wrist-gaiters-10-autumn-coffee-outdoor-328776.webp",
+                "heading": "Find your layers",
+                "text": "Take the two-minute layering quiz",
+                "link": "/pages/layer-quiz"
+              }
+            },
+            "menu-5-photo-1": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/Cabin_Winter_Hangout_-_original__1522876.webp",
+                "heading": "Our story",
+                "text": "Made in Östersund, Sweden",
+                "link": "/pages/our-story"
+              }
+            },
+            "menu-5-photo-2": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {
+                "image": "shopify://shop_images/Autumn_Hike_-_large__1418162.webp",
+                "heading": "Made in Sweden",
+                "text": "Meet the factory and the people who sew your layers",
+                "link": "/pages/our-factory"
+              }
+            },
+            "menu-6-photo-1": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {}
+            },
+            "menu-6-photo-2": {
+              "type": "_menu-photo",
+              "static": true,
+              "settings": {}
+            }
+          }
         }
       },
       "settings": {
