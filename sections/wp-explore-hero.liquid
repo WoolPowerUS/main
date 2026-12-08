@@ -1,0 +1,85 @@
+{%- comment -%}
+  Explore page hero: one H1 per page. Style "image" lays the text over a photo;
+  "navy" and "light" are text-only headers for utility pages (retailers, contact).
+{%- endcomment -%}
+<div class="wp wp-xhero wp-xhero--{{ section.settings.style }}" id="wp-{{ section.id }}" style="--wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-xhero-h: {{ section.settings.height }}px; --wp-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};">
+  {%- if section.settings.style == 'image' -%}
+    <div class="wp-xhero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 2800 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2800', alt: section.settings.image.alt, style: section.settings.image_position }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="wp__inner wp-xhero__inner">
+    <div class="wp-xhero__content">
+      {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow wp-xhero__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h1 class="wp-xhero__heading">{{ section.settings.heading }}</h1>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="wp-xhero__text">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xhero { position: relative; overflow: hidden; }
+.wp-xhero--image { min-height: var(--wp-xhero-h, 560px); display: flex; align-items: flex-end; background: #1F2D40; padding-block: 0; }
+.wp-xhero--navy { background: #1F2D40; }
+.wp-xhero__media { position: absolute; inset: 0; }
+.wp-xhero__media img, .wp-xhero__media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wp-xhero--image .wp-xhero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,26,38,calc(var(--wp-overlay) * 1.2)) 0%, rgba(18,26,38,calc(var(--wp-overlay) * 0.25)) 65%); }
+.wp-xhero__inner { position: relative; width: 100%; }
+.wp-xhero--image .wp-xhero__inner { padding-block: clamp(40px, 6vw, 80px); }
+.wp-xhero__content { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+.wp-xhero__heading { margin: 0; font-family: var(--font-heading--family, inherit); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.06; font-size: clamp(34px, 5vw, 68px); color: var(--wp-ink); }
+.wp-xhero__text { font-size: 16px; line-height: 1.6; max-width: 60ch; color: var(--wp-text); }
+.wp-xhero__text p { margin: 0; }
+.wp-xhero--image .wp-xhero__heading, .wp-xhero--navy .wp-xhero__heading { color: #FFFFFF; }
+.wp-xhero--image .wp-xhero__text, .wp-xhero--navy .wp-xhero__text { color: rgba(240,244,246,0.92); }
+.wp-xhero--image .wp-xhero__eyebrow, .wp-xhero--navy .wp-xhero__eyebrow { color: #E8B435; }
+@media (max-width: 749px) {
+  .wp-xhero--image { min-height: calc(var(--wp-xhero-h, 560px) * 0.8); }
+  .wp-xhero__text { font-size: 15px; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore hero",
+  "class": "wp-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "image", "label": "Text over photo" },
+        { "value": "navy", "label": "Navy, no photo" },
+        { "value": "light", "label": "Light, no photo" }
+      ],
+      "default": "image"
+    },
+    { "type": "image_picker", "id": "image", "label": "Image", "visible_if": "{{ section.settings.style == 'image' }}" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focus",
+      "options": [
+        { "value": "object-position: center", "label": "Center" },
+        { "value": "object-position: center top", "label": "Top" },
+        { "value": "object-position: center bottom", "label": "Bottom" }
+      ],
+      "default": "object-position: center",
+      "visible_if": "{{ section.settings.style == 'image' }}"
+    },
+    { "type": "range", "id": "height", "label": "Height", "min": 360, "max": 760, "step": 20, "unit": "px", "default": 560, "visible_if": "{{ section.settings.style == 'image' }}" },
+    { "type": "range", "id": "overlay_opacity", "label": "Darken photo", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 60, "visible_if": "{{ section.settings.style == 'image' }}" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Explore" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Page heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (no photo)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (no photo)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "WP Explore hero" }]
+}
+{% endschema %}

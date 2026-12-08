@@ -1,0 +1,100 @@
+{%- comment -%}
+  Section contract.
+  Explore pages: a grid of short points. Each point can carry a small numbered
+  marker, a large figure, a title, text and a link. Styles: hairline rules (values,
+  principles), white boxes (facts, certificates, awards) or a navy band (key figures).
+{%- endcomment -%}
+<div class="wp wp-xfeat wp-xfeat--{{ section.settings.style }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-xfeat-cols: {{ section.settings.columns }};">
+  <div class="wp__inner">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="wp-xfeat__head">
+        {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-h2--lg">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="wp-rte">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="wp-xfeat__grid">
+      {%- for block in section.blocks -%}
+        <div class="wp-xfeat__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.marker != blank -%}<span class="wp-xfeat__marker">{{ block.settings.marker | escape }}</span>{%- endif -%}
+          {%- if block.settings.figure != blank -%}<span class="wp-xfeat__figure">{{ block.settings.figure | escape }}</span>{%- endif -%}
+          {%- if block.settings.title != blank -%}<h3 class="wp-xfeat__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="wp-xfeat__text">{{ block.settings.text }}</div>{%- endif -%}
+          {%- if block.settings.link_label != blank -%}<a class="wp-link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xfeat__head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(28px, 3.5vw, 48px); max-width: 760px; }
+.wp-xfeat__grid { display: grid; gap: 40px 32px; grid-template-columns: repeat(var(--wp-xfeat-cols, 3), minmax(0, 1fr)); }
+@media (max-width: 989px) { .wp-xfeat__grid { grid-template-columns: repeat(min(var(--wp-xfeat-cols, 3), 2), minmax(0, 1fr)); } }
+@media (max-width: 559px) { .wp-xfeat__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.wp-xfeat__item { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.wp-xfeat--lines .wp-xfeat__item { padding-top: 24px; border-top: 1px solid var(--wp-line); }
+.wp-xfeat--boxes .wp-xfeat__grid { gap: 16px; }
+.wp-xfeat--boxes .wp-xfeat__item { padding: 30px 28px; background: var(--wp-card); }
+.wp-xfeat__marker { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp-cta); }
+.wp-xfeat__figure { font-family: var(--font-heading--family, inherit); font-size: clamp(32px, 3.4vw, 46px); font-weight: 700; line-height: 1; letter-spacing: 0.01em; color: var(--wp-ink); }
+.wp-xfeat__title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.4; color: var(--wp-ink); }
+.wp-xfeat__text { font-size: 14px; line-height: 1.6; max-width: 60ch; }
+.wp-xfeat__text p { margin: 0; }
+.wp-xfeat__item .wp-link { align-self: flex-start; margin-top: 4px; }
+.wp-xfeat--band .wp-xfeat__grid { padding: clamp(36px, 5vw, 64px) clamp(24px, 5vw, 72px); background: var(--wp-ink); }
+.wp-xfeat--band .wp-xfeat__figure, .wp-xfeat--band .wp-xfeat__title { color: #FFFFFF; }
+.wp-xfeat--band .wp-xfeat__text { color: rgba(240,244,246,0.8); font-size: 13px; }
+.wp-xfeat--band .wp-xfeat__marker { color: #E8B435; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore points",
+  "class": "wp-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "lines", "label": "Hairline rules" },
+        { "value": "boxes", "label": "White boxes" },
+        { "value": "band", "label": "Navy band" }
+      ],
+      "default": "lines"
+    },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "marker", "label": "Small marker", "info": "For example 01, or a year." },
+        { "type": "text", "id": "figure", "label": "Large figure", "info": "For example 1969 or 100%." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WP Explore points",
+      "blocks": [
+        { "type": "point", "settings": { "title": "Point one" } },
+        { "type": "point", "settings": { "title": "Point two" } },
+        { "type": "point", "settings": { "title": "Point three" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

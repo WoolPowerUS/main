@@ -1,0 +1,247 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Our wool",
+        "heading": "Merino, made to work",
+        "text": "<p>We use fine merino wool from sheep that graze in Uruguay and Argentina. Here is why it keeps you warm, dry and comfortable.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-wool-hero.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "facts": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "14–23",
+            "title": "microns",
+            "text": "<p>Merino fiber diameter. A human hair is about 60.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "40",
+            "title": "crimps per cm",
+            "text": "<p>Tiny waves in each fiber that trap warm air.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "30%",
+            "title": "of its weight",
+            "text": "<p>Moisture merino can absorb and still feel warm.</p>"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "100%",
+            "title": "mulesing-free",
+            "text": "<p>Our wool comes from regions where mulesing isn't needed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 4,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 72,
+        "padding_bottom": 16
+      }
+    },
+    "scale": {
+      "type": "wp-explore-scale",
+      "settings": {
+        "eyebrow": "Fiber fineness",
+        "heading": "Why our wool doesn't itch",
+        "text": "<p>Fibers thicker than about 28 microns bend less and prick the skin. Merino sits well below that line.</p>",
+        "scale_max": 65,
+        "range_label": "Merino",
+        "range_from": 14,
+        "range_to": 23,
+        "threshold_label": "Itch line",
+        "threshold": 28,
+        "reference_label": "Human hair",
+        "reference": 60,
+        "background_color": "",
+        "padding_top": 16,
+        "padding_bottom": 32
+      }
+    },
+    "benefits": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Warm, even when damp",
+            "text": "<p>Merino's crimp traps air close to your body. As the fiber absorbs moisture vapor it releases a little heat, so you stay warm when you work up a sweat.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Dry next to skin",
+            "text": "<p>Each fiber has a water-repellent surface and an absorbent core. Liquid water beads off, while sweat vapor moves into the fiber and away from your skin.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Fresh for days",
+            "text": "<p>Dirt and odor have a hard time sticking to wool. Most of the time, airing a garment out is enough, so you wash less often.</p>"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Easy to care for",
+            "text": "<p>Our garments can be machine washed at up to 140°F (60°C) without shrinking, thanks to the way we treat and finish the wool.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 4,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    },
+    "mulesing": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "4 / 3",
+        "image_fit": "cover",
+        "media_position": "right",
+        "eyebrow": "Animal welfare",
+        "heading": "100% mulesing-free",
+        "text": "<p>Mulesing is a painful practice used to protect sheep from blowfly infestations. We buy our wool from Uruguay and Argentina, where that problem doesn't occur, so our wool is 100% mulesing-free.</p>",
+        "button_style": "outline",
+        "background_color": "#FFFFFF",
+        "padding_top": 88,
+        "padding_bottom": 88,
+        "image": "shopify://shop_images/explore-chain-flock.jpg",
+        "button_label": "Follow the supply chain",
+        "button_link": "/pages/supply-chain"
+      }
+    },
+    "ullfrotte": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "4 / 5",
+        "image_fit": "cover",
+        "media_position": "left",
+        "eyebrow": "Made in Sweden",
+        "heading": "Ullfrotté Original",
+        "text": "<p>We knit merino and a little polyamide into our own wool terry fabric, Ullfrotté Original. The terry loops on the inside trap air for warmth, and the polyamide makes it last for years. All of it is made in Östersund.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-terry-loops.jpg"
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-chain-hanks-1.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Keep exploring · Supply chain",
+        "eyebrow_color": "#E8B435",
+        "heading": "From sheep to sweater",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/supply-chain",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "facts",
+    "scale",
+    "benefits",
+    "mulesing",
+    "ullfrotte",
+    "next"
+  ]
+}

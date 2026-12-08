@@ -1,0 +1,76 @@
+{%- comment -%}
+  Section contract.
+  Our wool page: a fiber-fineness scale in microns. Places the merino range, the
+  itch threshold and a human hair on one line, so the comparison reads at a glance.
+{%- endcomment -%}
+{%- liquid
+  assign scale_max = section.settings.scale_max | times: 1.0
+  assign range_left = section.settings.range_from | divided_by: scale_max | times: 100
+  assign range_width = section.settings.range_to | minus: section.settings.range_from | divided_by: scale_max | times: 100
+  assign line_left = section.settings.threshold | divided_by: scale_max | times: 100
+  assign hair_left = section.settings.reference | divided_by: scale_max | times: 100
+-%}
+<div class="wp wp-xscale" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wp__inner">
+    <figure class="wp-xscale__card">
+      <figcaption class="wp-xscale__head">
+        {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="wp-h2">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="wp-rte">{{ section.settings.text }}</div>{%- endif -%}
+      </figcaption>
+      <div class="wp-xscale__track" role="img" aria-label="{{ section.settings.range_label | escape }}: {{ section.settings.range_from }} to {{ section.settings.range_to }} µm. {{ section.settings.threshold_label | escape }}: {{ section.settings.threshold }} µm. {{ section.settings.reference_label | escape }}: {{ section.settings.reference }} µm.">
+        <span class="wp-xscale__bar"></span>
+        <span class="wp-xscale__range" style="inset-inline-start: {{ range_left }}%; width: {{ range_width }}%;"></span>
+        <span class="wp-xscale__tag wp-xscale__tag--range" style="inset-inline-start: {{ range_left }}%;" aria-hidden="true">{{ section.settings.range_label | escape }} {{ section.settings.range_from }}–{{ section.settings.range_to }} µm</span>
+        <span class="wp-xscale__line" style="inset-inline-start: {{ line_left }}%;"></span>
+        <span class="wp-xscale__tag wp-xscale__tag--line" style="inset-inline-start: {{ line_left }}%;" aria-hidden="true">{{ section.settings.threshold_label | escape }} ~{{ section.settings.threshold }} µm</span>
+        <span class="wp-xscale__dot" style="inset-inline-start: {{ hair_left }}%;"></span>
+        <span class="wp-xscale__tag wp-xscale__tag--ref" aria-hidden="true">{{ section.settings.reference_label | escape }} ~{{ section.settings.reference }} µm</span>
+      </div>
+    </figure>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xscale__card { margin: 0; padding: clamp(28px, 4vw, 48px); background: var(--wp-card); display: flex; flex-direction: column; gap: 32px; }
+.wp-xscale__head { display: flex; flex-direction: column; gap: 12px; }
+.wp-xscale__track { position: relative; height: 104px; }
+.wp-xscale__bar { position: absolute; inset-inline: 0; top: 46px; height: 6px; background: var(--wp-line-soft); }
+.wp-xscale__range { position: absolute; top: 41px; height: 16px; background: var(--wp-ink); }
+.wp-xscale__line { position: absolute; top: 30px; width: 2px; height: 38px; background: var(--wp-cta); }
+.wp-xscale__dot { position: absolute; top: 37px; width: 24px; height: 24px; margin-inline-start: -12px; border-radius: 50%; background: var(--wp-text); }
+.wp-xscale__tag { position: absolute; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.wp-xscale__tag--range { top: 0; color: var(--wp-ink); }
+.wp-xscale__tag--line { top: 80px; color: var(--wp-cta); }
+.wp-xscale__tag--ref { top: 0; inset-inline-end: 0; color: var(--wp-text); }
+@media (max-width: 749px) {
+  .wp-xscale__track { height: 150px; }
+  .wp-xscale__tag { white-space: normal; max-width: 40%; font-size: 10px; }
+  .wp-xscale__bar { top: 66px; } .wp-xscale__range { top: 61px; } .wp-xscale__line { top: 50px; } .wp-xscale__dot { top: 57px; }
+  .wp-xscale__tag--line { top: 100px; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore fiber scale",
+  "class": "wp-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Fiber fineness" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Why our wool doesn't itch" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "range", "id": "scale_max", "label": "Scale end (µm)", "min": 40, "max": 100, "step": 5, "default": 65 },
+    { "type": "text", "id": "range_label", "label": "Range label", "default": "Merino" },
+    { "type": "range", "id": "range_from", "label": "Range from (µm)", "min": 5, "max": 40, "step": 1, "default": 14 },
+    { "type": "range", "id": "range_to", "label": "Range to (µm)", "min": 5, "max": 40, "step": 1, "default": 23 },
+    { "type": "text", "id": "threshold_label", "label": "Line label", "default": "Itch line" },
+    { "type": "range", "id": "threshold", "label": "Line at (µm)", "min": 10, "max": 60, "step": 1, "default": 28 },
+    { "type": "text", "id": "reference_label", "label": "Reference label", "default": "Human hair" },
+    { "type": "range", "id": "reference", "label": "Reference at (µm)", "min": 20, "max": 100, "step": 1, "default": 60 },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "presets": [{ "name": "WP Explore fiber scale" }]
+}
+{% endschema %}

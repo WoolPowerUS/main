@@ -1,0 +1,189 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Supply chain",
+        "heading": "From sheep to sweater",
+        "text": "<p>We want you to know where your clothes come from. Here is every step our wool takes before it reaches you.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-chain-flock.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "map": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "1 / 1",
+        "image_fit": "contain",
+        "media_position": "right",
+        "eyebrow": "The map",
+        "heading": "Short, visible, and mostly ours",
+        "text": "<p>Most clothing passes through many hands in many countries. Our chain is short: wool from South America, processing in Europe, and the rest in our own factory in Sweden.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40,
+        "image": "shopify://shop_images/filters_quality_85.jpg"
+      }
+    },
+    "chain": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Uruguay and Argentina",
+            "title": "Sheep farms",
+            "text": "<p>Merino sheep graze on open pasture. The combing mills we buy from check animal welfare on the farms.</p>",
+            "image": "shopify://shop_images/explore-wool-sheep.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Europe",
+            "title": "Washing",
+            "text": "<p>Raw wool is washed and degreased to remove dirt and lanolin.</p>",
+            "image": "shopify://shop_images/explore-chain-wool.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Europe",
+            "title": "Superwash",
+            "text": "<p>A treatment that keeps wool from felting, so you can machine wash it. We use the Hercosett method and are open about its environmental impact while we look for better options.</p>",
+            "image": "shopify://shop_images/explore-chain-yarn.jpg"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Germany",
+            "title": "Dyeing",
+            "text": "<p>Our yarn is dyed by a long-term partner in Germany.</p>",
+            "image": "shopify://shop_images/explore-chain-hanks-1.jpg"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Romania",
+            "title": "Spinning",
+            "text": "<p>The fibers are spun into the yarn we knit with.</p>",
+            "image": "shopify://shop_images/explore-chain-spinning.jpg"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Östersund, Sweden",
+            "title": "Knitting, finishing and sewing",
+            "text": "<p>Everything from knitting to the final stitch happens in our own factory.</p>",
+            "image": "shopify://shop_images/explore-knitting-tube.jpg"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "Europe and USA",
+            "title": "To you",
+            "text": "<p>Finished garments ship from Sweden to retailers and customers in Europe and the US.</p>",
+            "image": "shopify://shop_images/explore-factory-packing.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
+      ],
+      "settings": {
+        "layout": "steps",
+        "marker_style": "circle",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-factory-exterior.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Keep exploring · Sustainability",
+        "eyebrow_color": "#E8B435",
+        "heading": "How we think about impact",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/sustainability",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "map",
+    "chain",
+    "next"
+  ]
+}
