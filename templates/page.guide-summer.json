@@ -1,0 +1,212 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "What to wear",
+        "heading": "Wool in summer: cooler than you think",
+        "text": "<p>Wool is not just for winter. On hot days it moves moisture away from your body and helps you stay comfortable, from the trail to the bike to a day of outdoor work.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-summer-hero.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "why": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "30%",
+            "title": "Handles moisture",
+            "text": "<p>Wool fibers can take up about 30% of their weight in moisture without feeling wet, and move it away from your skin.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "Days",
+            "title": "Stays fresh",
+            "text": "<p>Wool resists odor, so you can wear it several times between washes. Most of the time, airing it out is enough.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "All day",
+            "title": "Works on the move",
+            "text": "<p>Hiking, cycling or working outside, wool keeps up with you whether you are active or resting.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Why wool works in the heat",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 72,
+        "padding_bottom": 40
+      }
+    },
+    "lite": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "4 / 5",
+        "image_fit": "cover",
+        "media_position": "left",
+        "eyebrow": "For warm days",
+        "heading": "Woolpower LITE",
+        "text": "<p>A thin rib knit that sits close to the skin. There are no terry loops to trap air, so body heat escapes easily. This is the one to wear when the temperature climbs.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 56,
+        "padding_bottom": 40,
+        "image": "shopify://shop_images/guide-running-2.jpg",
+        "button_label": "Shop LITE",
+        "button_link": "/collections/lite"
+      }
+    },
+    "ullfrotte": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "4 / 5",
+        "image_fit": "cover",
+        "media_position": "right",
+        "eyebrow": "For cool mornings",
+        "heading": "Ullfrotté Original",
+        "text": "<p>Our classic wool terry. The loops on the inside trap more air, so it insulates more. In summer, it is the layer for chilly evenings, high altitudes and early starts.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-hiking-camp.jpg",
+        "button_label": "Shop Ullfrotté",
+        "button_link": "/collections/ullfrotte"
+      }
+    },
+    "gear": {
+      "type": "wp-explore-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "mens-tee-lite",
+            "note": "Light everyday tee"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "womens-tee-lite",
+            "note": "Light everyday tee"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "womens-crewneck-lite",
+            "note": "Cool long sleeve"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "mens-socks-skilled-liner-short",
+            "note": "Thin and breathable"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "columns": 4,
+        "eyebrow": "Gear for summer",
+        "heading": "Our picks",
+        "text": "",
+        "link_label": "Shop LITE",
+        "link": "/collections/lite",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-care-cabin.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Garment care",
+        "eyebrow_color": "#E8B435",
+        "heading": "Make your wool last",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/care",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "why",
+    "lite",
+    "ullfrotte",
+    "gear",
+    "next"
+  ]
+}

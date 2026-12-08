@@ -1,4 +1,4 @@
-<div class="wp wp-icons wp-icons--{{ section.settings.style }} wp-icons--{{ section.settings.layout }} wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
+<div class="wp wp-icons wp-icons--{{ section.settings.style }} wp-icons--{{ section.settings.layout }}{% if section.settings.mobile_swipe %} wp-icons--swipe{% endif %} wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
   <div class="wp__inner">
     {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
       <div class="wp-icons__head">
@@ -7,7 +7,7 @@
         {%- if section.settings.text != blank -%}<div class="wp-rte" style="margin-top: 8px">{{ section.settings.text }}</div>{%- endif -%}
       </div>
     {%- endif -%}
-    <div class="wp-icons__grid" style="--wp-cols: {{ section.settings.columns }}; --wp-icon-color: {{ section.settings.icon_color }};">
+    <div class="wp-icons__grid"{% if section.settings.mobile_swipe %} role="region" aria-label="{{ section.settings.heading | default: 'Benefits' | escape }}" tabindex="0"{% endif %} style="--wp-cols: {{ section.settings.columns }}; --wp-icon-color: {{ section.settings.icon_color }};">
       {%- for block in section.blocks -%}
         <div class="wp-icons__item" {{ block.shopify_attributes }}>
           <span class="wp-icons__icon">
@@ -35,6 +35,12 @@
 @media (max-width: 599px) { .wp-icons__grid { grid-template-columns: 1fr; gap: 20px; } }
 .wp-icons__item { display: flex; flex-direction: column; gap: 10px; }
 .wp-icons--inline .wp-icons__item { flex-direction: row; align-items: center; gap: 16px; }
+/* Swipe on mobile: one row of cards that scrolls sideways, the next card peeking in. */
+@media (max-width: 749px) {
+  .wp-icons--swipe .wp-icons__grid { display: flex; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--wp-gutter, 16px)); padding-inline: var(--wp-gutter, 16px); scroll-padding-inline: var(--wp-gutter, 16px); scrollbar-width: none; }
+  .wp-icons--swipe .wp-icons__grid::-webkit-scrollbar { display: none; }
+  .wp-icons--swipe .wp-icons__item { flex: 0 0 min(76%, 300px); scroll-snap-align: start; }
+}
 .wp-icons--cards .wp-icons__item { background: var(--wp-card); border-radius: var(--wp-radius); padding: 24px; }
 .wp-icons__icon { flex: none; width: 48px; height: 48px; border-radius: 999px; background: var(--wp-card); color: var(--wp-icon-color, var(--wp-forest)); display: flex; align-items: center; justify-content: center; }
 .wp-icons--cards .wp-icons__icon { background: var(--wp-bg); }
@@ -72,6 +78,13 @@
       "max": 6,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_swipe",
+      "label": "Swipe sideways on mobile",
+      "info": "Shows the items in one row that scrolls left to right on phones, instead of stacking them.",
+      "default": false
     },
     {
       "type": "select",

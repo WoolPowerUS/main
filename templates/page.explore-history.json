@@ -1,0 +1,187 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Our history",
+        "heading": "Since 1969",
+        "text": "<p>More than fifty years of keeping people warm, from a small stocking mill in Jämtland to a modern wool factory in Östersund.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-knitting-bw.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "timeline": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "1969",
+            "eyebrow": "",
+            "title": "A factory for the north",
+            "text": "<p>A cooperative opened a nylon stocking factory in Jämtland, in northern Sweden, to bring jobs to a region with high unemployment. That factory became Woolpower.</p>",
+            "image": "shopify://shop_images/explore-history-1969.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "1970s",
+            "eyebrow": "",
+            "title": "From stockings to wool terry",
+            "text": "<p>As demand for stockings fell, the factory switched to terry socks, and soon to wool terry: Ullfrotté. It was developed with the Swedish Armed Forces, doctors and scientists to keep people warm in extreme cold.</p>",
+            "image": "shopify://shop_images/explore-history-socks.png"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "1980s",
+            "eyebrow": "",
+            "title": "Base layers join the socks",
+            "text": "<p>Ownership changed hands several times, and the range grew from socks into base layers made from the same warm wool terry.</p>",
+            "image": "shopify://shop_images/explore-history-ullfrotte.jpg"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "marker": "1990s",
+            "eyebrow": "",
+            "title": "Owned by the people who made it",
+            "text": "<p>Employees bought the company and named it Ullfrotté AB. In 1998, garments began carrying the name of the sewist who made them, a tradition we keep today.</p>",
+            "image": "shopify://shop_images/explore-history-sewist.jpg"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "marker": "2000s",
+            "eyebrow": "",
+            "title": "A new name: Woolpower",
+            "text": "<p>New owners and new management took over, and in 2006 the brand was renamed Woolpower.</p>",
+            "image": "shopify://shop_images/explore-sweater-label.jpg"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "marker": "2010s",
+            "eyebrow": "",
+            "title": "The Brånby brothers",
+            "text": "<p>Adam and Daniel Brånby became owners in 2010. As demand grew, we recruited skilled sewists from countries with strong sewing traditions but few jobs.</p>",
+            "image": "shopify://shop_images/explore-branby.jpg"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "marker": "2020s",
+            "eyebrow": "",
+            "title": "A new home in Östersund",
+            "text": "<p>In 2021 we built a large new factory in Östersund, committing to keep production in Sweden. Today Woolpower is sold in 16 countries, and in 2026 we arrived in the US.</p>",
+            "image": "shopify://shop_images/explore-factory-opening.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "large",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": true,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 64,
+        "padding_bottom": 40
+      }
+    },
+    "cta": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "centered",
+        "eyebrow": "The next fifty years",
+        "heading": "Will your sweater last 15 years? We build it to.",
+        "text": "",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 72,
+        "button_label": "Shop base layers",
+        "button_link": "/collections/men-base-layer"
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-knitting-tube.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Keep exploring · Our factory",
+        "eyebrow_color": "#E8B435",
+        "heading": "See where it's made",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/our-factory",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "timeline",
+    "cta",
+    "next"
+  ]
+}

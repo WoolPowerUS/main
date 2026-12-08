@@ -17,7 +17,7 @@
           "settings": {
             "label": "Shop women",
             "link": "shopify://collections/women",
-            "style": "primary"
+            "style": "light"
           }
         },
         "btn_men": {
@@ -25,7 +25,7 @@
           "settings": {
             "label": "Shop men",
             "link": "shopify://collections/men",
-            "style": "light"
+            "style": "outline-light"
           }
         }
       },
@@ -38,7 +38,7 @@
         "overlay_opacity": 55,
         "height": "full",
         "full_width": true,
-        "content_position": "top-right",
+        "content_position": "center-right",
         "eyebrow": "Merino base and mid layers",
         "eyebrow_color": "{{ settings.color_palette.color7 }}",
         "heading": "Built for real cold",
@@ -139,7 +139,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "square",
@@ -310,7 +310,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",
@@ -397,7 +397,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",
@@ -415,7 +415,8 @@
           "settings": {
             "title": "Hunting",
             "text": "Quiet, warm, odor resistant",
-            "link": "shopify://collections/hunting-kit"
+            "link": "shopify://collections/hunting-kit",
+            "image": "shopify://shop_images/480_a1c0b6c586-hunting-large-339738-2000x0.jpg"
           }
         },
         "a2": {
@@ -465,7 +466,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",
@@ -535,7 +536,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",
@@ -567,7 +568,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",
@@ -627,7 +628,7 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
+        "style_radius": 0,
         "style_width": "contained",
         "style_button_look": "default",
         "style_button_shape": "pill",

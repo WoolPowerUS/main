@@ -6,6 +6,7 @@
   @param {string} [data_header_drawer_type] - The type of header drawer to render
   @param {object} [block] - The block that can be used to provide settings
   @param {object} [section] - The section that can be used to provide settings
+  @param {string} [wp_cards_all] - Photo card HTML for each top-level item, split by <!--wp-split-->
 
   @example
   {% render 'header-drawer', linklist: section.settings.menu, class: 'header-drawer--mobile' %}
@@ -263,6 +264,7 @@
             {%- endcomment -%}
             {% assign animation_index = 0 %}
             {%- for link in linklist.links -%}
+              {%- assign wp_top_index0 = forloop.index0 -%}
               {% assign animation_index = animation_index | plus: 1 %}
               <li
                 class="menu-drawer__list-item"
@@ -514,6 +516,13 @@
                             </li>
                           {%- endfor -%}
                         </ul>
+                        {%- liquid
+                          assign wp_drawer_cards = wp_cards_all | split: '<!--wp-split-->'
+                          assign wp_card_html = wp_drawer_cards[wp_top_index0] | strip
+                        -%}
+                        {%- if wp_card_html != blank -%}
+                          <div class="wp-menu-cards wp-menu-cards--drawer">{{ wp_card_html }}</div>
+                        {%- endif -%}
                         {% liquid
                           if eager_loading
                             if block_settings.menu_style == 'featured_collections'

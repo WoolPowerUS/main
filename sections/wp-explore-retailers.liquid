@@ -1,0 +1,138 @@
+{%- comment -%}
+  Section contract.
+  Find a retailer: a searchable list of stores (one block per store) beside a
+  "No store nearby?" card. Typing in the search box filters by name, address,
+  city, state or ZIP. Without JavaScript the full list still shows.
+{%- endcomment -%}
+<div class="wp wp-xret" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wp__inner">
+    <wp-retailers class="wp-xret__layout" data-count="{{ section.settings.count_text | escape }}" data-none="{{ section.settings.empty_text | escape }}">
+      <div class="wp-xret__main">
+        <div class="wp-xret__search">
+          <label class="wp-xret__label" for="wp-xret-q-{{ section.id }}">{{ section.settings.search_label | escape }}</label>
+          <input class="wp-xret__input" id="wp-xret-q-{{ section.id }}" type="search" autocomplete="postal-code" placeholder="{{ section.settings.search_placeholder | escape }}" data-q>
+        </div>
+        <p class="wp-eyebrow wp-xret__count" data-status aria-live="polite">
+          {%- assign total = section.blocks.size | append: '' -%}
+          {{- section.settings.count_text | replace: '[n]', total | escape -}}
+        </p>
+        <ul class="wp-xret__list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign maps_query = block.settings.name | append: ' ' | append: block.settings.address | append: ' ' | append: block.settings.city | url_encode
+              assign tel = block.settings.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+            -%}
+            <li class="wp-xret__store" data-store data-text="{{ block.settings.name | append: ' ' | append: block.settings.address | append: ' ' | append: block.settings.city | downcase | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="wp-xret__name">{{ block.settings.name | escape }}</h2>
+              <p class="wp-xret__address">{{ block.settings.address | escape }}<br>{{ block.settings.city | escape }}</p>
+              <div class="wp-xret__links">
+                {%- if block.settings.phone != blank -%}<a class="wp-link" href="tel:{{ tel }}">{{ block.settings.phone | escape }}</a>{%- endif -%}
+                {%- if block.settings.website != blank -%}<a class="wp-link" href="{{ block.settings.website }}" target="_blank" rel="noopener">{{ section.settings.website_label | escape }}</a>{%- endif -%}
+                <a class="wp-link" href="https://www.google.com/maps/search/?api=1&query={{ maps_query }}" target="_blank" rel="noopener">{{ section.settings.directions_label | escape }}</a>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      {%- if section.settings.aside_heading != blank -%}
+        <aside class="wp-xret__aside">
+          <h2 class="wp-xret__aside-title">{{ section.settings.aside_heading | escape }}</h2>
+          {%- if section.settings.aside_text != blank -%}<div class="wp-rte">{{ section.settings.aside_text }}</div>{%- endif -%}
+          {%- if section.settings.aside_link_label != blank -%}<a class="wp-btn wp-btn--primary" href="{{ section.settings.aside_link | default: '/collections/all' }}">{{ section.settings.aside_link_label | escape }}</a>{%- endif -%}
+        </aside>
+      {%- endif -%}
+    </wp-retailers>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xret__layout { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 990px) { .wp-xret__layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; } }
+.wp-xret__main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.wp-xret__search { display: flex; flex-direction: column; gap: 8px; max-width: 560px; }
+.wp-xret__label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp-ink); }
+.wp-xret__input { min-height: 52px; padding: 0 18px; border: 1px solid var(--wp-line); border-radius: 0; background: #FFFFFF; font: inherit; font-size: 15px; color: var(--wp-ink); }
+.wp-xret__input:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 1px; }
+.wp-xret__count { margin: 8px 0 0; }
+.wp-xret__list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.wp-xret__store { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--wp-card); border-inline-start: 3px solid var(--wp-cta); }
+.wp-xret__store[hidden] { display: none; }
+.wp-xret__name { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wp-ink); }
+.wp-xret__address { margin: 0; font-size: 14px; line-height: 1.6; }
+.wp-xret__links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
+.wp-xret__aside { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; background: var(--wp-card); }
+.wp-xret__aside-title { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp-ink); }
+{% endstylesheet %}
+
+{% javascript %}
+if (!customElements.get('wp-retailers')) {
+  customElements.define('wp-retailers', class extends HTMLElement {
+    connectedCallback() {
+      this.input = this.querySelector('[data-q]');
+      this.status = this.querySelector('[data-status]');
+      this.stores = Array.from(this.querySelectorAll('[data-store]'));
+      if (!this.input) return;
+      this.onInput = () => this.filter();
+      this.input.addEventListener('input', this.onInput);
+    }
+    disconnectedCallback() {
+      if (this.input && this.onInput) this.input.removeEventListener('input', this.onInput);
+    }
+    filter() {
+      const q = this.input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const store of this.stores) {
+        const match = !q || (store.dataset.text || '').includes(q);
+        store.hidden = !match;
+        if (match) shown += 1;
+      }
+      if (!this.status) return;
+      this.status.textContent = shown === 0
+        ? (this.dataset.none || '')
+        : (this.dataset.count || '').replace('[n]', String(shown));
+    }
+  });
+}
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "WP Explore retailers",
+  "class": "wp-section",
+  "settings": [
+    { "type": "text", "id": "search_label", "label": "Search label", "default": "Search by city, state or ZIP" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "For example Denver or 80010" },
+    { "type": "text", "id": "count_text", "label": "Store count text", "default": "[n] stores", "info": "[n] is the number of stores shown." },
+    { "type": "text", "id": "empty_text", "label": "No results text", "default": "No stores match yet. Try a nearby city, or shop online." },
+    { "type": "text", "id": "directions_label", "label": "Directions link label", "default": "Directions" },
+    { "type": "text", "id": "website_label", "label": "Website link label", "default": "Website" },
+    { "type": "header", "content": "Side card" },
+    { "type": "text", "id": "aside_heading", "label": "Heading", "default": "No store nearby?" },
+    { "type": "richtext", "id": "aside_text", "label": "Text" },
+    { "type": "text", "id": "aside_link_label", "label": "Button label", "default": "Shop all" },
+    { "type": "url", "id": "aside_link", "label": "Button link" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Store name" },
+        { "type": "text", "id": "address", "label": "Street address" },
+        { "type": "text", "id": "city", "label": "City, state and ZIP" },
+        { "type": "text", "id": "phone", "label": "Phone" },
+        { "type": "url", "id": "website", "label": "Website" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WP Explore retailers",
+      "blocks": [{ "type": "store", "settings": { "name": "Store name", "address": "Street address", "city": "City, ST 00000" } }]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Care guide",
+        "heading": "Make your wool last",
+        "text": "<p>Wool needs less washing than you might think. Treat it well and your Woolpower garments will keep you warm for many years.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-care-cabin.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "air": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "Before you wash",
+        "heading": "Air it out first",
+        "text": "<p>Wool resists odor and dirt, so you rarely need to wash it after one wear. Hang your garment outside or in a well-ventilated room, and it will usually smell fresh again. Wash only after several uses.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40
+      }
+    },
+    "steps": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Washing",
+            "text": "<p>Unlike most wool, Woolpower garments can be machine washed at up to 140°F (60°C). Check the care label on each item. Turn garments inside out, wash with similar colors, and use a wool detergent if you can. Skip fabric softener and bleach, which affect wool's natural properties.</p>",
+            "image": "shopify://shop_images/guide-care-ullfrotte.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Drying",
+            "text": "<p>Tumble drying on low is fine for many items, but take them out before they are bone dry. Over-drying wears out the fabric. Check the care label, since some items are best hung or laid flat.</p>",
+            "image": "shopify://shop_images/explore-factory-finishing.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Washing on the trail",
+            "text": "<p>On a trip, a little shampoo works well, since its pH suits wool. Use lukewarm water and gently move the garment around. Press the water out without wringing, then lay it flat on a towel or a rock to dry.</p>",
+            "image": "shopify://shop_images/guide-hiking-camp.jpg"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Storing",
+            "text": "<p>Make sure garments are clean and completely dry before you put them away. Fold them instead of hanging, so knits keep their shape, and store them somewhere light and airy. Dark, closed spaces invite clothes moths and carpet beetles.</p>",
+            "image": "shopify://shop_images/explore-yarn-spools.png"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "circle",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "faq": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Pilling is normal",
+            "text": "<p>Small pills form because our knit is airy and the wool keeps its natural crimp. They don't affect warmth or function. Please don't cut them off.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Removing the label",
+            "text": "<p>You can cut off the care label. Cut a little away from the seam so you don't make a hole in the garment.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Repairs",
+            "text": "<p>We don't offer a repair service yet. If something goes wrong with a garment, contact us and we'll help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Good to know",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-materials-ullfrotte.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Our materials",
+        "eyebrow_color": "#E8B435",
+        "heading": "What our garments are made of",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/our-materials",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "air",
+    "steps",
+    "faq",
+    "next"
+  ]
+}
