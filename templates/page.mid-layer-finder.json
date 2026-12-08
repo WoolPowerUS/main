@@ -1,0 +1,181 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "quiz": {
+      "type": "wp-layer-quiz",
+      "blocks": {
+        "jacket": {
+          "type": "group",
+          "settings": {
+            "title": "Full-zip jacket",
+            "note": "Warmth you can open up on the climb",
+            "match": "Full Zip Jacket",
+            "exclude": "",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "vest": {
+          "type": "group",
+          "settings": {
+            "title": "Vest",
+            "note": "Keeps your core warm, arms free",
+            "match": "Vest",
+            "exclude": "Base Layer",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "long_johns": {
+          "type": "group",
+          "settings": {
+            "title": "Long johns 400",
+            "note": "Extra warmth for legs that stand still",
+            "match": "Long Johns",
+            "exclude": "Base Layer",
+            "collection": "",
+            "show_temp_1": false,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "hat": {
+          "type": "group",
+          "settings": {
+            "title": "Hat",
+            "note": "Keeps the heat in",
+            "match": "Beanie Rib",
+            "exclude": "",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": false
+          }
+        },
+        "wrists": {
+          "type": "group",
+          "settings": {
+            "title": "Wrist gaiters",
+            "note": "Warm wrists, warmer hands",
+            "match": "Wrist Gaiters",
+            "exclude": "",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": false
+          }
+        }
+      },
+      "block_order": [
+        "jacket",
+        "vest",
+        "long_johns",
+        "hat",
+        "wrists"
+      ],
+      "settings": {
+        "eyebrow": "Mid-layer finder",
+        "heading": "Find your mid layer",
+        "text": "Your mid layer traps the warmth your body makes, so you stay warm when you stop moving. Answer four questions and we'll match the weight and style to your day.",
+        "collection": "",
+        "show_who": true,
+        "q_who": "Who are you shopping for?",
+        "who_1": "Men",
+        "who_1_match": "Men",
+        "who_2": "Women",
+        "who_2_match": "Women",
+        "who_3": "Show me both",
+        "who_3_match": "",
+        "q_act": "How hard will you be moving?",
+        "act_1": "Moving hard",
+        "act_1_hint": "Ski touring, winter hiking, working outside",
+        "act_1_match": "High intensity",
+        "act_2": "On and off the move",
+        "act_2_hint": "Hiking, camping, everyday outdoors",
+        "act_2_match": "Medium intensity",
+        "act_3": "Mostly still",
+        "act_3_hint": "Hunting, ice fishing, cold sidelines",
+        "act_3_match": "Low intensity",
+        "q_temp": "How cold does it get?",
+        "temp_1": "Cool",
+        "temp_1_hint": "Above 32°F. Ullfrotté 400",
+        "temp_1_match": "Ullfrotté 200, Ullfrotté 400",
+        "temp_2": "Cold",
+        "temp_2_hint": "0 to 32°F. Ullfrotté 400",
+        "temp_2_match": "Ullfrotté 400, Ullfrotté 600",
+        "temp_3": "Deep cold",
+        "temp_3_hint": "Below 0°F. Ullfrotté 400 and up",
+        "temp_3_match": "Ullfrotté 800, Ullfrotté 600, Ullfrotté 400",
+        "q_need": "Which pieces do you want?",
+        "q_need_hint": "Tick as many as you like. We'll pick the best one in each.",
+        "results_heading": "Your mid layers",
+        "results_text": "Our pick for each piece. Use the arrows to see other options that fit.",
+        "recap_label": "Your answers",
+        "empty_message": "We couldn't find mid layers for those answers. Try different answers or browse all mid layers.",
+        "results_announce": "[count] mid layers suggested for you.",
+        "step_label": "Step [step] of [count]",
+        "back_label": "Back",
+        "show_label": "Show my mid layers",
+        "restart_label": "Change answers",
+        "swap_label": "[n] of [count]",
+        "prev_label": "Previous option",
+        "next_label": "Next option",
+        "fallback_label": "Shop all mid layers",
+        "add_all_label": "Add all to cart",
+        "show_add_selected": true,
+        "add_selected_label": "Add selected to cart",
+        "show_total": true,
+        "require_size": true,
+        "color_option_names": "Color, Colour, Färg",
+        "size_option_names": "Size, Storlek",
+        "count_none_label": "Tick the mid layers you want",
+        "count_one_label": "1 mid layer selected",
+        "count_many_label": "[count] mid layers selected",
+        "pick_size_message": "Choose a [option]",
+        "unavailable_message": "Sold out in this choice",
+        "nothing_selected_message": "Tick at least one layer to add.",
+        "added_message": "Added [count] items to your cart.",
+        "view_cart_label": "View cart",
+        "load_error_message": "This product didn't load. Try the arrows or refresh the page.",
+        "include_label": "Include",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}
