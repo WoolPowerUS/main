@@ -355,3 +355,17 @@ body .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text { text-trans
 body .menu-drawer__menu-item--parent .menu-drawer__menu-item-text { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 600; color: var(--color-foreground); }
 body .menu-drawer__menu--childlist .menu-drawer__menu-item--parent { margin-top: 0.75rem; }
 body .menu-drawer__title .menu-drawer__menu-item-text { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
+/* Mega menu photo cards (set on the header menu block) */
+.wp-menu-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--color-foreground); }
+.wp-menu-card__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(var(--color-foreground-rgb, 0 0 0) / 0.05); }
+.wp-menu-card__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.wp-menu-card:hover .wp-menu-card__img { transform: scale(1.03); }
+.wp-menu-card__heading { margin-top: 4px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.wp-menu-card__text { font-size: 13px; color: var(--color-foreground-subdued, inherit); opacity: 0.85; }
+.wp-menu-cards--desktop { display: none; }
+@media screen and (min-width: 990px) {
+  .mega-menu__grid:has(> .wp-menu-cards--desktop) > .mega-menu__list { --menu-columns-desktop: 4 !important; }
+  .wp-menu-cards--desktop { display: grid; grid-column: 5 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--menu-horizontal-gap, 12px); align-self: start; }
+  .wp-menu-cards--desktop[style*="count: 1;"] { grid-template-columns: minmax(0, 1fr); grid-column: 6 / -1; }
+}
+.wp-menu-cards--drawer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 24px var(--drawer-padding, 20px) 32px; }

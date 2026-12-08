@@ -514,6 +514,7 @@
                             </li>
                           {%- endfor -%}
                         </ul>
+                        {% render 'wp-menu-cards', block_settings: block.settings, menu_title: link.title, variant: 'drawer' %}
                         {% liquid
                           if eager_loading
                             if block_settings.menu_style == 'featured_collections'
