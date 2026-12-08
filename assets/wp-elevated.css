@@ -341,3 +341,17 @@ body :is(.wp-h2, .wp-pdp__title, .wp-colhead__title, .wp-finder__title, .wp-itil
 body .wp-hero__heading { font-weight: var(--wp-weight-black, 900); }
 body :is(.wp-rte, .wp p, .wp-pdp__bullets, .wp-pdp__acc-body, .wp-icons__text) { font-weight: var(--wp-weight-book, 400); }
 body :is(.wp-hero__text, .wp-card__sub, .wp-pdp__price-note, .wp-quotes__score, .wp-size-chart__note) { font-weight: var(--wp-weight-light, 300); }
+
+/* ---------- Global navigation (Elevated main menu) ---------- */
+@media screen and (min-width: 990px) {
+  body header-menu .menu-list { --menu-horizontal-gap: 0.75rem; }
+  body header-menu .menu-list__link-title,
+  body header-menu .menu-list__link { letter-spacing: 0.1em; font-size: 11px; }
+}
+body .mega-menu__link--parent { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11.5px; font-weight: 600; color: var(--color-foreground); margin-bottom: 0.5rem; }
+body .mega-menu__list .mega-menu__link:not(.mega-menu__link--parent) { font-size: 14px; }
+/* Mobile drill-down: match the desktop menu's uppercase labels */
+body .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text { text-transform: uppercase; letter-spacing: 0.08em; font-size: 18px; font-weight: 500; }
+body .menu-drawer__menu-item--parent .menu-drawer__menu-item-text { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 600; color: var(--color-foreground); }
+body .menu-drawer__menu--childlist .menu-drawer__menu-item--parent { margin-top: 0.75rem; }
+body .menu-drawer__title .menu-drawer__menu-item-text { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
