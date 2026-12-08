@@ -1,0 +1,268 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "What to wear",
+        "heading": "Run warm, not hot",
+        "text": "<p>You make a lot of heat when you run. The trick in winter is to wear clothes that manage that heat instead of trapping it.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-running-hero.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "intro": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "The idea",
+        "heading": "Wool next to the skin, wind on the outside",
+        "text": "<p>A wool base layer moves sweat away from your skin and keeps you warm even when it is damp. Over it, a thin wind jacket with a hood blocks the cold air. Add warmth only as the temperature drops.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40
+      }
+    },
+    "temps": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "32°F to 23°F",
+            "title": "A thin wool layer",
+            "text": "<p>A thin wool top such as the Zip Turtleneck LITE may be all you need.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "23°F to 14°F",
+            "title": "Add a shell",
+            "text": "<p>Put a shell or wind jacket over your wool base layer.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "Below 14°F",
+            "title": "Add warmth",
+            "text": "<p>Add an extra warm layer, such as Ullfrotté 200 under your shell.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "band",
+        "columns": 3,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "temps_note": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "centered",
+        "eyebrow": "",
+        "heading": "",
+        "text": "<p>Temperature guide from the Backa brothers, runners who train through the winters of northern Sweden.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 16,
+        "padding_bottom": 40
+      }
+    },
+    "extremities": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Head",
+            "text": "<p>A thin merino beanie such as the Beanie LITE keeps your head warm without making you overheat.</p>",
+            "image": "shopify://shop_images/guide-running-3.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Neck and face",
+            "text": "<p>Below freezing, a Tube LITE protects your neck and can be pulled up over your face when the wind bites.</p>",
+            "image": "shopify://shop_images/guide-running-2.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Feet",
+            "text": "<p>Thin wool socks such as our Skilled liners keep feet warm and dry without crowding your running shoes.</p>",
+            "image": "shopify://shop_images/guide-running-1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "large",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "tip": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "centered",
+        "eyebrow": "The key tip",
+        "heading": "Start a little cold",
+        "text": "<p>You should feel slightly chilly when you step out the door. If you are warm before you start, you will sweat in the first mile and feel cold for the rest of the run.</p>",
+        "button_style": "primary",
+        "background_color": "#FFFFFF",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "gear": {
+      "type": "wp-explore-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "mens-zip-turtleneck-lite",
+            "note": "Thin wool base"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "womens-zip-turtleneck-lite",
+            "note": "Thin wool base"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "mens-beanie-lite",
+            "note": "Light warmth"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "womens-tube-lite",
+            "note": "Neck and face cover"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "columns": 4,
+        "eyebrow": "Gear for winter running",
+        "heading": "Our picks",
+        "text": "",
+        "link_label": "Shop running",
+        "link": "/collections/activity-running",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-summer-hero.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Wool in summer",
+        "eyebrow_color": "#E8B435",
+        "heading": "Cooler than you think",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/what-to-wear-wool-in-summer",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "intro",
+    "temps",
+    "temps_note",
+    "extremities",
+    "tip",
+    "gear",
+    "next"
+  ]
+}

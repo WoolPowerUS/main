@@ -1,0 +1,132 @@
+{%- comment -%}
+  Section contract.
+  Contact page: Shopify's contact form (name, email, optional order number, topic,
+  message) beside info cards (email, address, returns). Info cards are blocks; the
+  first card is drawn in navy. Messages go to the store's sender email.
+{%- endcomment -%}
+{%- assign form_id = section.id | prepend: 'WpContact-' -%}
+<div class="wp wp-xcontact" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wp__inner wp-xcontact__layout">
+    <div class="wp-xcontact__form-card">
+      {%- if section.settings.form_heading != blank -%}<h2 class="wp-xcontact__title">{{ section.settings.form_heading | escape }}</h2>{%- endif -%}
+      {%- form 'contact', id: form_id, class: 'wp-xcontact__form' -%}
+        <input type="hidden" name="contact[id]" value="{{ form_id }}">
+        {%- liquid
+          assign form_matches = false
+          if form.id == form_id or form.id == blank
+            assign form_matches = true
+          endif
+        -%}
+        {%- if form.errors and form_matches -%}
+          <p class="wp-xcontact__notice wp-xcontact__notice--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        {%- if form.posted_successfully? and form_matches -%}
+          <p class="wp-xcontact__notice" role="status">{{ 'blocks.contact_form.post_success' | t }}</p>
+        {%- endif -%}
+        <div class="wp-xcontact__row">
+          <div class="wp-xcontact__field">
+            <label for="{{ form_id }}-name">{{ 'blocks.contact_form.name' | t }}</label>
+            <input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+          </div>
+          <div class="wp-xcontact__field">
+            <label for="{{ form_id }}-email">{{ 'blocks.contact_form.email' | t }} <span aria-hidden="true">*</span></label>
+            <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" required aria-required="true" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+          </div>
+        </div>
+        <div class="wp-xcontact__row">
+          {%- if section.settings.order_label != blank -%}
+            <div class="wp-xcontact__field">
+              <label for="{{ form_id }}-order">{{ section.settings.order_label | escape }}</label>
+              <input id="{{ form_id }}-order" type="text" name="contact[{{ section.settings.order_label | escape }}]">
+            </div>
+          {%- endif -%}
+          {%- assign topics = section.settings.topics | newline_to_br | split: '<br />' -%}
+          {%- if section.settings.topic_label != blank and section.settings.topics != blank -%}
+            <div class="wp-xcontact__field">
+              <label for="{{ form_id }}-topic">{{ section.settings.topic_label | escape }}</label>
+              <select id="{{ form_id }}-topic" name="contact[{{ section.settings.topic_label | escape }}]">
+                {%- for topic in topics -%}{%- assign t = topic | strip -%}{%- if t != blank -%}<option value="{{ t | escape }}">{{ t | escape }}</option>{%- endif -%}{%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="wp-xcontact__field">
+          <label for="{{ form_id }}-body">{{ section.settings.message_label | default: 'Message' | escape }}</label>
+          <textarea id="{{ form_id }}-body" name="contact[body]" rows="6">{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="wp-btn wp-btn--primary">{{ section.settings.submit_label | escape }}</button>
+      {%- endform -%}
+    </div>
+    <div class="wp-xcontact__aside">
+      {%- for block in section.blocks -%}
+        <div class="wp-xcontact__card{% if forloop.first %} wp-xcontact__card--dark{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.label != blank -%}<span class="wp-eyebrow">{{ block.settings.label | escape }}</span>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="wp-rte">{{ block.settings.text }}</div>{%- endif -%}
+          {%- if block.settings.link_label != blank -%}<a class="wp-link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xcontact__layout { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 990px) { .wp-xcontact__layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; } }
+.wp-xcontact__form-card { padding: clamp(24px, 4vw, 44px); background: var(--wp-card); display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.wp-xcontact__title { margin: 0; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp-ink); }
+.wp-xcontact__form { display: flex; flex-direction: column; gap: 18px; }
+.wp-xcontact__row { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.wp-xcontact__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wp-xcontact__field label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wp-ink); }
+.wp-xcontact__field :is(input, select, textarea) { width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid var(--wp-line); border-radius: 0; background: #FFFFFF; font: inherit; font-size: 15px; color: var(--wp-ink); }
+.wp-xcontact__field textarea { min-height: 150px; resize: vertical; }
+.wp-xcontact__field :is(input, select, textarea):focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 1px; }
+.wp-xcontact__form .wp-btn { align-self: flex-start; }
+.wp-xcontact__notice { margin: 0; padding: 14px 16px; background: #E7EFE9; color: var(--wp-ink); font-size: 14px; }
+.wp-xcontact__notice--error { background: #F6E5E2; color: #7A2A1F; }
+.wp-xcontact__aside { display: flex; flex-direction: column; gap: 16px; }
+.wp-xcontact__card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 30px; background: var(--wp-card); }
+.wp-xcontact__card .wp-rte { font-size: 14px; }
+.wp-xcontact__card--dark { background: var(--wp-ink); color: #FFFFFF; }
+.wp-xcontact__card--dark .wp-eyebrow { color: #E8B435; }
+.wp-xcontact__card--dark .wp-rte, .wp-xcontact__card--dark a { color: #FFFFFF; }
+.wp-xcontact__card--dark .wp-rte a { font-size: 16px; font-weight: 600; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore contact",
+  "class": "wp-section",
+  "settings": [
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send a message" },
+    { "type": "text", "id": "order_label", "label": "Order number field label", "default": "Order number (optional)", "info": "Leave empty to hide the field." },
+    { "type": "text", "id": "topic_label", "label": "Topic field label", "default": "Topic" },
+    { "type": "textarea", "id": "topics", "label": "Topics", "info": "One per line.", "default": "Sizing and fit\nMy order\nReturns and exchanges\nRetail and wholesale\nSomething else" },
+    { "type": "text", "id": "message_label", "label": "Message field label", "default": "Message" },
+    { "type": "text", "id": "submit_label", "label": "Button label", "default": "Send message" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Info card",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WP Explore contact",
+      "blocks": [
+        { "type": "info", "settings": { "label": "Email", "text": "<p><a href=\"mailto:support@woolpower.com\">support@woolpower.com</a></p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

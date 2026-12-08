@@ -1,0 +1,238 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Sustainability",
+        "heading": "Buy less. Wear longer.",
+        "text": "<p>Sustainability is part of every decision we make, from how we pay our sewists to how long we expect a sweater to last.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-factory-snow.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "approach": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "01",
+            "figure": "",
+            "title": "Fair work",
+            "text": "<p>Fixed salaries, no piece rates and safe, modern workplaces for everyone who makes our clothes.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "02",
+            "figure": "",
+            "title": "Made to last",
+            "text": "<p>Timeless designs and durable fabric, so you buy fewer garments and keep them longer.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "03",
+            "figure": "",
+            "title": "Close to home",
+            "text": "<p>Most of our supply chain is in Sweden, so we can see and improve how things are done.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Our approach",
+        "heading": "The most sustainable garment is the one you keep",
+        "text": "<p>Our wool comes from Uruguay and Argentina. Almost everything after that happens in Sweden, in our own factory, under conditions we can see and stand behind.</p>",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "bill": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "1 / 1",
+        "image_fit": "contain",
+        "media_position": "left",
+        "eyebrow": "Say hello",
+        "heading": "Meet Bill the Sheep",
+        "text": "<p>Bill is our mascot and a reminder of where it all starts. You will spot him on our tags and packaging.</p>",
+        "button_style": "outline",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "image": "shopify://shop_images/explore-bill-the-sheep.png"
+      }
+    },
+    "hub": {
+      "type": "wp-explore-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our factory",
+            "text": "",
+            "link": "/pages/our-factory",
+            "image": "shopify://shop_images/explore-knitting-machine.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Your sewist",
+            "text": "",
+            "link": "/pages/your-sewist",
+            "image": "shopify://shop_images/explore-sewist-nametag-2.jpg"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our wool",
+            "text": "",
+            "link": "/pages/our-wool",
+            "image": "shopify://shop_images/explore-wool-sheep.jpg"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Supply chain",
+            "text": "",
+            "link": "/pages/supply-chain",
+            "image": "shopify://shop_images/explore-chain-spinning.jpg"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our initiatives",
+            "text": "",
+            "link": "/pages/our-initiatives",
+            "image": "shopify://shop_images/explore-algae-ink.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "style": "overlay",
+        "columns": 5,
+        "image_ratio": "3 / 4",
+        "eyebrow": "Learn more",
+        "heading": "Behind every layer",
+        "link_label": "",
+        "link": "",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 56
+      }
+    },
+    "certs": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "ISO 9001",
+            "text": "<p>Quality management</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "ISO 14001",
+            "text": "<p>Environmental management</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "OEKO-TEX® STANDARD 100",
+            "text": "<p>Tested for harmful substances</p>"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "100% renewable electricity",
+            "text": "<p>In our factory</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 4,
+        "eyebrow": "Certifications",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "approach",
+    "bill",
+    "hub",
+    "certs"
+  ]
+}

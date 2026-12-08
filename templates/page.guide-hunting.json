@@ -1,0 +1,240 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "What to wear",
+        "heading": "Dressing for the hunt",
+        "text": "<p>Long waits in a stand, then a hard push through the woods. Here is how to layer wool so you stay warm when you sit still and dry when you move.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-hunting-hero.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "intro": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "The idea",
+        "heading": "Warm when still, dry when moving",
+        "text": "<p>Hunting asks two things of your clothes. On a stand or in a blind you barely move, so you need insulation that traps heat. On a stalk or a drive you work hard, so you need layers that move sweat away before it chills you.</p><p>Wool does both. It stays warm when damp, and it does not hold on to odor, which matters when the wind carries your scent.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40
+      }
+    },
+    "layers": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Base layer",
+            "text": "<p>Sitting still? Start with Ullfrotté 200 next to the skin. Its terry loops trap air and keep you warm for hours. Hunting on the move? Choose Woolpower LITE, a thin rib knit that lets heat and moisture escape.</p>",
+            "image": "shopify://shop_images/guide-hunting-1.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Mid and outer layers",
+            "text": "<p>Add a slightly looser insulating layer on top, such as the Full Zip Jacket 400 or a second Ullfrotté 200 piece. When you walk, an unlined shell that breathes but blocks wind and rain is often all you need over it.</p>",
+            "image": "shopify://shop_images/guide-hunting-2.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Head, neck and hands",
+            "text": "<p>Wrist gaiters keep blood warm on its way to your hands while your fingers stay free for the trigger. Add a merino beanie and a tube for your neck, and you can adjust warmth in seconds.</p>",
+            "image": "shopify://shop_images/guide-hunting-3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "circle",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "tips": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Give your feet room",
+            "text": "<p>Wear two pairs of wool socks in a boot that is slightly roomy. The trapped air insulates, and tight boots cut circulation. Our Skilled socks suit hunts with lots of walking, and the Knee-High 400 fits tall boots.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Block the cold from below",
+            "text": "<p>The ground pulls heat out of you fast. Sit on a wool sit pad, made from felt left over from our production.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Eat and drink",
+            "text": "<p>Your body needs fuel to make heat. Enough food and water does more for warmth than a hot drink, and a short walk now and then gets blood moving.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Field tips",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    },
+    "gear": {
+      "type": "wp-explore-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "mens-crewneck-200",
+            "note": "Warm base for long sits"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "mens-full-zip-jacket-400",
+            "note": "Insulating mid layer"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "mens-wrist-gaiter-200",
+            "note": "Warm hands, free fingers"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "mens-socks-skilled-knee-high-400",
+            "note": "For tall boots"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "columns": 4,
+        "eyebrow": "Gear for the hunt",
+        "heading": "Our picks",
+        "text": "",
+        "link_label": "Shop the hunting kit",
+        "link": "/collections/hunting-kit",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-hiking-hero.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Hiking",
+        "eyebrow_color": "#E8B435",
+        "heading": "Dressing for the trail",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/what-to-wear-hiking",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "intro",
+    "layers",
+    "tips",
+    "gear",
+    "next"
+  ]
+}

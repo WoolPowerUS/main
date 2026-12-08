@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "navy",
+        "eyebrow": "Find a retailer",
+        "heading": "Try Woolpower in person",
+        "text": "<p>Find a store near you that carries Woolpower base and mid-layers. New retailers are joining across the US.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "list": {
+      "type": "wp-explore-retailers",
+      "blocks": {
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "name": "AKTIV at Stanley Marketplace",
+            "address": "2501 Dallas St #102",
+            "city": "Aurora, CO 80010",
+            "phone": "303-481-2874",
+            "website": ""
+          }
+        }
+      },
+      "block_order": [
+        "store_1"
+      ],
+      "settings": {
+        "search_label": "Search by city, state or ZIP",
+        "search_placeholder": "For example Denver or 80010",
+        "count_text": "[n] stores",
+        "empty_text": "No stores match yet. Try a nearby city, or shop online.",
+        "directions_label": "Directions",
+        "website_label": "Website",
+        "aside_heading": "No store nearby?",
+        "aside_text": "<p>Shop the full range online and we will ship it to your door.</p>",
+        "aside_link_label": "Shop all",
+        "aside_link": "/collections/all",
+        "background_color": "",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    },
+    "wholesale": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "For retailers",
+        "heading": "Want to carry Woolpower?",
+        "text": "<p>We're growing our network of US retailers. Get in touch to learn more.</p>",
+        "button_style": "primary",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "list",
+    "wholesale"
+  ]
+}

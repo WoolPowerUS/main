@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Your sewist",
+        "heading": "Who sewed your sweater?",
+        "text": "<p>Look inside any Woolpower garment and you will find a name. It belongs to the sewist who made it, and it is their final sign-off on quality.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-sewist-monika-2.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "label": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "label",
+        "image_ratio": "4 / 3",
+        "image_fit": "cover",
+        "media_position": "left",
+        "eyebrow": "A tradition since 1998",
+        "heading": "A name, not a number",
+        "text": "<p>One sewist sews your whole garment. When it passes their inspection, they sew in a label with their name. It is a personal promise that the garment was made with care, and a reminder that real people in Östersund made it.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 72,
+        "label_top": "Sewn by",
+        "label_name": "Monika",
+        "label_bottom": "Östersund · Sweden"
+      }
+    },
+    "principles": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Fair working conditions",
+            "text": "<p>Our sewists work in teams across several production lines. Nobody is paid by the piece, and anyone can stop production if they spot a problem.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "A seal of quality",
+            "text": "<p>Because one person makes the whole garment, they know every seam in it. Their name on the label means it is ready to keep someone warm for years.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 2,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "people": {
+      "type": "wp-explore-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Sewist since 2016",
+            "title": "Monika Heldorsson",
+            "text": "<p>Monika trained on our patterns and machines when she joined Woolpower. What she enjoys most is working with her hands and owning her work from the first seam to the finished garment.</p>",
+            "link": "",
+            "image": "shopify://shop_images/explore-sewist-monika.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Sewist 1975–2020",
+            "title": "Martha Persson",
+            "text": "<p>Martha sewed for us for 45 years. She retired once, then came back because she missed her colleagues. Her favorite days were our open houses, when she could meet the people who wear what she made.</p>",
+            "link": "",
+            "image": "shopify://shop_images/explore-sewist-martha.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {
+        "style": "card",
+        "columns": 2,
+        "image_ratio": "4 / 5",
+        "eyebrow": "Meet the team",
+        "heading": "The hands behind your layers",
+        "link_label": "",
+        "link": "",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-wool-sheep.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Keep exploring · Our wool",
+        "eyebrow_color": "#E8B435",
+        "heading": "Why merino works so hard",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/our-wool",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "label",
+    "principles",
+    "people",
+    "next"
+  ]
+}
