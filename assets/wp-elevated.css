@@ -374,3 +374,16 @@ body .menu-drawer__title .menu-drawer__menu-item-text { text-transform: uppercas
 .wp-menu-cards--drawer:has(> .wp-menu-card:nth-child(3)) { grid-auto-columns: 42%; }
 .wp-menu-card { min-width: 0; white-space: normal; }
 .wp-menu-cards--drawer { scroll-padding-inline: var(--drawer-padding, 20px); }
+/* Single-column menus (Accessories, Layering Guide, About): narrow link list, wide photo row */
+@media screen and (min-width: 990px) {
+  .mega-menu__grid:not(:has(.mega-menu__link--parent)):has(> .wp-menu-cards--desktop) > .mega-menu__list { --menu-columns-desktop: 1 !important; }
+  .mega-menu__grid:not(:has(.mega-menu__link--parent)) > .wp-menu-cards--desktop,
+  .mega-menu__grid:not(:has(.mega-menu__link--parent)) > .wp-menu-cards--desktop:has(> .wp-menu-card:nth-child(3)) { grid-column: 2 / -1; grid-auto-columns: calc((100% - 3 * var(--menu-horizontal-gap, 12px)) / 4); }
+  .mega-menu__grid:not(:has(.mega-menu__link--parent)) .mega-menu__list .mega-menu__link { font-size: 15px; }
+}
+/* Keep all six top-level items visible on smaller laptops instead of folding into "More" */
+@media screen and (min-width: 990px) and (max-width: 1439px) {
+  body header-menu .menu-list { --menu-horizontal-gap: 0.5rem; }
+  body header-menu .menu-list__link-title,
+  body header-menu .menu-list__link { letter-spacing: 0.06em; font-size: 10.5px; }
+}
