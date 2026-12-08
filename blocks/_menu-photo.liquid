@@ -1,0 +1,46 @@
+{%- doc -%}
+  Photo card shown in a mega menu and in the mobile menu drawer. Rendered as a
+  static block by the Menu block: photos 1 and 2 go with the 1st top-level menu
+  item, photos 3 and 4 with the 2nd, and so on.
+{%- enddoc -%}
+{%- liquid
+  assign photo_image = block.settings.image
+  assign photo_heading = block.settings.heading
+  assign photo_text = block.settings.text
+  assign photo_alt = photo_image.alt | default: photo_heading | escape
+-%}
+{%- if photo_image != blank or photo_heading != blank -%}
+  <a class="wp-menu-card" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+    <span class="wp-menu-card__media">
+      {%- if photo_image != blank -%}
+        {{ photo_image | image_url: width: 720 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 240px, 45vw', widths: '240, 360, 480, 720', alt: photo_alt, class: 'wp-menu-card__img' }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'wp-menu-card__img' }}
+      {%- endif -%}
+    </span>
+    {%- if photo_heading != blank -%}
+      <span class="wp-menu-card__heading">{{ photo_heading | escape }}</span>
+    {%- endif -%}
+    {%- if photo_text != blank -%}
+      <span class="wp-menu-card__text">{{ photo_text | escape }}</span>
+    {%- endif -%}
+  </a>
+{%- elsif request.design_mode -%}
+  <span class="wp-menu-card" {{ block.shopify_attributes }}>
+    <span class="wp-menu-card__media">{{ 'image' | placeholder_svg_tag: 'wp-menu-card__img' }}</span>
+    <span class="wp-menu-card__text">Add a photo to show it here</span>
+  </span>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Menu photo",
+  "tag": null,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ]
+}
+{% endschema %}
