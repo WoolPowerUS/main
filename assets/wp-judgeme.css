@@ -1,0 +1,182 @@
+/*
+  Judge.me review widget, dressed in the Woolpower Elevated look.
+  The widget renders in the page (no shadow DOM) and sets its own colours and corners
+  as variables and inline rules, so these overrides need `!important`, as Judge.me's
+  own customisation guide asks. Selectors follow the class names Judge.me documents
+  for the new (2025+) review widget. Loaded after wp-elevated.css.
+
+  Brand rules kept: Montserrat (theme body/heading fonts), Dark Navy ink for type and
+  the outline button, Woolpower Grey for body copy, Sunrise Yellow stars, hairline
+  rules, square corners, tracked uppercase labels. Autumn Red stays reserved for buy.
+*/
+
+.jm-review-widget {
+  --wp-ink: #1F2D40;
+  --wp-text: #566B6C;
+  --wp-line: #D3DADD;
+  --wp-line-soft: #E2E7EA;
+  --wp-yellow: #E8B435;
+  --wp-ease: cubic-bezier(.2, .7, .2, 1);
+
+  --jm-review-widget-button-color: var(--wp-ink) !important;
+  --jm-review-widget-button-text-color: #FFFFFF !important;
+  --jm-review-widget-text-color: var(--wp-ink) !important;
+  --jm-review-widget-lighter-text-color: var(--wp-text) !important;
+  --jm-review-widget-star-color: var(--wp-yellow) !important;
+  --jm-review-widget-border-radius: 0px !important;
+
+  font-family: var(--font-body--family, inherit) !important;
+  color: var(--wp-text) !important;
+  padding-block: clamp(48px, 6vw, 88px) !important;
+}
+.jm-review-widget *:not(svg):not(path) {
+  font-family: var(--font-body--family, inherit) !important;
+  letter-spacing: normal;
+}
+
+/* ---------- Header ---------- */
+.jm-review-widget :is(.jm-review-widget-header__title, .jm-review-widget-minimal-header__title, .jm-review-widget-sidebar-header__title) {
+  font-family: var(--font-heading--family, var(--font-body--family, inherit)) !important;
+  font-weight: var(--wp-weight-bold, 700) !important;
+  font-size: clamp(24px, 2.5vw, 34px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--wp-ink) !important;
+  margin-bottom: 12px !important;
+}
+.jm-review-widget .jm-average-rating-display,
+.jm-review-widget .jm-average-rating-display * {
+  color: var(--wp-ink) !important;
+}
+.jm-review-widget .jm-average-rating-display {
+  font-weight: var(--wp-weight-light, 300) !important;
+  gap: 10px;
+}
+.jm-review-widget .jm-average-rating-display :is(span, p, div):not(.jm-star-rating):not(.jm-star-rating *) {
+  font-size: 13px;
+  color: var(--wp-text) !important;
+}
+.jm-review-widget .jm-average-rating-display > :first-child:not(.jm-star-rating) {
+  font-size: 40px !important;
+  font-weight: var(--wp-weight-light, 300) !important;
+  line-height: 1.1 !important;
+  color: var(--wp-ink) !important;
+}
+
+/* Stars */
+.jm-review-widget .jm-star-rating { color: var(--wp-yellow) !important; }
+.jm-review-widget .jm-star-rating svg { fill: currentColor; }
+
+/* Histogram */
+.jm-review-widget .jm-histogram { font-size: 12px !important; color: var(--wp-text) !important; }
+.jm-review-widget .jm-histogram * { border-radius: 0 !important; }
+.jm-review-widget .jm-progress-bar__fill { background: var(--wp-yellow) !important; }
+
+/* ---------- Buttons ---------- */
+.jm-review-widget :is(.jm-action-buttons__button, .jm-button, .jm-load-more-pagination button, .jm-load-more-pagination a) {
+  min-height: 52px !important;
+  padding: 0 34px !important;
+  border-radius: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--wp-ink) 70%, transparent) !important;
+  background: transparent !important;
+  color: var(--wp-ink) !important;
+  box-shadow: none !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  transition: background-color .25s var(--wp-ease), color .25s var(--wp-ease), border-color .25s var(--wp-ease) !important;
+}
+.jm-review-widget :is(.jm-action-buttons__button, .jm-button, .jm-load-more-pagination button, .jm-load-more-pagination a):hover {
+  background: var(--wp-ink) !important;
+  border-color: var(--wp-ink) !important;
+  color: #FFFFFF !important;
+}
+.jm-review-widget :is(.jm-action-buttons__button, .jm-button) svg { fill: currentColor; stroke: currentColor; }
+/* Filter and sort: square icon buttons, not full CTAs */
+.jm-review-widget .jm-action-buttons__button:not([data-testid="write-review-button"]):not([data-testid="ask-question-button"]) {
+  min-width: 52px !important;
+  padding: 0 14px !important;
+  border-color: var(--wp-line) !important;
+}
+.jm-review-widget :is(.jm-action-buttons__button, .jm-button):focus-visible {
+  outline: 2px solid var(--wp-ink) !important;
+  outline-offset: 2px !important;
+}
+
+/* Sort select and search */
+.jm-review-widget :is(.jm-sort-filter__select, .jm-search-bar__input) {
+  border-radius: 0 !important;
+  border-color: var(--wp-line) !important;
+  font-size: 13px !important;
+  color: var(--wp-ink) !important;
+}
+
+/* ---------- Media strip ---------- */
+.jm-review-widget :is(.jm-media-thumbnail-list__thumbnail, .jm-media-thumbnail-list__thumbnail img),
+.jdgm-review-card__media-thumbnail { border-radius: 0 !important; }
+
+/* ---------- Reviews ---------- */
+.jm-review-widget .jm-review-item {
+  padding-block: 28px !important;
+  border-bottom: 1px solid var(--wp-line-soft) !important;
+  border-radius: 0 !important;
+}
+.jm-review-widget :is(.jm-review-content__title, .jdgm-review-card__title) {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: var(--wp-ink) !important;
+}
+.jm-review-widget :is(.jm-review-content__body, .jdgm-review-card__body) {
+  font-size: 15px !important;
+  font-weight: var(--wp-weight-book, 400) !important;
+  line-height: 1.7 !important;
+  color: var(--wp-text) !important;
+  max-width: 72ch;
+}
+.jm-review-widget :is(.jm-reviewer-info__name, .jdgm-review-card__name) {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--wp-ink) !important;
+}
+.jm-review-widget .jm-reviewer-info__name ~ * { font-size: 12px !important; color: var(--wp-text) !important; }
+.jm-review-widget .jm-review-item a { color: var(--wp-ink) !important; text-underline-offset: 3px; }
+
+/* Verified badge: a quiet tracked label, like the weight badge */
+.jm-review-widget .jm-verified-buyer-badge {
+  border-radius: 0 !important;
+  border-color: var(--wp-line) !important;
+  background: transparent !important;
+  color: var(--wp-ink) !important;
+}
+.jm-review-widget .jm-verified-buyer-badge__text {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--wp-ink) !important;
+}
+
+/* Variant and custom question chips */
+.jm-review-widget .jm-product-variant-card { border-radius: 0 !important; border-color: var(--wp-line) !important; }
+
+/* Shop reply */
+.jm-review-widget :is(.jm-shop-reply, .jdgm-review-card__reply-content) {
+  border-radius: 0 !important;
+  background: #F0F4F6 !important;
+  border-left: 2px solid var(--wp-ink) !important;
+}
+
+/* Cards layout */
+.jm-review-widget .jdgm-review-card { border-radius: 0 !important; border-color: var(--wp-line-soft) !important; box-shadow: none !important; }
+
+/* Pagination */
+.jm-review-widget .jm-pagination-controls * { border-radius: 0 !important; color: var(--wp-ink) !important; font-size: 13px !important; }
+
+@media (max-width: 749px) {
+  .jm-review-widget { padding-block: 40px !important; }
+  .jm-review-widget :is(.jm-review-widget-header__title, .jm-review-widget-minimal-header__title, .jm-review-widget-sidebar-header__title) { font-size: 22px !important; }
+  .jm-review-widget .jm-action-buttons__button[data-testid="write-review-button"] { flex: 1 1 auto; }
+}
