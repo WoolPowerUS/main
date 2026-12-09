@@ -265,6 +265,10 @@ export class ThemeDrawer extends Component {
    * @param {'inline-start'} [options.enter] - Slide direction. `'inline-start'` slides left-to-right (used when the chat docks).
    */
   open({ enter } = {}) {
+    // An app (e.g. a slide-out cart) can hide this drawer with CSS and show its
+    // own instead. Opening a hidden modal dialog would still make the rest of the
+    // page inert, so the app's cart could not scroll until clicked.
+    if (this.#isHidden()) return;
     if (this.isOpen) {
       this.#bringToFront({ enter });
       return;
@@ -304,6 +308,17 @@ export class ThemeDrawer extends Component {
     panel.addEventListener('click', this.#onBackdropClick);
     panel.addEventListener('close', this.#onNativeClose);
     this.#addOutsideClickListener();
+  }
+
+  /**
+   * @returns {boolean} Whether this drawer or an ancestor is `display: none`.
+   * `<theme-drawer>` itself is `display: contents`, so check the computed display up the tree.
+   */
+  #isHidden() {
+    for (let element = /** @type {Element | null} */ (this); element; element = element.parentElement) {
+      if (getComputedStyle(element).display === 'none') return true;
+    }
+    return false;
   }
 
   /**
