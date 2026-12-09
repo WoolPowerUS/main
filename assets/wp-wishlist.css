@@ -46,15 +46,18 @@
 }
 
 /* ---------- Heart ---------- */
+/* The app's SVG has no viewBox (24px drawing), so shrink it with a transform, not width. */
 .swym-atw-button-container .atw-button-icon {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   flex: none;
+  margin: -3px;
+  transform: scale(.78);
 }
 /* Not saved: navy outline heart (white on hover). */
 .swym-atw-button-container .atw-button-add .atw-button-icon :is(path, polygon, circle) {
   stroke: currentColor;
-  stroke-width: 1.6px;
+  stroke-width: 1.9px;
   fill: none;
   transition: stroke .25s var(--wp-ease), fill .25s var(--wp-ease);
 }
