@@ -27,18 +27,16 @@
 
   font-family: var(--font-body--family, inherit) !important;
   color: var(--wp-text) !important;
-  padding-block: clamp(48px, 6vw, 88px) !important;
+  padding-block: clamp(32px, 4vw, 56px) !important;
 }
-.jm-review-widget *:not(svg):not(path) {
-  font-family: var(--font-body--family, inherit) !important;
-  letter-spacing: normal;
-}
+/* Type is inherited from the root above. No blanket font rule on descendants:
+   Judge.me draws its stars and some icons with an icon font. */
 
 /* ---------- Header ---------- */
 .jm-review-widget :is(.jm-review-widget-header__title, .jm-review-widget-minimal-header__title, .jm-review-widget-sidebar-header__title) {
   font-family: var(--font-heading--family, var(--font-body--family, inherit)) !important;
   font-weight: var(--wp-weight-bold, 700) !important;
-  font-size: clamp(24px, 2.5vw, 34px) !important;
+  font-size: clamp(20px, 1.9vw, 28px) !important;
   line-height: 1.2 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -96,21 +94,24 @@
 .jm-review-widget :is(.jm-action-buttons__button, .jm-button) svg { fill: currentColor; stroke: currentColor; }
 /* Filter and sort: square icon buttons, not full CTAs */
 .jm-review-widget .jm-action-buttons__button:not([data-testid="write-review-button"]):not([data-testid="ask-question-button"]) {
+  width: 52px !important;
   min-width: 52px !important;
-  padding: 0 14px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   border-color: var(--wp-line) !important;
+  letter-spacing: normal !important;
 }
 .jm-review-widget :is(.jm-action-buttons__button, .jm-button):focus-visible {
   outline: 2px solid var(--wp-ink) !important;
   outline-offset: 2px !important;
 }
 
-/* Sort select and search */
+/* Sort select and search: corners only. The sort select hides its own label text, so leave its font and colour alone. */
 .jm-review-widget :is(.jm-sort-filter__select, .jm-search-bar__input) {
   border-radius: 0 !important;
   border-color: var(--wp-line) !important;
-  font-size: 13px !important;
-  color: var(--wp-ink) !important;
 }
 
 /* ---------- Media strip ---------- */
@@ -176,7 +177,9 @@
 .jm-review-widget .jm-pagination-controls * { border-radius: 0 !important; color: var(--wp-ink) !important; font-size: 13px !important; }
 
 @media (max-width: 749px) {
-  .jm-review-widget { padding-block: 40px !important; }
-  .jm-review-widget :is(.jm-review-widget-header__title, .jm-review-widget-minimal-header__title, .jm-review-widget-sidebar-header__title) { font-size: 22px !important; }
+  .jm-review-widget { padding-block: 24px !important; }
   .jm-review-widget .jm-action-buttons__button[data-testid="write-review-button"] { flex: 1 1 auto; }
+}
+@media (max-width: 749px) {
+  .jm-review-widget :is(.jm-action-buttons__button, .jm-button, .jm-load-more-pagination button, .jm-load-more-pagination a) { padding: 0 16px !important; letter-spacing: 0.14em !important; white-space: nowrap !important; }
 }
