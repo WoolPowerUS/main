@@ -1,0 +1,86 @@
+/*
+  Wishlist Plus (Swym) "Add to wishlist" button on the product page, dressed in the
+  Woolpower Elevated look. The app block colours the button from its own settings with
+  plain class rules (`.atw-button-add { background: … }`) and draws the heart with
+  presentation attributes (stroke/fill on the <path>), so these rules only need to
+  out-rank a single class. Loaded after wp-elevated.css.
+
+  Brand rules kept: Montserrat (theme body font), square corners, Dark Navy outline
+  like the other secondary buttons, tracked uppercase label. Autumn Red stays on Add to
+  cart; it only shows here as the filled heart once a product is saved.
+*/
+
+.swym-atw-button-container {
+  --wp-ink: #1F2D40;
+  --wp-red: #AF3F2F;
+  --wp-ease: cubic-bezier(.2, .7, .2, 1);
+  margin-top: 2px;
+}
+
+/* ---------- Button ---------- */
+.swym-atw-button-container .atw-button {
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 34px;
+  border: 1px solid color-mix(in srgb, var(--wp-ink) 70%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--wp-ink);
+  box-shadow: none;
+  font-family: var(--font-body--family, inherit);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: background-color .25s var(--wp-ease), color .25s var(--wp-ease), border-color .25s var(--wp-ease);
+}
+.swym-atw-button-container .atw-button:hover {
+  background: var(--wp-ink);
+  border-color: var(--wp-ink);
+  color: #FFFFFF;
+}
+.swym-atw-button-container .atw-button:focus-visible {
+  outline: 2px solid var(--wp-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Heart ---------- */
+.swym-atw-button-container .atw-button-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+/* Not saved: navy outline heart (white on hover). */
+.swym-atw-button-container .atw-button-add .atw-button-icon :is(path, polygon, circle) {
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  fill: none;
+  transition: stroke .25s var(--wp-ease), fill .25s var(--wp-ease);
+}
+/* Saved: filled Autumn Red heart, stays red on hover. */
+.swym-atw-button-container .atw-button-added .atw-button-icon :is(path, polygon, circle) {
+  stroke: var(--wp-red);
+  fill: var(--wp-red);
+}
+
+/* ---------- Label ---------- */
+/* The app's own text (when "Display button text" is on in the app block) takes the theme type. */
+.swym-atw-button-container .atw-button .atw-button-text {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+/* With the app text off, the button would be a lone heart in a long bar, so the theme
+   writes the label. The button's aria-label already names it for screen readers, and
+   the span is aria-hidden, so the label is not read twice. */
+.swym-atw-button-container .atw-button .atw-button-text:empty { display: inline; }
+.swym-atw-button-container .atw-button-add .atw-button-text:empty::before { content: "Add to wishlist"; }
+.swym-atw-button-container .atw-button-added .atw-button-text:empty::before { content: "Saved to wishlist"; }
+
+/* While the app is loading it fades the button; keep it calm. */
+.swym-atw-button-container .atw-button.atw-button-loading { opacity: .55; }
+
+@media (max-width: 749px) {
+  .swym-atw-button-container .atw-button { padding: 0 20px; letter-spacing: 0.14em; }
+}
