@@ -205,8 +205,8 @@ input:checked + .wp-layers__swatch .wp-layers__swatch-fill { outline-color: var(
 .wp-layers__select-wrap::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border: solid var(--wp-ink); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .wp-layers__select { width: 100%; min-height: 40px; padding: 0 36px 0 12px; border-radius: 8px; border: 1px solid var(--wp-line); background: var(--wp-card); color: var(--wp-ink); font: inherit; font-size: 13px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .wp-layers__item.needs-choice .wp-layers__opt[data-size] .wp-layers__values,
-.wp-layers__item.needs-choice .wp-layers__opt[data-size] .wp-layers__select { outline: 2px solid #B3261E; outline-offset: 3px; border-radius: 8px; }
-.wp-layers__msg { margin: 0 12px 12px; font-size: 13px; font-weight: 700; color: #B3261E; }
+.wp-layers__item.needs-choice .wp-layers__opt[data-size] .wp-layers__select { outline: 2px solid var(--wp-error, #B3261E); outline-offset: 3px; border-radius: 8px; }
+.wp-layers__msg { margin: 0 12px 12px; font-size: 13px; font-weight: 700; color: var(--wp-error, #B3261E); }
 
 /* Bottom bar */
 .wp-layers__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; padding: 16px 20px; border-radius: var(--wp-radius); background: var(--wp-card); }
@@ -216,7 +216,7 @@ input:checked + .wp-layers__swatch .wp-layers__swatch-fill { outline-color: var(
 .wp-layers__actions .wp-btn[hidden] { display: none; }
 .wp-layers__actions .wp-btn[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
 .wp-layers__status { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--wp-ink); }
-.wp-layers__status.is-error { color: #B3261E; font-weight: 700; }
+.wp-layers__status.is-error { color: var(--wp-error, #B3261E); font-weight: 700; }
 .wp-layers__status .wp-link { margin-left: 8px; }
 @media (max-width: 749px) {
   .wp-layers__bar { flex-direction: column; align-items: stretch; }

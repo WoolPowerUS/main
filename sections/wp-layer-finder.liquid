@@ -1,4 +1,4 @@
-<div class="wp wp-finder wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
+<div {% render 'wp-section-attrs', classes: 'wp-finder' %}>
   <div class="wp__inner wp__inner--wide">
     <wp-finder id="layer-finder" class="wp-finder__card" data-act="{{ section.settings.default_activity }}" data-temp="{{ section.settings.default_temp }}">
       <div class="wp-finder__q">
@@ -58,7 +58,7 @@
 .wp-finder__group { border: 0; margin: 0; padding: 0; }
 .wp-finder__group legend { padding: 0; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--wp-ink); }
 .wp-finder__opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.wp-finder__a { flex: 1 1 420px; display: flex; align-items: center; padding: 56px; background: var(--wp-forest); color: #F0F4F6; }
+.wp-finder__a { flex: 1 1 420px; display: flex; align-items: center; padding: 56px; background: var(--wp-forest); color: var(--wp-on-dark); }
 .wp-finder__rec { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; width: 100%; }
 .wp-finder__rec[hidden] { display: none; }
 .wp-finder__img { flex: none; width: 160px; aspect-ratio: 4 / 5; border-radius: 10px; }

@@ -1,4 +1,18 @@
-/* Woolpower reusable sections (wp-*). Brand colors come from the theme palette. */
+/* Woolpower reusable sections (wp-*). Brand colors come from the theme palette.
+
+   Design system map
+   - Color tokens (below, on .wp): --wp-ink, --wp-text, --wp-bg, --wp-card, --wp-line(-soft),
+     --wp-control-line, --wp-forest, --wp-cta, --wp-yellow, plus the semantic tokens
+     --wp-surface-dark (navy panels), --wp-on-dark (text on dark), --wp-error, --wp-swatch-unknown.
+     Use a token, never a raw hex, in section stylesheets.
+   - Type tokens (wp-elevated.css): --wp-fs-label 12px caps labels, --wp-fs-meta 13px metadata,
+     --wp-track-label, --wp-track-head; body copy follows Theme settings > Typography > Paragraph size.
+   - Motion tokens (wp-elevated.css): --wp-ease (image zooms), --wp-ease-ui (feedback, small state
+     changes), --wp-ease-drawer (drawers, dialogs, hero).
+   - Section wrapper: open every wp-* section that has the Style settings with
+     <div {% render 'wp-section-attrs', classes: '...' %}>. It owns the Style classes and custom properties.
+   - Shared components: .wp-btn (--primary, --outline, --light, --outline-light), .wp-h2, .wp-eyebrow,
+     .wp-rte, .wp-link, .wp-badge, snippets/wp-product-card.liquid, snippets/wp-size-chart.liquid. */
 .wp {
   --wp-ink: #1F2D40;
   --wp-text: #566B6C;
@@ -10,6 +24,10 @@
   --wp-forest: #414A44;
   --wp-cta: #AF3F2F;
   --wp-yellow: #E8B435;
+  --wp-surface-dark: #1F2D40;   /* navy panels: hero card, layer finder answer, promo tiles */
+  --wp-on-dark: #F0F4F6;        /* text and outlines on dark panels and photography */
+  --wp-error: #B3261E;          /* validation messages and outlines */
+  --wp-swatch-unknown: #9AA0A2; /* swatch fill when a color has no mapped hex */
   --wp-radius: 12px;
   color: var(--wp-text);
   background: var(--wp-section-bg, transparent);
@@ -50,8 +68,8 @@
 .wp-btn--light:hover { background: var(--wp-bg); color: var(--wp-ink); }
 .wp-btn--outline { background: transparent; color: var(--wp-ink); border-color: var(--wp-ink); }
 .wp-btn--outline:hover { background: var(--wp-ink); color: #FFFFFF; }
-.wp-btn--outline-light { background: transparent; color: #F0F4F6; border-color: #F0F4F6; }
-.wp-btn--outline-light:hover { background: #F0F4F6; color: var(--wp-ink); }
+.wp-btn--outline-light { background: transparent; color: var(--wp-on-dark); border-color: var(--wp-on-dark); }
+.wp-btn--outline-light:hover { background: var(--wp-on-dark); color: var(--wp-ink); }
 .wp-btn:focus-visible, .wp-pill:focus-visible, .wp-card a:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
 
 .wp-pill {
@@ -74,8 +92,8 @@
 .wp-badge--lite { background: #FFFFFF; color: var(--wp-ink); border: 1px solid var(--wp-line); }
 .wp-badge--200 { background: #C9D1D4; color: var(--wp-ink); }
 .wp-badge--400 { background: #7F8A73; color: #FFFFFF; }
-.wp-badge--600 { background: #414A44; color: #FFFFFF; }
-.wp-badge--800 { background: #1F2D40; color: #FFFFFF; }
+.wp-badge--600 { background: var(--wp-forest); color: #FFFFFF; }
+.wp-badge--800 { background: var(--wp-surface-dark); color: #FFFFFF; }
 
 /* Product card */
 .wp-grid { display: grid; gap: 32px 20px; grid-template-columns: repeat(var(--wp-cols, 4), minmax(0, 1fr)); }
@@ -103,7 +121,7 @@
 legend.wp-card__quick-label { margin-bottom: 8px; }
 .wp-card__colors { display: flex; flex-wrap: wrap; gap: 8px; }
 .wp-card__color {
-  width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, #9AA0A2);
+  width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, var(--wp-swatch-unknown));
   outline: 1.5px solid transparent; outline-offset: 2px; cursor: pointer;
 }
 .wp-card__color[aria-pressed="true"] { outline-color: var(--wp-ink); border-color: transparent; }
@@ -134,7 +152,7 @@ legend.wp-card__quick-label { margin-bottom: 8px; }
   .wp-card__size { min-width: 36px; height: 34px; padding: 0 6px; }
 }
 .wp-card__swatches { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; }
-.wp-swatch { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, #9AA0A2); flex: none; }
+.wp-swatch { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--wp-line); background: var(--sw, var(--wp-swatch-unknown)); flex: none; }
 .wp-swatch.is-current { outline: 1.5px solid var(--wp-ink); outline-offset: 2px; border-color: transparent; }
 .wp-card__title { font-size: 15px; font-weight: 700; color: var(--wp-ink); text-decoration: none; line-height: 1.35; }
 .wp-card__title:hover { color: var(--wp-cta); }

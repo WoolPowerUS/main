@@ -316,8 +316,8 @@ wp-layer-quiz { display: block; }
 .wp-quiz__swatch-fill { display: block; width: 26px; height: 26px; margin: 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); outline: 2px solid transparent; outline-offset: 3px; }
 .wp-quiz__radio:checked + .wp-quiz__swatch .wp-quiz__swatch-fill { outline-color: var(--wp-ink); }
 .wp-quiz__swatch.is-unavailable { opacity: 0.45; }
-.wp-quiz__slot.needs-choice .wp-quiz__opt-set[data-size] .wp-quiz__values { outline: 2px solid #B3261E; outline-offset: 3px; border-radius: 8px; }
-.wp-quiz__msg { margin: 0 14px 14px; font-size: 13px; font-weight: 700; color: #B3261E; }
+.wp-quiz__slot.needs-choice .wp-quiz__opt-set[data-size] .wp-quiz__values { outline: 2px solid var(--wp-error, #B3261E); outline-offset: 3px; border-radius: 8px; }
+.wp-quiz__msg { margin: 0 14px 14px; font-size: 13px; font-weight: 700; color: var(--wp-error, #B3261E); }
 .wp-quiz__msg[hidden] { display: none; }
 .wp-quiz__empty { margin: 0; padding: 24px; border-radius: var(--wp-radius); background: var(--wp-card); font-size: 15px; }
 .wp-quiz__empty[hidden] { display: none; }
@@ -332,7 +332,7 @@ wp-layer-quiz { display: block; }
 .wp-quiz__actions .wp-btn[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
 .wp-quiz__status { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--wp-ink); }
 .wp-quiz__status[hidden] { display: none; }
-.wp-quiz__status.is-error { color: #B3261E; font-weight: 700; }
+.wp-quiz__status.is-error { color: var(--wp-error, #B3261E); font-weight: 700; }
 .wp-quiz__status .wp-link { margin-inline-start: 8px; }
 @media (prefers-reduced-motion: reduce) { .wp-quiz__bar-fill { transition: none; } }
 @media (max-width: 749px) {

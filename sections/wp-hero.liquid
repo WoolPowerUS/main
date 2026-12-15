@@ -1,4 +1,4 @@
-<div class="wp wp-hero wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
+<div {% render 'wp-section-attrs', classes: 'wp-hero' %}>
   {%- liquid
     assign hero_pos = section.settings.content_position
     case hero_pos
@@ -78,7 +78,7 @@
 .wp-hero__img--mobile { display: none; }
 .wp-hero__content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 56px; max-width: 760px; }
 .wp-hero__heading { margin: 0; font-family: var(--font-heading--family, inherit); font-weight: 800; font-size: calc(clamp(40px, 6vw, 80px) * var(--wp-hs, 1)); line-height: 1; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
-.wp-hero__text { margin: 0; font-size: 18px; color: var(--wp-text-user, #F0F4F6); max-width: 480px; }
+.wp-hero__text { margin: 0; font-size: 18px; color: var(--wp-text-user, var(--wp-on-dark)); max-width: 480px; }
 .wp-hero__buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .wp-hero__float { position: absolute; right: 24px; bottom: 24px; z-index: 1; display: flex; align-items: center; gap: 16px; max-width: 320px; padding: 18px 20px; border-radius: var(--wp-radius); background: var(--wp-card); color: var(--wp-ink); text-decoration: none; text-align: left; box-shadow: 0 8px 24px rgba(31,45,64,0.18); }
 .wp-hero__float strong { display: block; font-size: 14px; }
