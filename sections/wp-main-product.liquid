@@ -416,8 +416,8 @@
                 <div class="wp-pdp__pair" {{ block.shopify_attributes }}>
                   <span class="wp-pdp__label">{{ block.settings.heading }}</span>
                   <div class="wp-pdp__pair-card">
-                    <a href="{{ pair.url }}" class="wp-pdp__pair-img">{{ pair.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}</a>
-                    <a href="{{ pair.url }}" class="wp-pdp__pair-text"><strong>{{ pair.title }}</strong><span>{% if block.settings.note != blank %}{{ block.settings.note }} · {% endif %}{{ pair.price | money }}</span></a>
+                    <a href="{{ pair.url }}" class="wp-pdp__pair-img" tabindex="-1" aria-hidden="true">{%- if pair.featured_media -%}{{ pair.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}{%- else -%}{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}</a>
+                    <a href="{{ pair.url }}" class="wp-pdp__pair-text"><strong>{{ pair.title | escape }}</strong><span>{% if block.settings.note != blank %}{{ block.settings.note }} · {% endif %}{{ pair.price | money }}</span></a>
                     {%- if pair.available and pair.has_only_default_variant -%}
                       <button type="button" class="wp-pdp__pair-add" data-add-id="{{ pair.selected_or_first_available_variant.id }}" aria-label="Add {{ pair.title | escape }} to cart">+</button>
                     {%- else -%}

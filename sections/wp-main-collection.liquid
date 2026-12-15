@@ -380,13 +380,17 @@ if (!customElements.get('wp-collection')) {
     async fetchSection(url) {
       const u = new URL(url, window.location.origin);
       u.searchParams.set('section_id', this.dataset.section);
-      const html = await (await fetch(u.toString())).text();
+      const res = await fetch(u.toString(), { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(String(res.status));
+      const html = await res.text();
       return new DOMParser().parseFromString(html, 'text/html').querySelector('wp-collection');
     }
     async load(url, push) {
+      const token = (this._req = (this._req || 0) + 1);
       this.classList.add('is-loading');
       try {
         const fresh = await this.fetchSection(url);
+        if (token !== this._req) return;
         if (!fresh) { window.location.href = url; return; }
         const openGroups = Array.from(this.querySelectorAll('.wp-plp__group')).map((d) => d.open);
         const scroll = this.querySelector('.wp-plp__filters') ? this.querySelector('.wp-plp__filters').scrollTop : 0;
@@ -395,13 +399,15 @@ if (!customElements.get('wp-collection')) {
         const f = this.querySelector('.wp-plp__filters'); if (f) f.scrollTop = scroll;
         this.syncExpanded();
         if (push) window.history.pushState({}, '', url);
-      } catch (err) { window.location.href = url; }
-      finally { this.classList.remove('is-loading'); }
+      } catch (err) { if (token === this._req) window.location.href = url; }
+      finally { if (token === this._req) this.classList.remove('is-loading'); }
     }
     async loadMore(link) {
+      if (link.getAttribute('aria-busy') === 'true') return;
       link.setAttribute('aria-busy', 'true');
       try {
         const fresh = await this.fetchSection(link.href);
+        if (!fresh) throw new Error('No results');
         const grid = this.querySelector('[data-grid]');
         fresh.querySelectorAll('[data-grid] > *').forEach((card) => grid.appendChild(card));
         const total = Number(link.dataset.total) || 0;
