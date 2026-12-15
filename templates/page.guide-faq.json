@@ -1,0 +1,356 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "light",
+        "eyebrow": "Customer service",
+        "heading": "Frequently asked questions",
+        "text": "<p>Answers about orders, shipping, returns and caring for your wool. Can't find what you need? Email support@woolpower.com.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "orders": {
+      "type": "wp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know you received my order?",
+            "answer": "<p>We email an order confirmation as soon as you place your order. If you don't see it, check your spam folder and make sure the email address you entered is correct.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Email support@woolpower.com as soon as possible with your order number. We can change or cancel an order until it has been packed. After that, you can return it once it arrives.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p>You can pay with the major credit and debit cards and the express payment options shown at checkout.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is sales tax included in the price?",
+            "answer": "<p>No. Prices are shown in US dollars before tax. Sales tax, where it applies, is calculated at checkout based on your shipping address.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "heading": "Orders and payment",
+        "text": "",
+        "open_first": false,
+        "schema_markup": true,
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 64,
+        "padding_bottom": 24
+      }
+    },
+    "shipping": {
+      "type": "wp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>We currently ship to addresses in the United States.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How much does shipping cost?",
+            "answer": "<p>Standard shipping is $8, and free on orders of $70 or more. Express shipping is $15. You'll see the options and the final cost at checkout.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How will I know when my order ships?",
+            "answer": "<p>We email you a tracking link as soon as your order leaves our warehouse.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "My package arrived damaged. What do I do?",
+            "answer": "<p>Take photos of the package and the products, then email them to support@woolpower.com with your order number within 3 days of delivery. We'll make it right.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "I got a message asking me to pay extra for shipping. Is it real?",
+            "answer": "<p>No. All shipping costs are shown at checkout, and we never ask for more after your order ships. Messages like that are scams, so don't click their links.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "heading": "Shipping",
+        "text": "",
+        "open_first": false,
+        "schema_markup": false,
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "returns": {
+      "type": "wp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>You can return unworn, unwashed items with the tags still attached within 30 days of delivery.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I make a return?",
+            "answer": "<p>Email support@woolpower.com with your order number, the items you're returning and the reason. We'll reply with instructions.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I exchange an item?",
+            "answer": "<p>The fastest way is to place a new order for the item you want, then return the one you don't need. We'll refund it once your return is processed.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>We refund your original payment method once we've received and checked your return. Shipping fees are not refunded.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Something is wrong with my garment. What should I do?",
+            "answer": "<p>Email support@woolpower.com with your order number, photos or a short video of the problem, and a description of how the garment was used. If we ask you to send it back, please make sure it's clean.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "heading": "Returns and exchanges",
+        "text": "",
+        "open_first": false,
+        "schema_markup": false,
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "products": {
+      "type": "wp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Will my garment shrink?",
+            "answer": "<p>No. Our fabric is shrunk during finishing at the factory, so you can machine wash most Woolpower garments at up to 140°F (60°C). Always check the care label.</p><p><a href=\"/pages/care\">Read our care guide</a></p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why is my garment pilling?",
+            "answer": "<p>Pilling is normal for our airy knit and doesn't affect warmth or function. Please don't cut the pills off.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Will merino wool itch?",
+            "answer": "<p>Our merino fibers are fine enough that most people find them soft against the skin.</p><p><a href=\"/pages/our-wool\">More about our wool</a></p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Why do your garments contain synthetic fiber?",
+            "answer": "<p>A small share of synthetic fiber makes the fabric much more durable and helps it keep its fit.</p><p><a href=\"/pages/why-we-blend-wool-with-synthetics\">Why we blend wool with synthetics</a></p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Where are your products made?",
+            "answer": "<p>In our own factory in Östersund, Sweden, where we knit, finish and sew every garment.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Measure yourself and compare with our size charts. Our sizing began as unisex, so women should check the chart for each garment.</p><p><a href=\"/pages/size-guide\">See the size guide</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "heading": "Products and care",
+        "text": "",
+        "open_first": false,
+        "schema_markup": false,
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 24,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-sweater-label.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Size guide",
+        "eyebrow_color": "#E8B435",
+        "heading": "Find your size",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/size-guide",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "orders",
+    "shipping",
+    "returns",
+    "products",
+    "next"
+  ]
+}

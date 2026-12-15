@@ -1,0 +1,33 @@
+{%- comment -%}
+  Brand type (Woolpower guidelines: Gotham, Tier 3 fallback Montserrat).
+  Black: hero and large display headlines. Bold: headlines, all caps.
+  Book: body copy and sub-headings. Light: supporting text.
+  Montserrat stays the web font until the licensed Gotham webfonts are uploaded to
+  Assets and "Use Gotham webfonts" is turned on in Theme settings > Brand fonts.
+{%- endcomment -%}
+{%- liquid
+  assign mont_light = settings.type_body_font | font_modify: 'weight', '300'
+  assign mont_black = settings.type_heading_font | font_modify: 'weight', '900'
+-%}
+{% style %}
+  {%- if mont_light -%}{{ mont_light | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if mont_black -%}{{ mont_black | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if settings.wp_gotham_enabled -%}
+    @font-face { font-family: "Gotham"; font-weight: 300; font-style: normal; font-display: swap; src: url("{{ 'gotham-light.woff2' | asset_url }}") format("woff2"); }
+    @font-face { font-family: "Gotham"; font-weight: 400; font-style: normal; font-display: swap; src: url("{{ 'gotham-book.woff2' | asset_url }}") format("woff2"); }
+    @font-face { font-family: "Gotham"; font-weight: 700; font-style: normal; font-display: swap; src: url("{{ 'gotham-bold.woff2' | asset_url }}") format("woff2"); }
+    @font-face { font-family: "Gotham"; font-weight: 900; font-style: normal; font-display: swap; src: url("{{ 'gotham-black.woff2' | asset_url }}") format("woff2"); }
+    :root {
+      --font-body--family: "Gotham", {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+      --font-subheading--family: "Gotham", {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
+      --font-heading--family: "Gotham", {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+      --font-accent--family: "Gotham", {{ settings.type_accent_font.family }}, {{ settings.type_accent_font.fallback_families }};
+    }
+  {%- endif -%}
+  :root {
+    --wp-weight-black: 900;
+    --wp-weight-bold: 700;
+    --wp-weight-book: 400;
+    --wp-weight-light: 300;
+  }
+{% endstyle %}

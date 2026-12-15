@@ -1,0 +1,157 @@
+{%- comment -%}
+  Section contract.
+  Explore pages: a story told in rows. "Alternating" puts photo and text side by side,
+  swapping sides each row, with a large marker (a year, or a step number in a circle).
+  "Steps" is a vertical numbered path with a connecting line (supply chain).
+  With "Show jump links" on, a row of buttons jumps to each row's marker.
+{%- endcomment -%}
+<div class="wp wp-xrows wp-xrows--{{ section.settings.layout }} wp-xrows--marker-{{ section.settings.marker_style }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wp__inner">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="wp-xrows__head">
+        {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-h2--lg">{{ section.settings.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.show_jump and section.settings.layout == 'alternating' -%}
+      <nav class="wp-xrows__jump" aria-label="{{ section.settings.jump_label | escape }}">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.marker != blank -%}<a class="wp-pill" href="#wp-row-{{ block.id }}">{{ block.settings.marker | escape }}</a>{%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+    <ol class="wp-xrows__list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign marker = block.settings.marker
+          if marker == blank and section.settings.marker_style == 'circle'
+            assign marker = forloop.index
+          endif
+        -%}
+        <li class="wp-xrows__row{% cycle '', ' wp-xrows__row--flip' %}" id="wp-row-{{ block.id }}" {{ block.shopify_attributes }}>
+          {%- if section.settings.layout == 'steps' -%}
+            <div class="wp-xrows__rail" aria-hidden="true"><span class="wp-xrows__dot">{{ marker }}</span></div>
+          {%- endif -%}
+          <div class="wp-xrows__media">
+            {%- if block.settings.image != blank -%}
+              <div class="wp-media wp-xrows__img">
+                {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 45vw, 100vw', widths: '600, 900, 1200, 1400', alt: block.settings.image.alt }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="wp-xrows__body">
+            {%- if section.settings.layout == 'alternating' and marker != blank -%}
+              {%- if section.settings.marker_style == 'circle' -%}
+                <div class="wp-xrows__step"><span class="wp-xrows__dot">{{ marker }}</span>{%- if section.settings.show_count and section.settings.count_format != blank -%}<span class="wp-eyebrow">{%- assign step_n = forloop.index | append: '' -%}{%- assign step_total = forloop.length | append: '' -%}{{ section.settings.count_format | replace: '[n]', step_n | replace: '[total]', step_total | escape }}</span>{%- endif -%}</div>
+              {%- else -%}
+                <span class="wp-xrows__year">{{ marker }}</span>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if block.settings.eyebrow != blank -%}<span class="wp-eyebrow wp-xrows__eyebrow">{{ block.settings.eyebrow }}</span>{%- endif -%}
+            {%- if block.settings.title != blank -%}<h3 class="wp-xrows__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="wp-rte">{{ block.settings.text }}</div>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xrows__head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(28px, 3.5vw, 48px); max-width: 760px; }
+.wp-xrows__jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.wp-xrows__list { margin: 0; padding: 0; list-style: none; }
+.wp-xrows__row { display: grid; gap: clamp(24px, 5vw, 72px); align-items: center; scroll-margin-top: 120px; }
+.wp-xrows__media, .wp-xrows__body { min-width: 0; }
+.wp-xrows__body { display: flex; flex-direction: column; gap: 14px; }
+.wp-xrows__img { aspect-ratio: 3 / 2; }
+.wp-xrows__year { font-family: var(--font-heading--family, inherit); font-size: clamp(40px, 4.4vw, 60px); font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: var(--wp-cta); }
+.wp-xrows__title { margin: 0; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; color: var(--wp-ink); }
+.wp-xrows__step { display: flex; align-items: center; gap: 14px; }
+.wp-xrows__dot { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--wp-ink); color: #FFFFFF; font-size: 15px; font-weight: 700; }
+.wp-xrows__eyebrow { color: var(--wp-cta); }
+/* Alternating */
+.wp-xrows--alternating .wp-xrows__row { padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--wp-line); }
+.wp-xrows--alternating .wp-xrows__row:first-child { border-top: 0; padding-top: 0; }
+.wp-xrows--marker-circle.wp-xrows--alternating .wp-xrows__row { border-top: 0; }
+@media (min-width: 750px) {
+  .wp-xrows--alternating .wp-xrows__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wp-xrows--alternating .wp-xrows__row--flip .wp-xrows__media { order: 2; }
+  .wp-xrows--marker-circle .wp-xrows__img { aspect-ratio: 4 / 3; }
+}
+/* Steps */
+.wp-xrows--steps .wp-xrows__row { grid-template-columns: 56px minmax(0, 1fr); align-items: start; column-gap: 20px; row-gap: 20px; padding-bottom: 48px; }
+.wp-xrows--steps .wp-xrows__rail { grid-row: span 2; display: flex; flex-direction: column; align-items: center; align-self: stretch; }
+.wp-xrows--steps .wp-xrows__rail::after { content: ""; flex: 1; width: 1px; margin-top: 8px; margin-bottom: -48px; background: var(--wp-line); }
+.wp-xrows--steps .wp-xrows__row:last-child .wp-xrows__rail::after { display: none; }
+.wp-xrows--steps .wp-xrows__row:last-child .wp-xrows__dot { background: var(--wp-cta); }
+.wp-xrows--steps .wp-xrows__media { grid-column: 2; order: 2; }
+.wp-xrows--steps .wp-xrows__body { grid-column: 2; padding-top: 8px; }
+.wp-xrows--steps .wp-xrows__img { aspect-ratio: 16 / 9; }
+@media (min-width: 750px) {
+  .wp-xrows--steps .wp-xrows__row { grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+  .wp-xrows--steps .wp-xrows__rail { grid-row: auto; }
+  .wp-xrows--steps .wp-xrows__body { grid-column: 2; order: 1; }
+  .wp-xrows--steps .wp-xrows__media { grid-column: 3; order: 2; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore story rows",
+  "class": "wp-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "alternating", "label": "Alternating photo and text" },
+        { "value": "steps", "label": "Numbered path" }
+      ],
+      "default": "alternating"
+    },
+    {
+      "type": "select",
+      "id": "marker_style",
+      "label": "Marker",
+      "options": [
+        { "value": "large", "label": "Large text, like a year" },
+        { "value": "circle", "label": "Number in a circle" }
+      ],
+      "default": "large"
+    },
+    { "type": "checkbox", "id": "show_count", "label": "Show step count", "default": true, "visible_if": "{{ section.settings.marker_style == 'circle' and section.settings.layout == 'alternating' }}" },
+    { "type": "text", "id": "count_format", "label": "Step count text", "default": "Step [n] of [total]", "info": "[n] is the step, [total] the number of steps.", "visible_if": "{{ section.settings.show_count }}" },
+    { "type": "checkbox", "id": "show_jump", "label": "Show jump links", "default": false, "visible_if": "{{ section.settings.layout == 'alternating' }}" },
+    { "type": "text", "id": "jump_label", "label": "Jump links label for screen readers", "default": "Jump to", "visible_if": "{{ section.settings.show_jump }}" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "marker", "label": "Marker", "info": "A year, or leave empty to number the rows." },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "For example a place." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WP Explore story rows",
+      "blocks": [
+        { "type": "row", "settings": { "marker": "1969", "title": "First chapter" } },
+        { "type": "row", "settings": { "marker": "1970s", "title": "Second chapter" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

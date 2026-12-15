@@ -1,0 +1,88 @@
+{%- comment -%}
+  Section contract.
+  Size guide: a measurement table. Column headings come from one setting, separated
+  by |. Each block is one row, its cells also separated by |. The first cell of each
+  row is the row label. Scrolls sideways on small screens.
+{%- endcomment -%}
+{%- assign columns = section.settings.columns | split: '|' -%}
+<div class="wp wp-xtable" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wp__inner">
+    <div class="wp-xtable__card">
+      {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+        <div class="wp-xtable__head">
+          {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="wp-h2" id="wp-xtable-{{ section.id }}">{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.text != blank -%}<div class="wp-rte">{{ section.settings.text }}</div>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="wp-xtable__scroll" tabindex="0" role="region"{% if section.settings.heading != blank %} aria-labelledby="wp-xtable-{{ section.id }}"{% else %} aria-label="{{ section.settings.eyebrow | escape }}"{% endif %}>
+        <table class="wp-xtable__table">
+          {%- if section.settings.columns != blank -%}
+            <thead>
+              <tr>
+                {%- for col in columns -%}<th scope="col">{{ col | strip | escape }}</th>{%- endfor -%}
+              </tr>
+            </thead>
+          {%- endif -%}
+          <tbody>
+            {%- for block in section.blocks -%}
+              {%- assign cells = block.settings.cells | split: '|' -%}
+              <tr {{ block.shopify_attributes }}>
+                {%- for cell in cells -%}
+                  {%- if forloop.first -%}<th scope="row">{{ cell | strip | escape }}</th>{%- else -%}<td>{{ cell | strip | escape }}</td>{%- endif -%}
+                {%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if section.settings.note != blank -%}<p class="wp-xtable__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xtable__card { display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 4vw, 44px); background: var(--wp-card); }
+.wp-xtable__head { display: flex; flex-direction: column; gap: 12px; }
+.wp-xtable__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wp-xtable__scroll:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
+.wp-xtable__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; color: var(--wp-ink); }
+.wp-xtable__table th, .wp-xtable__table td { padding: 12px 10px; text-align: center; border-bottom: 1px solid var(--wp-line-soft); white-space: nowrap; }
+.wp-xtable__table thead th { font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: var(--wp-ink); color: #FFFFFF; border-bottom: 0; }
+.wp-xtable__table tbody th { text-align: start; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.wp-xtable__table thead th:first-child { text-align: start; }
+.wp-xtable__table tbody tr:nth-child(even) { background: var(--wp-bg, #F0F4F6); }
+.wp-xtable__note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--wp-text); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore size table",
+  "class": "wp-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Size chart" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "columns", "label": "Column headings", "default": "Measurement | S | M | L", "info": "Separate with |" },
+    { "type": "text", "id": "note", "label": "Note below the table" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "cells", "label": "Cells", "default": "Chest | 34-37 | 37-40 | 40-43.5", "info": "Row label first, then one value per column, separated with |" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WP Explore size table",
+      "blocks": [{ "type": "row" }, { "type": "row" }]
+    }
+  ]
+}
+{% endschema %}

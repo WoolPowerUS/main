@@ -1,0 +1,333 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Born in the cold. Made for adventure.",
+        "heading": "Warmth for 100 years",
+        "text": "<p>We make warm base and mid-layers from our own wool fabric, Ullfrotté Original, at our factory in Östersund, Sweden. Built to be the last base layer you need to buy.</p>",
+        "height": 600,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-factory-snow.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "intro": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "Who we are",
+        "heading": "One factory. One fabric. No shortcuts.",
+        "text": "<p>Woolpower handles every step of making a garment under one roof: knitting, preparing the fabric, sewing, packing and shipping. That is rare in the clothing industry, and it is why we can stand behind every piece we sell.</p><p>Fewer, better garments mean less waste. So we focus on quality that lasts for years, not trends that last a season.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40
+      }
+    },
+    "values": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "01",
+            "figure": "",
+            "title": "Humanity",
+            "text": "<p>We are a human-centered company where people enjoy working. We act with care, compassion and consideration, because not everything is about the bottom line.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "02",
+            "figure": "",
+            "title": "Independence",
+            "text": "<p>Family owned for more than 25 years, with roots going back to 1969. We follow our own path instead of doing what everyone else does.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "03",
+            "figure": "",
+            "title": "Reliability",
+            "text": "<p>A partner you can count on as a supplier, a retailer and an employer, with garments that hold up season after season.</p>"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "marker": "04",
+            "figure": "",
+            "title": "Sustainability",
+            "text": "<p>We make long-lasting garments in our own factory in Östersund, with a short, transparent supply chain and fair pay for everyone who makes them.</p>"
+          }
+        },
+        "point_5": {
+          "type": "point",
+          "settings": {
+            "marker": "05",
+            "figure": "",
+            "title": "Accessibility",
+            "text": "<p>Our wide size range and layering system are designed for many bodies, needs and conditions, so more people find layers that fit and last.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "point_5"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 5,
+        "eyebrow": "Our values",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 32,
+        "padding_bottom": 56
+      }
+    },
+    "figures": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "1969",
+            "title": "",
+            "text": "<p>Making warm garments in Jämtland, Sweden</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "1 roof",
+            "title": "",
+            "text": "<p>Knit, finished, sewn and packed in Östersund</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "16",
+            "title": "",
+            "text": "<p>Countries carrying Woolpower, the US since 2026</p>"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "100%",
+            "title": "",
+            "text": "<p>Mulesing-free merino wool</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "style": "band",
+        "columns": 4,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "owners": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "1 / 1",
+        "image_fit": "cover",
+        "media_position": "left",
+        "eyebrow": "Family owned",
+        "heading": "Two brothers, one family company",
+        "text": "<p>Woolpower is owned by brothers Adam and Daniel Brånby, who took over in 2010. It is part of their family company, Ekstigen, alongside other Swedish makers with long traditions: Gränsfors Bruk, Bröderna Smedbergs, Wetterlings and Svedbro Smide.</p><p>In 2021 they built a new factory in Östersund, the largest investment in our history and a promise to keep making clothes in Sweden.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-branby.jpg",
+        "button_label": "Read our history",
+        "button_link": "/pages/our-history"
+      }
+    },
+    "awards": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "2023",
+            "figure": "",
+            "title": "SME Europe Award",
+            "text": ""
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "2023",
+            "figure": "",
+            "title": "Entrepreneur of the Year, Sweden",
+            "text": ""
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "2023",
+            "figure": "",
+            "title": "Sustainability Award, Sweden",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Recognition",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 88
+      }
+    },
+    "explore": {
+      "type": "wp-explore-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our history",
+            "text": "<p>From a nylon stocking mill in 1969 to Östersund today.</p>",
+            "link": "/pages/our-history",
+            "image": "shopify://shop_images/explore-history-1969.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our factory",
+            "text": "<p>Knitting, finishing, sewing and packing under one roof.</p>",
+            "link": "/pages/our-factory",
+            "image": "shopify://shop_images/explore-knitting-machine.jpg"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Your sewist",
+            "text": "<p>Every garment is signed by the person who sewed it.</p>",
+            "link": "/pages/your-sewist",
+            "image": "shopify://shop_images/explore-sewist-nametag.jpg"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our wool",
+            "text": "<p>Mulesing-free merino, chosen for warmth without itch.</p>",
+            "link": "/pages/our-wool",
+            "image": "shopify://shop_images/explore-wool-sheep.jpg"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Supply chain",
+            "text": "<p>Every step from sheep to shelf, out in the open.</p>",
+            "link": "/pages/supply-chain",
+            "image": "shopify://shop_images/explore-chain-hanks-1.jpg"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Sustainability",
+            "text": "<p>Fewer, better garments, made to last for decades.</p>",
+            "link": "/pages/sustainability",
+            "image": "shopify://shop_images/explore-factory-exterior.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ],
+      "settings": {
+        "style": "card",
+        "columns": 3,
+        "image_ratio": "4 / 3",
+        "eyebrow": "Explore Woolpower",
+        "heading": "Go deeper",
+        "link_label": "Find a retailer",
+        "link": "/pages/find-a-retailer",
+        "background_color": "#FFFFFF",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "intro",
+    "values",
+    "figures",
+    "owners",
+    "awards",
+    "explore"
+  ]
+}

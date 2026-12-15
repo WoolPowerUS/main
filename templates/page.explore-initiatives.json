@@ -1,0 +1,225 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Our initiatives",
+        "heading": "Always improving",
+        "text": "<p>We look for ways to reduce our impact and work with companies, researchers and institutes to move the Swedish textile industry forward.</p>",
+        "height": 500,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-factory-exterior.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "energy_intro": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "Green energy",
+        "heading": "Powered by the sun",
+        "text": "<p>Our factory roof generates renewable electricity, and we're installing six fast chargers outside so employees and visitors can charge electric cars.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 24
+      }
+    },
+    "energy": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "2,200",
+            "title": "",
+            "text": "<p>Solar panels on our factory roof</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "12",
+            "title": "",
+            "text": "<p>EV charging points outside the factory</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "100%",
+            "title": "",
+            "text": "<p>Renewable electricity</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "band",
+        "columns": 3,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 16,
+        "padding_bottom": 40
+      }
+    },
+    "projects": {
+      "type": "wp-explore-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "2021–2023 · Completed",
+            "title": "Algae-based dyeing",
+            "text": "<p>We joined a research project testing a non-toxic, biodegradable ink made from algae as a lower-carbon way to dye yarn. We won't be switching our dyeing to algae ink, but what we learned shapes how we look at color going forward.</p>",
+            "link": "",
+            "image": "shopify://shop_images/explore-algae-ink.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "Since 2021 · Ongoing",
+            "title": "Recycling wool fiber",
+            "text": "<p>Together with the research institute RISE and fashion brand Filippa K, we're exploring how to chemically break wool down and spin it into a new fiber. The goal: a true closed loop, where old garments become new ones.</p>",
+            "link": "",
+            "image": "shopify://shop_images/explore-yarn-spools.png"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {
+        "style": "wide",
+        "columns": 3,
+        "image_ratio": "4 / 3",
+        "eyebrow": "Research projects",
+        "heading": "Testing what's next",
+        "link_label": "",
+        "link": "",
+        "background_color": "",
+        "padding_top": 72,
+        "padding_bottom": 56
+      }
+    },
+    "certs": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "ISO 9001",
+            "text": "<p>Quality management</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "ISO 14001",
+            "text": "<p>Environmental management</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "OEKO-TEX® STANDARD 100",
+            "text": "<p>Tested for harmful substances</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Certifications",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-ice-skating.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Keep exploring · Find a retailer",
+        "eyebrow_color": "#E8B435",
+        "heading": "Try it on in a store near you",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/find-a-retailer",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "energy_intro",
+    "energy",
+    "projects",
+    "certs",
+    "next"
+  ]
+}

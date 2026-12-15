@@ -1,0 +1,167 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Guides",
+        "heading": "Why we blend wool with synthetics",
+        "text": "<p>Most of our garments contain a small share of synthetic fiber. Here is why, and what we are doing about it.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-blend-knitting.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "intro": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "The short answer",
+        "heading": "So your garment lasts for years",
+        "text": "<p>Woolpower garments are worn hard, often every day of a long winter. Wool on its own wears through faster. A small share of synthetic fiber makes the fabric far more resistant to abrasion, and it helps the garment keep its fit.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 40
+      }
+    },
+    "points": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "01",
+            "figure": "",
+            "title": "Durability",
+            "text": "<p>The synthetic fiber holds the knit together where it rubs, at elbows, knees, heels and under a pack.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "02",
+            "figure": "",
+            "title": "Fit",
+            "text": "<p>It helps garments keep their shape, wash after wash.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "03",
+            "figure": "",
+            "title": "Long life",
+            "text": "<p>Wool takes a lot of resources to produce. The longer a garment lasts, the fewer new ones need to be made.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 3,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    },
+    "search": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "4 / 3",
+        "image_fit": "cover",
+        "media_position": "left",
+        "eyebrow": "Still searching",
+        "heading": "Looking for a better fiber",
+        "text": "<p>For many years we have tested fibers, yarn blends and material combinations to replace fossil-based synthetic fiber. So far, none has matched it for function, durability and lifespan.</p><p>We believe the most sustainable garment is the one you wear year after year. We will switch as soon as we find a fiber that doesn't shorten a garment's life.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-knitting-machine.jpg"
+      }
+    },
+    "partner": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "Since 2025",
+        "heading": "Working with Around Systems",
+        "text": "<p>In 2025 we began working with Around Systems. Together we are evaluating material alternatives, making our products easier to recycle and reducing our environmental footprint.</p>",
+        "button_style": "primary",
+        "background_color": "#FFFFFF",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-materials-ullfrotte.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Our materials",
+        "eyebrow_color": "#E8B435",
+        "heading": "What our garments are made of",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/our-materials",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "intro",
+    "points",
+    "search",
+    "partner",
+    "next"
+  ]
+}

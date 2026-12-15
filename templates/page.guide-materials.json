@@ -1,0 +1,262 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Guides",
+        "heading": "Our materials",
+        "text": "<p>Every Woolpower garment is made from one of two fabrics we knit ourselves in Sweden. Here is how they differ and when to wear each.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-materials-ullfrotte.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "ullfrotte": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "1 / 1",
+        "image_fit": "cover",
+        "media_position": "left",
+        "eyebrow": "Since the 1970s",
+        "heading": "Ullfrotté Original",
+        "text": "<p>We developed Ullfrotté Original in the early 1970s. It is smooth on the outside, with soft terry loops on the inside that face your skin.</p><p>The loops trap air, which is what keeps you warm, and they move moisture away from your body. The fabric stays warm even when damp. Merino is blended with about one-third synthetic fiber for durability.</p><p>The number in each name is the fabric weight: from 200 to 800, the higher the number, the thicker and warmer the fabric.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 88,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-care-ullfrotte.jpg",
+        "button_label": "Shop Ullfrotté",
+        "button_link": "/collections/ullfrotte"
+      }
+    },
+    "weights": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "200",
+            "title": "Base layer",
+            "text": "<p>Our lightest terry. Worn next to the skin, alone or under other layers.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "400",
+            "title": "Mid layer",
+            "text": "<p>Thicker terry for insulation over a base layer, or on its own on cold days.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "800",
+            "title": "Extra warm",
+            "text": "<p>Our thickest terry, used in socks for the coldest conditions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "band",
+        "columns": 3,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "lite": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "1 / 1",
+        "image_fit": "cover",
+        "media_position": "right",
+        "eyebrow": "Our coolest fabric",
+        "heading": "Woolpower LITE",
+        "text": "<p>LITE is a close-fitting rib knit with 80% merino wool. It has no terry loops, so body heat escapes more easily. The merino fibers are 19.5 microns, soft against the skin.</p><p>Choose LITE if you run warm, for milder weather, or for high-intensity activity.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 72,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-running-2.jpg",
+        "button_label": "Shop LITE",
+        "button_link": "/collections/lite"
+      }
+    },
+    "skilled": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Shaped to your foot",
+            "text": "<p>Skilled socks are flat knit in several zones that follow the foot, to cut down on blisters and chafing.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Built-in support",
+            "text": "<p>An elastic band at the ankle, extra support over the instep, a reinforced heel and a flat toe seam.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Breathable",
+            "text": "<p>A mesh panel on top of the foot lets heat out. Skilled 400 adds Ullfrotté terry for warmth.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "Skilled socks",
+        "heading": "Made for movement",
+        "text": "",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
+    },
+    "more": {
+      "type": "wp-explore-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Layering weights explained",
+            "text": "<p>Which weight to wear, and when.</p>",
+            "link": "/pages/layering-weights",
+            "image": "shopify://shop_images/explore-terry-loops.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Why we blend wool with synthetics",
+            "text": "<p>The reason for the synthetic fiber in our fabric.</p>",
+            "link": "/pages/why-we-blend-wool-with-synthetics",
+            "image": "shopify://shop_images/guide-blend-knitting.jpg"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "title": "Our wool",
+            "text": "<p>Mulesing-free merino from South America.</p>",
+            "link": "/pages/our-wool",
+            "image": "shopify://shop_images/explore-wool-sheep.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "style": "card",
+        "columns": 3,
+        "image_ratio": "4 / 3",
+        "eyebrow": "Read more",
+        "heading": "Go deeper",
+        "link_label": "",
+        "link": "",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-sweater-label.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Size guide",
+        "eyebrow_color": "#E8B435",
+        "heading": "Find your size",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/size-guide",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "ullfrotte",
+    "weights",
+    "lite",
+    "skilled",
+    "more",
+    "next"
+  ]
+}

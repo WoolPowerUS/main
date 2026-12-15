@@ -1,0 +1,181 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "quiz": {
+      "type": "wp-layer-quiz",
+      "blocks": {
+        "crewneck": {
+          "type": "group",
+          "settings": {
+            "title": "Crewneck",
+            "note": "Easy to layer under anything",
+            "match": "Crewneck",
+            "exclude": "Mid Layer",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "zip_turtleneck": {
+          "type": "group",
+          "settings": {
+            "title": "Zip turtleneck",
+            "note": "Zip open to cool down, zip up to seal in heat",
+            "match": "Zip Turtleneck",
+            "exclude": "Mid Layer",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": false
+          }
+        },
+        "tee": {
+          "type": "group",
+          "settings": {
+            "title": "Tee",
+            "note": "Short sleeves for warmer days and hard efforts",
+            "match": "Tee",
+            "exclude": "Mid Layer",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": false,
+            "preselect": false
+          }
+        },
+        "long_johns": {
+          "type": "group",
+          "settings": {
+            "title": "Long johns",
+            "note": "Warm legs without the bulk",
+            "match": "Long Johns",
+            "exclude": "Mid Layer",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "underwear": {
+          "type": "group",
+          "settings": {
+            "title": "Underwear",
+            "note": "Merino comfort where it counts",
+            "match": "Underwear",
+            "exclude": "Mid Layer",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": false
+          }
+        }
+      },
+      "block_order": [
+        "crewneck",
+        "zip_turtleneck",
+        "tee",
+        "long_johns",
+        "underwear"
+      ],
+      "settings": {
+        "eyebrow": "Base layer finder",
+        "heading": "Find your base layer",
+        "text": "The layer next to your skin does the most work: it moves moisture away and keeps you warm when you stop. Four questions and we'll match you to the right weight and style.",
+        "collection": "",
+        "show_who": true,
+        "q_who": "Who are you shopping for?",
+        "who_1": "Men",
+        "who_1_match": "Men",
+        "who_2": "Women",
+        "who_2_match": "Women",
+        "who_3": "Show me both",
+        "who_3_match": "",
+        "q_act": "How hard will you be moving?",
+        "act_1": "Moving hard",
+        "act_1_hint": "Running, cross-country skiing, ski touring",
+        "act_1_match": "High intensity",
+        "act_2": "On and off the move",
+        "act_2_hint": "Hiking, everyday outdoors, work",
+        "act_2_match": "Medium intensity",
+        "act_3": "Mostly still",
+        "act_3_hint": "Hunting, ice fishing, cold sidelines",
+        "act_3_match": "Low intensity",
+        "q_temp": "How cold does it get?",
+        "temp_1": "Cool",
+        "temp_1_hint": "Above 32°F. Woolpower LITE",
+        "temp_1_match": "Woolpower LITE, Ullfrotté 200",
+        "temp_2": "Cold",
+        "temp_2_hint": "0 to 32°F. Ullfrotté 200",
+        "temp_2_match": "Ullfrotté 200, Woolpower LITE",
+        "temp_3": "Deep cold",
+        "temp_3_hint": "Below 0°F. Ullfrotté 200 under a mid layer",
+        "temp_3_match": "Ullfrotté 200, Woolpower LITE",
+        "q_need": "Which styles do you want?",
+        "q_need_hint": "Tick as many as you like. We'll pick the best one in each.",
+        "results_heading": "Your base layers",
+        "results_text": "Our pick for each style. Use the arrows to see other options that fit.",
+        "recap_label": "Your answers",
+        "empty_message": "We couldn't find base layers for those answers. Try different answers or browse all base layers.",
+        "results_announce": "[count] base layers suggested for you.",
+        "step_label": "Step [step] of [count]",
+        "back_label": "Back",
+        "show_label": "Show my base layers",
+        "restart_label": "Change answers",
+        "swap_label": "[n] of [count]",
+        "prev_label": "Previous option",
+        "next_label": "Next option",
+        "fallback_label": "Shop all base layers",
+        "add_all_label": "Add all to cart",
+        "show_add_selected": true,
+        "add_selected_label": "Add selected to cart",
+        "show_total": true,
+        "require_size": true,
+        "color_option_names": "Color, Colour, Färg",
+        "size_option_names": "Size, Storlek",
+        "count_none_label": "Tick the base layers you want",
+        "count_one_label": "1 base layer selected",
+        "count_many_label": "[count] base layers selected",
+        "pick_size_message": "Choose a [option]",
+        "unavailable_message": "Sold out in this choice",
+        "nothing_selected_message": "Tick at least one layer to add.",
+        "added_message": "Added [count] items to your cart.",
+        "view_cart_label": "View cart",
+        "load_error_message": "This product didn't load. Try the arrows or refresh the page.",
+        "include_label": "Include",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}

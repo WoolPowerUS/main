@@ -6,140 +6,136 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
-    "main": {
-      "type": "main-page",
-      "blocks": {
-        "title": {
-          "type": "text",
-          "name": "t:names.title",
-          "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "content": {
-          "type": "text",
-          "name": "t:names.content",
-          "settings": {
-            "text": "{{ closest.page.content }}",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "title",
-        "content"
-      ],
+    "hero": {
+      "type": "wp-explore-hero",
       "settings": {
-        "content_direction": "column",
-        "gap": 32,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 0
+        "style": "light",
+        "eyebrow": "Contact us",
+        "heading": "We're here to help",
+        "text": "<p>Questions about sizing, an order or which layer is right for you? Send us a message and we'll reply within 48 business hours.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
       }
     },
     "form": {
-      "type": "section",
+      "type": "wp-explore-contact",
       "blocks": {
-        "contact_form_UwiCkQ": {
-          "type": "contact-form",
+        "info_1": {
+          "type": "info",
           "settings": {
-            "width": "custom",
-            "custom_width": 50,
-            "width_mobile": "custom",
-            "custom_width_mobile": 100,
-            "input_style": "default",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "submit-button": {
-              "type": "contact-form-submit-button",
-              "static": true,
-              "settings": {
-                "label": "Submit",
-                "style_class": "button",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": []
+            "label": "Email",
+            "text": "<p><a href=\"mailto:support@woolpower.com\">support@woolpower.com</a></p><p>Replies within 48 business hours.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "info_2": {
+          "type": "info",
+          "settings": {
+            "label": "US headquarters",
+            "text": "<p>Woolpower Inc.<br>867 Boylston St., Suite 500, Unit 1335<br>Boston, MA 02116</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "info_3": {
+          "type": "info",
+          "settings": {
+            "label": "Returns and exchanges",
+            "text": "<p>Return unworn, unwashed items with tags attached within 30 days of delivery. Email us your order number, the item and the reason, plus a photo if it arrived damaged.</p>",
+            "link_label": "Full return policy",
+            "link": "/policies/refund-policy"
+          }
         }
       },
       "block_order": [
-        "contact_form_UwiCkQ"
+        "info_1",
+        "info_2",
+        "info_3"
       ],
-      "name": "t:names.contact_form",
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 32,
-        "section_width": "page-width",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "{{ settings.color_palette.background }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 32,
-        "padding-block-end": 84
+        "form_heading": "Send a message",
+        "order_label": "Order number (optional)",
+        "topic_label": "Topic",
+        "topics": "Sizing and fit\nMy order\nReturns and exchanges\nRetail and wholesale\nSomething else",
+        "message_label": "Message",
+        "submit_label": "Send message",
+        "background_color": "",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    },
+    "help": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Find your layer",
+            "text": "<p>Our two-question layer finder.</p>",
+            "link_label": "Start",
+            "link": "/pages/layer-quiz"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Size guides",
+            "text": "<p>Apparel and sock sizing.</p>",
+            "link_label": "View sizes",
+            "link": "/pages/size-guide"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "",
+            "title": "Find a retailer",
+            "text": "<p>Try Woolpower in person.</p>",
+            "link_label": "Find a store",
+            "link": "/pages/find-a-retailer"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "lines",
+        "columns": 3,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "#FFFFFF",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
-    "main",
-    "form"
+    "hero",
+    "nav",
+    "form",
+    "help"
   ]
 }
