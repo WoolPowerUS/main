@@ -25,7 +25,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
+            "gap": 10,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -61,7 +61,7 @@
                 "menu": "elevated-footer-ordering",
                 "heading": "ORDERING",
                 "menu_spacing": 10,
-                "show_as_accordion": false,
+                "show_as_accordion": true,
                 "accordion_icon": "caret",
                 "accordion_dividers": false,
                 "background_color": "",
@@ -91,7 +91,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
+            "gap": 10,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -127,7 +127,7 @@
                 "menu": "elevated-footer-company",
                 "heading": "COMPANY",
                 "menu_spacing": 10,
-                "show_as_accordion": false,
+                "show_as_accordion": true,
                 "accordion_icon": "caret",
                 "accordion_dividers": false,
                 "background_color": "",
@@ -157,7 +157,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
+            "gap": 10,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -193,7 +193,7 @@
                 "menu": "elevated-footer-customer-service",
                 "heading": "Customer Service",
                 "menu_spacing": 10,
-                "show_as_accordion": false,
+                "show_as_accordion": true,
                 "accordion_icon": "caret",
                 "accordion_dividers": false,
                 "background_color": "",
@@ -222,7 +222,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 6,
+            "gap": 10,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -308,7 +308,7 @@
                 "custom_width": 100,
                 "heading": "",
                 "heading_text_color": "#ffffff",
-                "heading_preset": "h3",
+                "heading_preset": "h4",
                 "border_style": "all",
                 "input_style": "custom",
                 "border_width": 1,
@@ -332,12 +332,34 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "social_links_EDkKLe": {
+              "type": "social-links",
+              "name": "t:names.social_media_links",
+              "settings": {
+                "icon_color": "",
+                "facebook_url": "",
+                "instagram_url": "",
+                "youtube_url": "",
+                "tiktok_url": "",
+                "twitter_url": "",
+                "threads_url": "",
+                "linkedin_url": "",
+                "bluesky_url": "",
+                "snapchat_url": "",
+                "pinterest_url": "",
+                "tumblr_url": "",
+                "vimeo_url": "",
+                "custom_url": ""
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "text_LWt8Pz",
             "text_f9CFLH",
-            "email_signup_nkKwz9"
+            "email_signup_nkKwz9",
+            "social_links_EDkKLe"
           ]
         }
       },
@@ -350,7 +372,7 @@
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
-        "gap": 20,
+        "gap": 10,
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 64,
         "padding-block-end": 64
@@ -359,6 +381,16 @@
     "footer_utilities_jLGE8U": {
       "type": "footer-utilities",
       "blocks": {
+        "footer_policy_list_4pAt4q": {
+          "type": "footer-policy-list",
+          "name": "t:names.policy_list",
+          "settings": {
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
         "footer_copyright_jweRK8": {
           "type": "footer-copyright",
           "settings": {
@@ -368,41 +400,11 @@
             "case": "none"
           },
           "blocks": {}
-        },
-        "footer_policy_list_VCdnpa": {
-          "type": "footer-policy-list",
-          "settings": {
-            "text_color": "#FFFFFF",
-            "font_size": "0.75rem",
-            "case": "uppercase"
-          },
-          "blocks": {}
-        },
-        "social_links_Ew63Kq": {
-          "type": "social-links",
-          "settings": {
-            "icon_color": "{{ settings.color_palette.background }}",
-            "facebook_url": "https://www.facebook.com/",
-            "instagram_url": "https://www.instagram.com/",
-            "youtube_url": "https://www.youtube.com/",
-            "tiktok_url": "https://www.tiktok.com/",
-            "twitter_url": "https://x.com/",
-            "threads_url": "",
-            "linkedin_url": "",
-            "bluesky_url": "",
-            "snapchat_url": "",
-            "pinterest_url": "",
-            "tumblr_url": "",
-            "vimeo_url": "",
-            "custom_url": ""
-          },
-          "blocks": {}
         }
       },
       "block_order": [
-        "footer_copyright_jweRK8",
-        "footer_policy_list_VCdnpa",
-        "social_links_Ew63Kq"
+        "footer_policy_list_4pAt4q",
+        "footer_copyright_jweRK8"
       ],
       "name": "t:names.utilities",
       "settings": {
