@@ -116,7 +116,8 @@
             "heading": "Wear it with",
             "product": "mens-balaclava-lite",
             "note": "Base layer under it"
-          }
+          },
+          "disabled": true
         },
         "delivery": {
           "type": "wp_delivery",
@@ -132,7 +133,8 @@
             "heading": "Wear it with",
             "product": "",
             "note": "Base layer under it"
-          }
+          },
+          "disabled": true
         },
         "details": {
           "type": "wp_accordion",
@@ -308,7 +310,8 @@
         "style_button_case": "upper",
         "padding_top": 48,
         "padding_bottom": 48
-      }
+      },
+      "disabled": true
     },
     "layering": {
       "type": "wp-layer-builder",

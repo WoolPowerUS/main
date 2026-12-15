@@ -328,7 +328,8 @@
             "icon": "thermometer",
             "title": "Regulates temperature",
             "text": "Warm when you are still, breathable when you move."
-          }
+          },
+          "disabled": true
         },
         "b2": {
           "type": "item",
@@ -368,7 +369,8 @@
             "icon": "mountain",
             "title": "Made in Sweden",
             "text": "Knitted and sewn in Östersund."
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -383,7 +385,7 @@
         "eyebrow": "Why Woolpower",
         "heading": "Merino that works as hard as you do",
         "text": "",
-        "columns": 3,
+        "columns": 4,
         "style": "plain",
         "layout": "stacked",
         "icon_color": "{{ settings.color_palette.color2 }}",
@@ -473,7 +475,8 @@
         "style_button_case": "upper",
         "padding_top": 40,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "reviews": {
       "type": "wp-reviews",
