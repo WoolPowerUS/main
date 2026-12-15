@@ -18,7 +18,7 @@
       <div class="wp-plp__bar">
         <div class="wp__inner wp-plp__bar-inner">
           {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
-            <button type="button" class="wp-plp__toggle" data-toggle aria-controls="wp-filters-{{ section.id }}">
+            <button type="button" class="wp-plp__toggle" data-toggle aria-controls="wp-filters-{{ section.id }}" aria-expanded="{% if section.settings.filters_open %}true{% else %}false{% endif %}">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
               <span class="wp-plp__toggle-desktop"><span data-label-open>Hide filters</span><span data-label-closed>Show filters</span></span>
               <span class="wp-plp__toggle-mobile">Filter</span>
@@ -285,7 +285,7 @@
 .wp-plp__list { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
 .wp-plp__check { display: flex; gap: 12px; align-items: center; padding: 8px; margin-inline: -8px; border-radius: 8px; cursor: pointer; }
 .wp-plp__check:has(input:checked) { background: var(--wp-card); }
-.wp-plp__box { flex: none; width: 20px; height: 20px; border-radius: 4px; border: 1px solid #8C979B; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+.wp-plp__box { flex: none; width: 20px; height: 20px; border-radius: 4px; border: 1px solid #6E7577; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
 .wp-plp__check input:checked + .wp-plp__box { background: var(--wp-ink); border-color: var(--wp-ink); }
 .wp-plp__check input:checked + .wp-plp__box::after { content: "✓"; color: #FFFFFF; font-size: 13px; font-weight: 700; }
 .wp-plp__check input:focus-visible + .wp-plp__box, .wp-plp__size input:focus-visible + span, .wp-plp__color input:focus-visible + .wp-plp__dot { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
@@ -340,6 +340,8 @@ if (!customElements.get('wp-collection')) {
   customElements.define('wp-collection', class extends HTMLElement {
     connectedCallback() {
       this.mq = window.matchMedia('(max-width: 989px)');
+      this.syncExpanded();
+      this.mq.addEventListener('change', () => this.syncExpanded());
       this.addEventListener('click', (e) => this.onClick(e));
       this.addEventListener('change', (e) => {
         if (e.target.form && e.target.form.matches('[data-form]')) { window.clearTimeout(this._t); this._t = window.setTimeout(() => this.apply(), e.target.type === 'number' ? 600 : 0); }
@@ -351,6 +353,7 @@ if (!customElements.get('wp-collection')) {
       const t = e.target;
       if (t.closest('[data-toggle]')) {
         if (this.mq.matches) this.setDrawer(true); else this.classList.toggle('is-open');
+        this.syncExpanded();
         return;
       }
       if (t.closest('[data-close]')) { this.setDrawer(false); return; }
@@ -362,6 +365,11 @@ if (!customElements.get('wp-collection')) {
     setDrawer(open) {
       this.classList.toggle('is-drawer', open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
+      this.syncExpanded();
+    }
+    syncExpanded() {
+      const open = this.mq.matches ? this.classList.contains('is-drawer') : this.classList.contains('is-open');
+      this.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-expanded', open ? 'true' : 'false'));
     }
     apply() {
       const form = this.querySelector('[data-form]');
@@ -385,6 +393,7 @@ if (!customElements.get('wp-collection')) {
         this.innerHTML = fresh.innerHTML;
         this.querySelectorAll('.wp-plp__group').forEach((d, i) => { if (openGroups[i] !== undefined) d.open = openGroups[i] || d.open; });
         const f = this.querySelector('.wp-plp__filters'); if (f) f.scrollTop = scroll;
+        this.syncExpanded();
         if (push) window.history.pushState({}, '', url);
       } catch (err) { window.location.href = url; }
       finally { this.classList.remove('is-loading'); }

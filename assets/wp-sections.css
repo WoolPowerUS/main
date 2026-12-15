@@ -6,6 +6,7 @@
   --wp-card: #FFFFFF;
   --wp-line: #C9D1D4;
   --wp-line-soft: #E1E6E9;
+  --wp-control-line: #808B91; /* form-control edges: 3:1 on white and the light ground (WCAG 1.4.11) */
   --wp-forest: #414A44;
   --wp-cta: #AF3F2F;
   --wp-yellow: #E8B435;
