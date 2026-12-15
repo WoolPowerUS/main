@@ -125,12 +125,14 @@
                   {%- when 'image' -%}
                     {%- liquid
                       assign img_loading = 'lazy'
+                      assign img_priority = 'auto'
                       if first_shown and hide_media == false
                         assign img_loading = 'eager'
+                        assign img_priority = 'high'
                         assign first_shown = false
                       endif
                     -%}
-                    <button type="button" class="wp-pdp__zoom-btn" data-zoom="{{ media | image_url: width: 2400 }}" aria-label="Zoom image {{ forloop.index }}">{{ media | image_url: width: 1600 | image_tag: loading: img_loading, widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title }}</button>
+                    <button type="button" class="wp-pdp__zoom-btn" data-zoom="{{ media | image_url: width: 2400 }}" aria-label="Zoom image {{ forloop.index }}">{{ media | image_url: width: 1600 | image_tag: loading: img_loading, fetchpriority: img_priority, widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title }}</button>
                   {%- else -%}
                     {{ media | media_tag: image_size: '1600x' }}
                 {%- endcase -%}

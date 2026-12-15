@@ -16,16 +16,15 @@
     <div class="wp-hero__card wp-hero--{{ section.settings.height }} wp-hero--{{ hero_pos }} wp-hero--h-{{ hero_h }}" style="--wp-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};">
       <div class="wp-hero__media">
         {%- if section.settings.image != blank -%}
+          {%- comment -%} One <img> in a <picture>: the browser downloads only the image for its screen, never both. {%- endcomment -%}
           {%- if section.settings.image_mobile != blank -%}
-            {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'wp-hero__img wp-hero__img--mobile', sizes: '100vw', widths: '600, 900, 1200', alt: section.settings.image_mobile.alt }}
+            <picture class="wp-hero__picture">
+              <source media="(max-width: 749px)" sizes="100vw" srcset="{{ section.settings.image_mobile | image_url: width: 600 }} 600w, {{ section.settings.image_mobile | image_url: width: 900 }} 900w, {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w">
+              {{ section.settings.image | image_url: width: 2800 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'wp-hero__img', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2800', alt: section.settings.image.alt }}
+            </picture>
+          {%- else -%}
+            {{ section.settings.image | image_url: width: 2800 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'wp-hero__img', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2800', alt: section.settings.image.alt }}
           {%- endif -%}
-          {%- liquid
-            assign hero_class = 'wp-hero__img'
-            if section.settings.image_mobile != blank
-              assign hero_class = 'wp-hero__img wp-hero__img--desktop'
-            endif
-          -%}
-          {{ section.settings.image | image_url: width: 2800 | image_tag: loading: 'eager', fetchpriority: 'high', class: hero_class, sizes: '100vw', widths: '750, 1100, 1500, 2000, 2800', alt: section.settings.image.alt }}
         {%- else -%}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'wp-hero__img placeholder-svg' }}
         {%- endif -%}
