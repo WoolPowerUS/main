@@ -2154,5 +2154,21 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Brand fonts",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Woolpower's brand typeface is Gotham (Black for hero headlines, Bold for headlines, Book for body copy, Light for supporting text). Montserrat is used until the licensed Gotham webfonts are uploaded."
+      },
+      {
+        "type": "checkbox",
+        "id": "wp_gotham_enabled",
+        "label": "Use Gotham webfonts",
+        "info": "Upload gotham-light.woff2, gotham-book.woff2, gotham-bold.woff2 and gotham-black.woff2 to the theme's Assets folder first. Montserrat stays as the fallback.",
+        "default": false
+      }
+    ]
   }
 ]

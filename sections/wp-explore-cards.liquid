@@ -1,0 +1,146 @@
+{%- comment -%}
+  Section contract.
+  Explore pages: linked cards. "Card" shows the photo above a white text panel
+  (Explore index, people). "Overlay" lays the title over a tall photo (hub links).
+  "Wide" puts photo and text side by side, one card per row (research projects).
+{%- endcomment -%}
+<div class="wp wp-xcards wp-xcards--{{ section.settings.style }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-xcards-cols: {{ section.settings.columns }}; --wp-xcards-ratio: {{ section.settings.image_ratio }};">
+  <div class="wp__inner">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.link_label != blank -%}
+      <div class="wp-head wp-xcards__head">
+        <div class="wp-xcards__titles">
+          {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-h2--lg">{{ section.settings.heading }}</h2>{%- endif -%}
+        </div>
+        {%- if section.settings.link_label != blank -%}<a class="wp-link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="wp-xcards__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tag = 'div'
+          if block.settings.link != blank
+            assign tag = 'a'
+          endif
+        -%}
+        <{{ tag }} class="wp-xcards__card"{% if tag == 'a' %} href="{{ block.settings.link }}"{% endif %} {{ block.shopify_attributes }}>
+          <div class="wp-xcards__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 560px) 50vw, 100vw', widths: '400, 600, 800, 1200', alt: block.settings.image.alt }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="wp-xcards__body">
+            {%- if block.settings.eyebrow != blank -%}<span class="wp-eyebrow wp-xcards__eyebrow">{{ block.settings.eyebrow | escape }}</span>{%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="wp-xcards__title">
+                <span>{{ block.settings.title | escape }}</span>
+                {%- if tag == 'a' -%}<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{%- endif -%}
+              </h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank and section.settings.style != 'overlay' -%}<div class="wp-xcards__text">{{ block.settings.text }}</div>{%- endif -%}
+          </div>
+        </{{ tag }}>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.wp-xcards__head { margin-bottom: clamp(24px, 3vw, 40px); }
+.wp-xcards__titles { display: flex; flex-direction: column; gap: 14px; }
+.wp-xcards__grid { display: grid; gap: 24px; grid-template-columns: repeat(var(--wp-xcards-cols, 3), minmax(0, 1fr)); }
+@media (max-width: 989px) { .wp-xcards__grid { grid-template-columns: repeat(min(var(--wp-xcards-cols, 3), 2), minmax(0, 1fr)); } }
+@media (max-width: 559px) { .wp-xcards__grid { grid-template-columns: minmax(0, 1fr); } }
+.wp-xcards__card { display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none; background: var(--wp-card); }
+.wp-xcards__media { position: relative; overflow: hidden; aspect-ratio: var(--wp-xcards-ratio, 4 / 3); background: var(--wp-frame, #E9EEF0); }
+.wp-xcards__media img, .wp-xcards__media svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--wp-ease, ease); }
+@media (hover: hover) { a.wp-xcards__card:hover .wp-xcards__media img { transform: scale(1.04); } }
+.wp-xcards__body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 28px; }
+.wp-xcards__eyebrow { color: var(--wp-cta); }
+.wp-xcards__title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.35; color: var(--wp-ink); }
+.wp-xcards__title svg { flex: none; transition: transform .3s var(--wp-ease, ease); }
+a.wp-xcards__card:hover .wp-xcards__title svg { transform: translateX(4px); }
+.wp-xcards__text { font-size: 14px; line-height: 1.6; }
+.wp-xcards__text p { margin: 0 0 0.6em; }
+.wp-xcards__text p:last-child { margin: 0; }
+a.wp-xcards__card:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 3px; }
+/* Overlay */
+.wp-xcards--overlay .wp-xcards__card { position: relative; background: #1F2D40; }
+.wp-xcards--overlay .wp-xcards__media { aspect-ratio: var(--wp-xcards-ratio, 3 / 4); }
+.wp-xcards--overlay .wp-xcards__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,26,38,0.78) 0%, rgba(18,26,38,0) 55%); }
+.wp-xcards--overlay .wp-xcards__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; }
+.wp-xcards--overlay .wp-xcards__title { color: #FFFFFF; font-size: 13px; }
+/* Wide */
+.wp-xcards--wide .wp-xcards__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 750px) {
+  .wp-xcards--wide .wp-xcards__card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wp-xcards--wide .wp-xcards__media { aspect-ratio: auto; min-height: 320px; }
+  .wp-xcards--wide .wp-xcards__body { justify-content: center; padding: clamp(32px, 4vw, 56px); gap: 14px; }
+  .wp-xcards--wide .wp-xcards__title { font-size: clamp(18px, 1.6vw, 22px); letter-spacing: 0.08em; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WP Explore cards",
+  "class": "wp-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "card", "label": "Photo above text" },
+        { "value": "overlay", "label": "Title over photo" },
+        { "value": "wide", "label": "Wide, photo beside text" }
+      ],
+      "default": "card"
+    },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 3 },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "4 / 3", "label": "Landscape" },
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "3 / 4", "label": "Tall" }
+      ],
+      "default": "4 / 3"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "link_label", "label": "Heading link label" },
+    { "type": "url", "id": "link", "label": "Heading link" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WP Explore cards",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Card one" } },
+        { "type": "card", "settings": { "title": "Card two" } },
+        { "type": "card", "settings": { "title": "Card three" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

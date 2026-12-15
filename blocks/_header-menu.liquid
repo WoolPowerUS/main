@@ -9,6 +9,20 @@
   assign block_settings = block.settings
   assign effective_submenu_color = block_settings.background_color | default: settings.page_background_color
 %}
+{%- liquid
+  # Photo cards: two static Menu photo blocks per top-level menu item, by position.
+  assign wp_link_count = block_settings.menu.links.size
+-%}
+{%- capture wp_cards_1 -%}{%- if wp_link_count >= 1 -%}{% content_for 'block', type: '_menu-photo', id: 'menu-1-photo-1' %}{% content_for 'block', type: '_menu-photo', id: 'menu-1-photo-2' %}{%- endif -%}{%- endcapture -%}
+{%- capture wp_cards_2 -%}{%- if wp_link_count >= 2 -%}{% content_for 'block', type: '_menu-photo', id: 'menu-2-photo-1' %}{% content_for 'block', type: '_menu-photo', id: 'menu-2-photo-2' %}{%- endif -%}{%- endcapture -%}
+{%- capture wp_cards_3 -%}{%- if wp_link_count >= 3 -%}{% content_for 'block', type: '_menu-photo', id: 'menu-3-photo-1' %}{% content_for 'block', type: '_menu-photo', id: 'menu-3-photo-2' %}{%- endif -%}{%- endcapture -%}
+{%- capture wp_cards_4 -%}{%- if wp_link_count >= 4 -%}{% content_for 'block', type: '_menu-photo', id: 'menu-4-photo-1' %}{% content_for 'block', type: '_menu-photo', id: 'menu-4-photo-2' %}{%- endif -%}{%- endcapture -%}
+{%- capture wp_cards_5 -%}{%- if wp_link_count >= 5 -%}{% content_for 'block', type: '_menu-photo', id: 'menu-5-photo-1' %}{% content_for 'block', type: '_menu-photo', id: 'menu-5-photo-2' %}{%- endif -%}{%- endcapture -%}
+{%- capture wp_cards_6 -%}{%- if wp_link_count >= 6 -%}{% content_for 'block', type: '_menu-photo', id: 'menu-6-photo-1' %}{% content_for 'block', type: '_menu-photo', id: 'menu-6-photo-2' %}{%- endif -%}{%- endcapture -%}
+{%- liquid
+  assign wp_cards_all = wp_cards_1 | append: '<!--wp-split-->' | append: wp_cards_2 | append: '<!--wp-split-->' | append: wp_cards_3 | append: '<!--wp-split-->' | append: wp_cards_4 | append: '<!--wp-split-->' | append: wp_cards_5 | append: '<!--wp-split-->' | append: wp_cards_6
+  assign wp_cards = wp_cards_all | split: '<!--wp-split-->'
+-%}
 
 {% case variant %}
   {% when 'mobile' %}
@@ -22,7 +36,8 @@
         linklist: block_settings.menu,
         data_header_drawer_type: 'mobile-drawer',
         block: block,
-        section: section
+        section: section,
+        wp_cards_all: wp_cards_all
       %}
     </div>
 
@@ -161,6 +176,10 @@
                       content_aspect_ratio: ratio,
                       image_border_radius: image_border_radius
                     %}
+                    {%- assign wp_card_html = wp_cards[forloop.index0] | strip -%}
+                    {%- if wp_card_html != blank -%}
+                      <div class="wp-menu-cards wp-menu-cards--desktop">{{ wp_card_html }}</div>
+                    {%- endif -%}
                   </div>
                 </div>
               </div>
@@ -1206,6 +1225,9 @@
       "placeholder": "t:settings.default",
       "visible_if": "{{ block.settings.drawer_dividers }}"
     }
+,
+    { "type": "header", "content": "Photo cards" },
+    { "type": "paragraph", "content": "Each top-level menu item shows two photos, edited in the Menu photo blocks under this Menu block. Photos 1 and 2 go with the first menu item, 3 and 4 with the second, and so on." }
   ]
 }
 {% endschema %}

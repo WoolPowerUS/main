@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "main-page",
@@ -21,10 +22,12 @@
             "alignment": "left",
             "type_preset": "h2",
             "font": "var(--font-body--family)",
+            "font_size": "1rem",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -37,7 +40,9 @@
         },
         "page-content": {
           "type": "page-content",
-          "settings": {},
+          "settings": {
+            "text_color": ""
+          },
           "blocks": {}
         }
       },
@@ -45,6 +50,7 @@
         "heading",
         "page-content"
       ],
+      "disabled": true,
       "settings": {
         "content_direction": "column",
         "gap": 32,
@@ -52,9 +58,171 @@
         "padding-block-start": 40,
         "padding-block-end": 80
       }
+    },
+    "wp_layer_quiz_XpxT9F": {
+      "type": "wp-layer-quiz",
+      "blocks": {
+        "group_z97QFE": {
+          "type": "group",
+          "settings": {
+            "title": "Next to skin: top",
+            "note": "Moves moisture, keeps you dry",
+            "match": "Shirts",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "group_Q9kJND": {
+          "type": "group",
+          "settings": {
+            "title": "Next to skin: bottoms",
+            "note": "Warm legs without the bulk",
+            "match": "Long Johns",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "group_AizPUj": {
+          "type": "group",
+          "settings": {
+            "title": "Mid layer",
+            "note": "Traps warmth when you stop",
+            "match": "Jackets & Vests",
+            "collection": "",
+            "show_temp_1": false,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "group_dpJQ9b": {
+          "type": "group",
+          "settings": {
+            "title": "Socks",
+            "note": "Warm, dry feet",
+            "match": "Socks",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "group_kPek4c": {
+          "type": "group",
+          "settings": {
+            "title": "Hat and neck",
+            "note": "Keeps the heat in",
+            "match": "Headwear, Balaclava, Tube",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        }
+      },
+      "block_order": [
+        "group_z97QFE",
+        "group_Q9kJND",
+        "group_AizPUj",
+        "group_dpJQ9b",
+        "group_kPek4c"
+      ],
+      "name": "WP Layer quiz",
+      "settings": {
+        "eyebrow": "Layer finder",
+        "heading": "Build your layering system",
+        "text": "Answer four quick questions and we'll put together the layers that suit how you move and how cold it gets.",
+        "collection": "",
+        "show_who": true,
+        "q_who": "Who are you shopping for?",
+        "who_1": "Men",
+        "who_1_match": "Men",
+        "who_2": "Women",
+        "who_2_match": "Women",
+        "who_3": "Show me both",
+        "who_3_match": "",
+        "q_act": "What will you be doing?",
+        "act_1": "Moving hard",
+        "act_1_hint": "Running, ski touring, cross-country skiing",
+        "act_1_match": "High intensity",
+        "act_2": "On and off the move",
+        "act_2_hint": "Hiking, everyday outdoors, work",
+        "act_2_match": "Medium intensity",
+        "act_3": "Mostly still",
+        "act_3_hint": "Hunting, ice fishing, watching from the stands",
+        "act_3_match": "Low intensity",
+        "q_temp": "How cold does it get?",
+        "temp_1": "Cool",
+        "temp_1_hint": "Above 32°F",
+        "temp_1_match": "Woolpower LITE, Liner, Ullfrotté 200",
+        "temp_2": "Cold",
+        "temp_2_hint": "0 to 32°F",
+        "temp_2_match": "Ullfrotté 200, Ullfrotté 400, Woolpower LITE, Liner",
+        "temp_3": "Deep cold",
+        "temp_3_hint": "Below 0°F",
+        "temp_3_match": "Ullfrotté 800, Ullfrotté 400, Ullfrotté 200, Woolpower LITE, Liner",
+        "q_need": "Which layers do you need?",
+        "q_need_hint": "Untick anything you already have.",
+        "results_heading": "Your layering system",
+        "results_text": "Our pick for each layer. Use the arrows to see other options that fit.",
+        "recap_label": "Your answers",
+        "empty_message": "We couldn't find layers for those answers. Try different answers or browse all products.",
+        "results_announce": "[count] layers suggested for you.",
+        "step_label": "Step [step] of [count]",
+        "back_label": "Back",
+        "show_label": "Show my layers",
+        "restart_label": "Change answers",
+        "swap_label": "[n] of [count]",
+        "prev_label": "Previous option",
+        "next_label": "Next option",
+        "fallback_label": "Shop all layers",
+        "add_all_label": "Add all to cart",
+        "show_add_selected": true,
+        "add_selected_label": "Add selected to cart",
+        "show_total": true,
+        "require_size": true,
+        "color_option_names": "Color, Colour, Färg",
+        "size_option_names": "Size, Storlek",
+        "count_none_label": "Tick the layers you want",
+        "count_one_label": "1 layer selected",
+        "count_many_label": "[count] layers selected",
+        "pick_size_message": "Choose a [option]",
+        "unavailable_message": "Sold out in this choice",
+        "nothing_selected_message": "Tick at least one layer to add.",
+        "added_message": "Added [count] items to your cart.",
+        "view_cart_label": "View cart",
+        "load_error_message": "This product didn't load. Try the arrows or refresh the page.",
+        "include_label": "Include",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 12,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "pill",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "wp_layer_quiz_XpxT9F"
   ]
 }

@@ -1,0 +1,232 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "What to wear",
+        "heading": "Dressing for the trail",
+        "text": "<p>A good hike starts before you leave the trailhead. Plan your route, then pack layers you can add and remove as the weather and the climb change.</p>",
+        "height": 560,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-hiking-hero.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "guides-pages",
+        "label": "Woolpower guides"
+      }
+    },
+    "steps": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Plan and prepare",
+            "text": "<p>Check the forecast and your map, and bring food, water and a first-aid kit. Tell someone your route and when you expect to be back.</p>",
+            "image": "shopify://shop_images/guide-hiking-summer-1.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Dress for the terrain and the pace",
+            "text": "<p>Mountain weather turns fast, so plan for wind and rain even on a clear morning. Think about your pace too: an easy walk and a steep climb that makes you sweat call for different layers.</p>",
+            "image": "shopify://shop_images/guide-hiking-summer-2.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Layer for changing temperatures",
+            "text": "<p>Start with a wool base layer, add a mid layer for warmth, and finish with a shell against wind and rain. Take a layer off before you overheat, and hang it on your pack to air out.</p>",
+            "image": "shopify://shop_images/guide-hiking-camp.jpg"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Look after your feet",
+            "text": "<p>Choose socks for the terrain. A reinforced heel and toe help on rough ground, and some hikers wear a thin liner under a warmer sock to prevent blisters. Our Skilled socks are built for harder trails.</p>",
+            "image": "shopify://shop_images/guide-hiking-feet.jpg"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Get comfortable in camp",
+            "text": "<p>Change into dry clothes as soon as you stop. Dry your feet well, then pull on a pair of warm wool socks and a terry wool base layer for the evening.</p>",
+            "image": "shopify://shop_images/guide-hiking-insole.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "circle",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 72,
+        "padding_bottom": 40
+      }
+    },
+    "tip": {
+      "type": "wp-explore-split",
+      "settings": {
+        "media_type": "image",
+        "image_ratio": "4 / 5",
+        "image_fit": "cover",
+        "media_position": "right",
+        "eyebrow": "Tip from the trail",
+        "heading": "Wool all year round",
+        "text": "<p>Annica Ideström, co-founder of the Vita och Gröna bandet challenge to hike and ski across the Swedish mountains, wears wool and wool terry in every season.</p><p>Her summer setup: the Crewneck LITE next to the skin, with the Full Zip Jacket 400 for cool evenings.</p>",
+        "button_style": "outline",
+        "background_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/guide-hiking-summer-1.jpg"
+      }
+    },
+    "respect": {
+      "type": "wp-explore-intro",
+      "settings": {
+        "layout": "split",
+        "eyebrow": "Leave no trace",
+        "heading": "Respect the places you hike",
+        "text": "<p>Rules differ between national forests, state parks and national parks, so check before you go. Stay on the trail, camp where it is allowed, and pack out everything you pack in.</p>",
+        "button_style": "primary",
+        "background_color": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "gear": {
+      "type": "wp-explore-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "mens-crewneck-lite",
+            "note": "Cool base for warm days"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "womens-full-zip-jacket-400",
+            "note": "Warmth for camp and summits"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "mens-socks-skilled-classic-400",
+            "note": "Cushioned for rough trails"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "womens-socks-skilled-liner-classic",
+            "note": "Thin liner against blisters"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "columns": 4,
+        "eyebrow": "Gear for the trail",
+        "heading": "Our picks",
+        "text": "",
+        "link_label": "Shop hiking",
+        "link": "/collections/activity-hiking",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/guide-family-hero.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Next guide · Family outdoors",
+        "eyebrow_color": "#E8B435",
+        "heading": "Get the whole family outside",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/what-to-wear-family-outdoors",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "steps",
+    "tip",
+    "respect",
+    "gear",
+    "next"
+  ]
+}

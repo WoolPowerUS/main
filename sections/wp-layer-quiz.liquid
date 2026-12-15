@@ -48,9 +48,11 @@
             {%- for i in (1..3) -%}
               {%- capture key -%}who_{{ i }}{%- endcapture -%}
               {%- capture mkey -%}who_{{ i }}_match{%- endcapture -%}
+            {%- capture ikey -%}who_{{ i }}_image{%- endcapture -%}
               {%- if ss[key] != blank -%}
-                <button type="button" class="wp-quiz__opt" data-q="who" data-v="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
-                  <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
+                <button type="button" class="wp-quiz__opt{% if ss[ikey] != blank %} wp-quiz__opt--img{% endif %}" data-q="who" data-v="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+                  {%- if ss[ikey] != blank -%}<span class="wp-quiz__opt-media">{{ ss[ikey] | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 750px) 25vw, 100vw', widths: '320, 480, 640' }}</span>{%- endif -%}
+                <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
                 </button>
               {%- endif -%}
             {%- endfor -%}
@@ -65,8 +67,10 @@
             {%- capture key -%}act_{{ i }}{%- endcapture -%}
             {%- capture hkey -%}act_{{ i }}_hint{%- endcapture -%}
             {%- capture mkey -%}act_{{ i }}_match{%- endcapture -%}
+            {%- capture ikey -%}act_{{ i }}_image{%- endcapture -%}
             {%- if ss[key] != blank -%}
-              <button type="button" class="wp-quiz__opt" data-q="act" data-v="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+              <button type="button" class="wp-quiz__opt{% if ss[ikey] != blank %} wp-quiz__opt--img{% endif %}" data-q="act" data-v="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+                {%- if ss[ikey] != blank -%}<span class="wp-quiz__opt-media">{{ ss[ikey] | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 750px) 25vw, 100vw', widths: '320, 480, 640' }}</span>{%- endif -%}
                 <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
                 {%- if ss[hkey] != blank -%}<span class="wp-quiz__opt-hint">{{ ss[hkey] }}</span>{%- endif -%}
               </button>
@@ -82,8 +86,10 @@
             {%- capture key -%}temp_{{ i }}{%- endcapture -%}
             {%- capture hkey -%}temp_{{ i }}_hint{%- endcapture -%}
             {%- capture mkey -%}temp_{{ i }}_match{%- endcapture -%}
+            {%- capture ikey -%}temp_{{ i }}_image{%- endcapture -%}
             {%- if ss[key] != blank -%}
-              <button type="button" class="wp-quiz__opt" data-q="temp" data-v="{{ i }}" data-rank="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+              <button type="button" class="wp-quiz__opt{% if ss[ikey] != blank %} wp-quiz__opt--img{% endif %}" data-q="temp" data-v="{{ i }}" data-rank="{{ ss[mkey] | escape }}" data-label="{{ ss[key] | escape }}" aria-pressed="false">
+                {%- if ss[ikey] != blank -%}<span class="wp-quiz__opt-media">{{ ss[ikey] | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 750px) 25vw, 100vw', widths: '320, 480, 640' }}</span>{%- endif -%}
                 <span class="wp-quiz__opt-label">{{ ss[key] }}</span>
                 {%- if ss[hkey] != blank -%}<span class="wp-quiz__opt-hint">{{ ss[hkey] }}</span>{%- endif -%}
               </button>
@@ -209,7 +215,7 @@
         {%- if block.type == 'group' -%}
           {%- unless first_group -%},{%- endunless -%}
           {%- assign first_group = false -%}
-          {"id": {{ block.id | json }}, "title": {{ block.settings.title | json }}, "note": {{ block.settings.note | json }}, "match": {{ block.settings.match | json }}, "temps": [{% if block.settings.show_temp_1 %}"1",{% endif %}{% if block.settings.show_temp_2 %}"2",{% endif %}{% if block.settings.show_temp_3 %}"3",{% endif %}""], "handles": {% if block.settings.collection != blank %}{{ block.settings.collection.products | map: 'handle' | json }}{% else %}null{% endif %}}
+          {"id": {{ block.id | json }}, "title": {{ block.settings.title | json }}, "note": {{ block.settings.note | json }}, "match": {{ block.settings.match | json }}, "exclude": {{ block.settings.exclude | json }}, "temps": [{% if block.settings.show_temp_1 %}"1",{% endif %}{% if block.settings.show_temp_2 %}"2",{% endif %}{% if block.settings.show_temp_3 %}"3",{% endif %}""], "handles": {% if block.settings.collection != blank %}{{ block.settings.collection.products | map: 'handle' | json }}{% else %}null{% endif %}}
         {%- endif -%}
       {%- endfor -%}
       ]
@@ -238,6 +244,11 @@ wp-layer-quiz { display: block; }
 .wp-quiz__opt[aria-pressed="true"] { border-color: var(--wp-ink); background: var(--wp-ink); color: #FFFFFF; }
 .wp-quiz__opt:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 3px; }
 .wp-quiz__opt-label { font-size: 16px; font-weight: 800; }
+.wp-quiz__opt--img { justify-content: flex-start; padding-top: 0; overflow: hidden; }
+.wp-quiz__opt-media { display: block; width: calc(100% + 40px); margin: 0 -20px 8px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--wp-line-soft); }
+.wp-quiz__opt-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.wp-quiz__opt--img:hover .wp-quiz__opt-media img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .wp-quiz__opt-media img { transition: none; } }
 .wp-quiz__opt-hint { font-size: 13px; color: var(--wp-text); }
 .wp-quiz__opt[aria-pressed="true"] .wp-quiz__opt-hint { color: rgba(255, 255, 255, 0.8); }
 .wp-quiz__opts--multi { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
@@ -327,6 +338,7 @@ wp-layer-quiz { display: block; }
 @media (max-width: 749px) {
   .wp-quiz__card { padding: 24px 18px; }
   .wp-quiz__opts { grid-template-columns: 1fr; }
+  .wp-quiz__opts:has(.wp-quiz__opt--img) { grid-template-columns: 1fr 1fr; }
   .wp-quiz__opts--multi { grid-template-columns: 1fr 1fr; }
   .wp-quiz__nav .wp-btn { flex: 1 1 100%; }
   .wp-quiz__bar-bottom { flex-direction: column; align-items: stretch; }
@@ -457,6 +469,14 @@ if (!customElements.get('wp-layer-quiz')) {
         });
       }
       pool = pool.filter((p) => p.a);
+      // Leave out products that carry any of the group's exclude terms, such as a 400 weight in a base layer finder.
+      const exclude = this.split(group.exclude);
+      if (exclude.length) {
+        pool = pool.filter((p) => {
+          const title = p.t.toLowerCase();
+          return !exclude.some((t) => p.facets.includes(t) || title.includes(t));
+        });
+      }
       // Who: a product tagged for the other choice is left out; untagged products suit everyone.
       if (who.length) {
         pool = pool.filter((p) => who.some((w) => p.facets.includes(w)) || !this.allWho.some((w) => p.facets.includes(w)));
@@ -846,6 +866,13 @@ if (!customElements.get('wp-layer-quiz')) {
       "visible_if": "{{ section.settings.show_who }}"
     },
     {
+      "type": "image_picker",
+      "id": "who_1_image",
+      "label": "Option 1 image",
+      "info": "Optional. Turns the options into photo tiles.",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
       "type": "text",
       "id": "who_2",
       "label": "Option 2",
@@ -860,6 +887,13 @@ if (!customElements.get('wp-layer-quiz')) {
       "visible_if": "{{ section.settings.show_who }}"
     },
     {
+      "type": "image_picker",
+      "id": "who_2_image",
+      "label": "Option 2 image",
+      "info": "Optional. Turns the options into photo tiles.",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
       "type": "text",
       "id": "who_3",
       "label": "Option 3",
@@ -871,6 +905,13 @@ if (!customElements.get('wp-layer-quiz')) {
       "id": "who_3_match",
       "label": "Option 3 matches tags",
       "info": "Leave empty to show products for everyone.",
+      "visible_if": "{{ section.settings.show_who }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "who_3_image",
+      "label": "Option 3 image",
+      "info": "Optional. Turns the options into photo tiles.",
       "visible_if": "{{ section.settings.show_who }}"
     },
     {
@@ -907,6 +948,12 @@ if (!customElements.get('wp-layer-quiz')) {
       "info": "Matches the Activity Level metafield or a tag. Separate values with commas."
     },
     {
+      "type": "image_picker",
+      "id": "act_1_image",
+      "label": "Option 1 image",
+      "info": "Optional. Turns the options into photo tiles."
+    },
+    {
       "type": "text",
       "id": "act_2",
       "label": "Option 2",
@@ -925,6 +972,12 @@ if (!customElements.get('wp-layer-quiz')) {
       "default": "Medium intensity"
     },
     {
+      "type": "image_picker",
+      "id": "act_2_image",
+      "label": "Option 2 image",
+      "info": "Optional. Turns the options into photo tiles."
+    },
+    {
       "type": "text",
       "id": "act_3",
       "label": "Option 3",
@@ -941,6 +994,12 @@ if (!customElements.get('wp-layer-quiz')) {
       "id": "act_3_match",
       "label": "Option 3 matches Activity Level",
       "default": "Low intensity"
+    },
+    {
+      "type": "image_picker",
+      "id": "act_3_image",
+      "label": "Option 3 image",
+      "info": "Optional. Turns the options into photo tiles."
     },
     {
       "type": "header",
@@ -972,6 +1031,12 @@ if (!customElements.get('wp-layer-quiz')) {
       "info": "Materials earlier in the list are suggested first. Separate with commas."
     },
     {
+      "type": "image_picker",
+      "id": "temp_1_image",
+      "label": "Option 1 image",
+      "info": "Optional. Turns the options into photo tiles."
+    },
+    {
       "type": "text",
       "id": "temp_2",
       "label": "Option 2",
@@ -990,6 +1055,12 @@ if (!customElements.get('wp-layer-quiz')) {
       "default": "Ullfrotté 200, Ullfrotté 400, Woolpower LITE, Liner"
     },
     {
+      "type": "image_picker",
+      "id": "temp_2_image",
+      "label": "Option 2 image",
+      "info": "Optional. Turns the options into photo tiles."
+    },
+    {
       "type": "text",
       "id": "temp_3",
       "label": "Option 3",
@@ -1006,6 +1077,12 @@ if (!customElements.get('wp-layer-quiz')) {
       "id": "temp_3_match",
       "label": "Option 3 best materials, in order",
       "default": "Ullfrotté 800, Ullfrotté 400, Ullfrotté 200, Woolpower LITE, Liner"
+    },
+    {
+      "type": "image_picker",
+      "id": "temp_3_image",
+      "label": "Option 3 image",
+      "info": "Optional. Turns the options into photo tiles."
     },
     {
       "type": "header",
@@ -1474,6 +1551,12 @@ if (!customElements.get('wp-layer-quiz')) {
           "label": "Products that fit",
           "default": "Shirts",
           "info": "Product types, tags or words in the product title, separated by commas."
+        },
+        {
+          "type": "text",
+          "id": "exclude",
+          "label": "Leave out products with",
+          "info": "Optional. Product types, tags or words in the title, separated by commas. For example: Mid Layer."
         },
         {
           "type": "collection",

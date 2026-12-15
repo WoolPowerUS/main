@@ -11,11 +11,12 @@
   "sections": {
     "header": {
       "type": "wp-collection-header",
+      "custom_css": [],
       "settings": {
-        "show_breadcrumb": true,
+        "show_breadcrumb": false,
         "show_description": true,
         "helper_label": "Not sure? Take the layer finder",
-        "helper_link": "/",
+        "helper_link": "shopify://pages/layer-quiz",
         "background_color": "",
         "style_heading_color": "",
         "style_text_color": "",
@@ -25,8 +26,8 @@
         "style_heading_size": "medium",
         "style_heading_case": "upper",
         "style_align": "left",
-        "style_radius": 12,
-        "style_width": "contained",
+        "style_radius": 0,
+        "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "pill",
         "style_button_size": "medium",
@@ -38,62 +39,19 @@
     "pills": {
       "type": "wp-category-pills",
       "blocks": {
-        "p1": {
+        "pill_KPky9F": {
           "type": "pill",
+          "repeater": "{{ collection.metafields.custom.category_pills.value }}",
           "settings": {
-            "collection": "base-layer",
-            "label": "",
-            "link": ""
-          }
-        },
-        "p2": {
-          "type": "pill",
-          "settings": {
-            "collection": "lite",
-            "label": "LITE",
-            "link": ""
-          }
-        },
-        "p3": {
-          "type": "pill",
-          "settings": {
-            "collection": "mid-layer",
-            "label": "",
-            "link": ""
-          }
-        },
-        "p4": {
-          "type": "pill",
-          "settings": {
-            "collection": "socks",
-            "label": "",
-            "link": ""
-          }
-        },
-        "p5": {
-          "type": "pill",
-          "settings": {
-            "collection": "hunting-kit",
-            "label": "",
-            "link": ""
-          }
-        },
-        "p6": {
-          "type": "pill",
-          "settings": {
-            "collection": "ullfrotte",
-            "label": "",
-            "link": ""
+            "collection": "{{ block.repeater.collection.value }}",
+            "label": "{{ block.repeater.label.value }}",
+            "image": "{{ block.repeater.image.value }}",
+            "link": "{{ block.repeater.link.value }}"
           }
         }
       },
       "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6"
+        "pill_KPky9F"
       ],
       "settings": {
         "label": "Categories",
@@ -108,7 +66,7 @@
         "style_heading_case": "upper",
         "style_align": "left",
         "style_radius": 0,
-        "style_width": "contained",
+        "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "square",
         "style_button_size": "medium",
@@ -138,12 +96,13 @@
       ],
       "settings": {
         "per_page": 24,
-        "columns": 3,
+        "columns": 4,
+        "card_per_color": true,
         "columns_mobile": "2",
         "quick_add": true,
         "load_more_label": "Load more",
         "enable_filtering": true,
-        "filters_open": true,
+        "filters_open": false,
         "open_filters": 3,
         "enable_sorting": true,
         "background_color": "",
@@ -156,7 +115,7 @@
         "style_heading_case": "upper",
         "style_align": "left",
         "style_radius": 0,
-        "style_width": "contained",
+        "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "square",
         "style_button_size": "medium",
@@ -218,7 +177,7 @@
         "style_heading_case": "upper",
         "style_align": "left",
         "style_radius": 0,
-        "style_width": "contained",
+        "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "square",
         "style_button_size": "medium",

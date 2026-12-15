@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "quiz": {
+      "type": "wp-layer-quiz",
+      "blocks": {
+        "short": {
+          "type": "group",
+          "settings": {
+            "title": "Short",
+            "note": "Sits just above the shoe",
+            "match": "Short",
+            "exclude": "",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": false
+          }
+        },
+        "classic": {
+          "type": "group",
+          "settings": {
+            "title": "Classic",
+            "note": "Mid-calf, the everyday height",
+            "match": "Classic",
+            "exclude": "",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        },
+        "knee_high": {
+          "type": "group",
+          "settings": {
+            "title": "Knee-high",
+            "note": "Up to the knee, under boots and long johns",
+            "match": "Knee-High",
+            "exclude": "",
+            "collection": "",
+            "show_temp_1": true,
+            "show_temp_2": true,
+            "show_temp_3": true,
+            "preselect": true
+          }
+        }
+      },
+      "block_order": [
+        "short",
+        "classic",
+        "knee_high"
+      ],
+      "settings": {
+        "eyebrow": "Sock finder",
+        "heading": "Choose the right sock",
+        "text": "Warm, dry feet change the whole day. Tell us how you move, how cold it gets and how high you like your socks, and we'll find your pair.",
+        "collection": "",
+        "show_who": true,
+        "q_who": "Who are you shopping for?",
+        "who_1": "Men",
+        "who_1_match": "Men",
+        "who_2": "Women",
+        "who_2_match": "Women",
+        "who_3": "Show me both",
+        "who_3_match": "",
+        "q_act": "What will you be doing most in these socks?",
+        "act_1": "Moving hard",
+        "act_1_hint": "Running, cross-country skiing, cycling",
+        "act_1_match": "High intensity",
+        "act_2": "On and off the move",
+        "act_2_hint": "Hiking, everyday wear, work",
+        "act_2_match": "Medium intensity",
+        "act_3": "Mostly still",
+        "act_3_hint": "Hunting, ice fishing, cold sidelines",
+        "act_3_match": "Low intensity",
+        "q_temp": "How warm do your feet need to be?",
+        "temp_1": "Light",
+        "temp_1_hint": "Above 32°F. Liner or Ullfrotté 400",
+        "temp_1_match": "Liner, Ullfrotté 400",
+        "temp_2": "Warm",
+        "temp_2_hint": "0 to 32°F. Ullfrotté 400 or 600",
+        "temp_2_match": "Ullfrotté 400, Ullfrotté 600, Liner",
+        "temp_3": "Warmest",
+        "temp_3_hint": "Below 0°F. Ullfrotté 800",
+        "temp_3_match": "Ullfrotté 800, Ullfrotté 600, Ullfrotté 400",
+        "q_need": "How high do you like your socks?",
+        "q_need_hint": "Tick as many as you like. We'll pick the best pair in each.",
+        "results_heading": "Your socks",
+        "results_text": "Our pick for each height. Use the arrows to see other pairs that fit.",
+        "recap_label": "Your answers",
+        "empty_message": "We couldn't find socks for those answers. Try different answers or browse all socks.",
+        "results_announce": "[count] socks suggested for you.",
+        "step_label": "Step [step] of [count]",
+        "back_label": "Back",
+        "show_label": "Show my socks",
+        "restart_label": "Change answers",
+        "swap_label": "[n] of [count]",
+        "prev_label": "Previous option",
+        "next_label": "Next option",
+        "fallback_label": "Shop all socks",
+        "add_all_label": "Add all to cart",
+        "show_add_selected": true,
+        "add_selected_label": "Add selected to cart",
+        "show_total": true,
+        "require_size": true,
+        "color_option_names": "Color, Colour, Färg",
+        "size_option_names": "Size, Storlek",
+        "count_none_label": "Tick the socks you want",
+        "count_one_label": "1 pair selected",
+        "count_many_label": "[count] pairs selected",
+        "pick_size_message": "Choose a [option]",
+        "unavailable_message": "Sold out in this choice",
+        "nothing_selected_message": "Tick at least one pair to add.",
+        "added_message": "Added [count] pairs to your cart.",
+        "view_cart_label": "View cart",
+        "load_error_message": "This product didn't load. Try the arrows or refresh the page.",
+        "include_label": "Include",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}

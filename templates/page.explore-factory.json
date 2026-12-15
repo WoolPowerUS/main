@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wp-explore-hero",
+      "settings": {
+        "style": "image",
+        "eyebrow": "Our factory",
+        "heading": "Made under one roof",
+        "text": "<p>Our factory in Östersund, Sweden, is where wool yarn becomes a finished garment. Keeping almost every step in-house lets us control quality and working conditions.</p>",
+        "height": 520,
+        "overlay_opacity": 60,
+        "image_position": "object-position: center",
+        "padding_top": 64,
+        "padding_bottom": 56,
+        "image": "shopify://shop_images/explore-factory-snow.jpg"
+      }
+    },
+    "nav": {
+      "type": "wp-explore-nav",
+      "settings": {
+        "menu": "explore-pages",
+        "label": "Explore Woolpower"
+      }
+    },
+    "steps": {
+      "type": "wp-explore-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Knitting",
+            "text": "<p>Our Ullfrotté fabric is knitted on our own machines, with steam keeping the humidity just right for the yarn. Most garments are knitted as seamless tubes, so there are fewer seams to rub under a pack or a harness.</p>",
+            "image": "shopify://shop_images/explore-knitting-tube.jpg"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Finishing",
+            "text": "<p>The knitted fabric is washed in water, which shrinks it by about 20 to 22 percent and makes it denser and warmer. It is then shaped with heat and steam. Leftover scraps are pressed into felt instead of going to waste.</p>",
+            "image": "shopify://shop_images/explore-factory-finishing.jpg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Sewing",
+            "text": "<p>Our sewists work in teams on fixed salaries, never piece rates. One sewist sews an entire garment and signs it with their name. Anything with a flaw is sold as a second instead of being thrown away.</p>",
+            "image": "shopify://shop_images/explore-sewist-nametag.jpg"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "marker": "",
+            "eyebrow": "",
+            "title": "Packing and warehouse",
+            "text": "<p>Finished garments are packed in simple folded cardboard and stored in our warehouse next door, ready to ship to retailers and customers around the world.</p>",
+            "image": "shopify://shop_images/explore-factory-packing.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "layout": "alternating",
+        "marker_style": "circle",
+        "show_count": true,
+        "count_format": "Step [n] of [total]",
+        "show_jump": false,
+        "jump_label": "Jump to a decade",
+        "eyebrow": "",
+        "heading": "",
+        "background_color": "",
+        "padding_top": 72,
+        "padding_bottom": 48
+      }
+    },
+    "facts": {
+      "type": "wp-explore-features",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "20–22%",
+            "title": "",
+            "text": "<p>How much our fabric shrinks in finishing, so your garment won't shrink later.</p>"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "0",
+            "title": "",
+            "text": "<p>Piece rates. Our sewists are paid to get it right, not to rush.</p>"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "marker": "",
+            "figure": "1 name",
+            "title": "",
+            "text": "<p>On every label: the sewist who made your garment from start to finish.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "style": "boxes",
+        "columns": 3,
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    },
+    "next": {
+      "type": "wp-image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/explore-sewist-monika.jpg",
+        "image_position": "left",
+        "card_color": "#414A44",
+        "text_color": "#F0F4F6",
+        "eyebrow": "Keep exploring · Your sewist",
+        "eyebrow_color": "#E8B435",
+        "heading": "Who sewed your sweater?",
+        "text": "",
+        "button_label": "Read more",
+        "button_link": "/pages/your-sewist",
+        "button_style": "outline-light",
+        "background_color": "",
+        "style_heading_color": "",
+        "style_text_color": "",
+        "style_accent_color": "",
+        "style_button_text_color": "",
+        "style_card_color": "",
+        "style_heading_size": "medium",
+        "style_heading_case": "upper",
+        "style_align": "left",
+        "style_radius": 0,
+        "style_width": "contained",
+        "style_button_look": "default",
+        "style_button_shape": "square",
+        "style_button_size": "medium",
+        "style_button_case": "upper",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "nav",
+    "steps",
+    "facts",
+    "next"
+  ]
+}
