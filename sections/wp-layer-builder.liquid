@@ -231,9 +231,10 @@ if (!customElements.get('wp-layer-kit')) {
     connectedCallback() {
       const s = this.querySelector('[data-settings]');
       if (!s) return;
-      this.settings = JSON.parse(s.textContent);
+      this.settings = this.parseJson(s, null);
+      if (!this.settings) return;
       this.items = [...this.querySelectorAll('[data-layer]')].map((el) => {
-        const item = { el, title: el.dataset.title, variants: JSON.parse(el.querySelector('[data-variants]').textContent), check: el.querySelector('[data-pick]') };
+        const item = { el, title: el.dataset.title, variants: this.parseJson(el.querySelector('[data-variants]'), []), check: el.querySelector('[data-pick]') };
         const img = el.querySelector('[data-img] img');
         if (img) item.img = img;
         el.addEventListener('change', (e) => {
@@ -253,6 +254,9 @@ if (!customElements.get('wp-layer-kit')) {
         this.add(this.items.filter((i) => !i.check || i.check.checked), e.currentTarget);
       });
       this.summarize();
+    }
+    parseJson(node, fallback) {
+      try { return node ? JSON.parse(node.textContent) : fallback; } catch (e) { return fallback; }
     }
     selected(item) {
       return [...item.el.querySelectorAll('[data-option-index]')].map((fs) => {

@@ -6,6 +6,7 @@
   --wp-card: #FFFFFF;
   --wp-line: #C9D1D4;
   --wp-line-soft: #E1E6E9;
+  --wp-control-line: #808B91; /* form-control edges: 3:1 on white and the light ground (WCAG 1.4.11) */
   --wp-forest: #414A44;
   --wp-cta: #AF3F2F;
   --wp-yellow: #E8B435;
@@ -162,3 +163,8 @@ legend.wp-card__quick-label { margin-bottom: 8px; }
 .wp--btn-outline .wp-btn:hover { background: var(--wp-cta); color: var(--wp-cta-text, #FFFFFF); }
 .wp-card--simple { text-decoration: none; gap: 8px; }
 .wp-card--simple:hover .wp-card__title { color: var(--wp-cta); }
+
+/* Hardening: long words, URLs and product names wrap instead of pushing the layout wider. */
+.wp, .wp-card { overflow-wrap: break-word; }
+.wp-head > *, .wp-card > * { min-width: 0; }
+.wp-pdp__pair-img .placeholder-svg { display: block; width: 100%; height: 100%; background: #DDE3E6; fill: #9AA5AA; }

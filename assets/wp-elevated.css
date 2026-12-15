@@ -87,7 +87,7 @@ body .wp-media img { transition: transform 1.2s var(--wp-ease), opacity .4s; }
 /* ---------- Weight badge: a quiet label, not a sticker ---------- */
 body .wp-badge {
   padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--wp-ink);
-  font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; line-height: 1;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.16em; line-height: 1;
 }
 body .wp-badge--lite, body .wp-badge--200, body .wp-badge--400, body .wp-badge--600, body .wp-badge--800 { background: transparent; color: var(--wp-ink); border: 0; }
 body .wp-card__badge, body .wp-pdp__badge { left: 16px; top: 16px; }
@@ -101,7 +101,7 @@ body .wp-card__media { background: var(--wp-frame); margin-bottom: 10px; }
 body .wp-card__media img { mix-blend-mode: multiply; }
 @media (hover: hover) { body .wp-card:not(.has-alt):hover .wp-card__img { transform: scale(1.025); } }
 body .wp-card__quick { left: 0; right: 0; bottom: 0; padding: 14px; border-radius: 0; background: rgba(255,255,255,0.97); }
-body .wp-card__quick-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; }
+body .wp-card__quick-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; }
 body .wp-card__size { border-radius: 0; height: 34px; font-weight: 500; }
 body .wp-card__swatches { order: 9; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--wp-text); }
 body .wp-swatch { width: 11px; height: 11px; }
@@ -125,10 +125,13 @@ body .wp-hero__text { font-size: 16px; font-weight: 400; line-height: 1.65; max-
 body .wp-hero__buttons { gap: 12px; margin-top: 10px; }
 body .wp-hero .wp-eyebrow { letter-spacing: 0.3em; }
 @keyframes wp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wp-rise-visible { from { transform: translateY(14px); } to { transform: none; } }
 @keyframes wp-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: no-preference) {
   body .wp-hero__img { animation: wp-settle 2.4s var(--wp-ease) both; }
   body .wp-hero__content > * { animation: wp-rise 1s var(--wp-ease) both; }
+  /* The headline is often the LCP element: move it, but never hide it, so it paints and counts at once. */
+  body .wp-hero__content > .wp-hero__heading { animation-name: wp-rise-visible; }
   body .wp-hero__content > :nth-child(2) { animation-delay: .12s; }
   body .wp-hero__content > :nth-child(3) { animation-delay: .24s; }
   body .wp-hero__content > :nth-child(4) { animation-delay: .36s; }
@@ -257,7 +260,7 @@ body .wp-layers__item { border-radius: 0; border-width: 1px; border-color: var(-
 body .wp-layers__item.is-current, body .wp-layers__item.is-shoppable:has(.wp-layers__check:checked) { border-color: var(--wp-ink); }
 body .wp-layers__img { border-radius: 0; background: var(--wp-frame); }
 body .wp-layers__img img { mix-blend-mode: multiply; }
-body .wp-layers__step { font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; }
+body .wp-layers__step { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
 body .wp-layers__text strong { font-weight: 500; }
 body .wp-layers__price { font-weight: 400; }
 body .wp-layers__pick { border-radius: 0; border-width: 1px; width: 24px; height: 24px; }
@@ -291,7 +294,7 @@ body .wp-pills__img img { mix-blend-mode: multiply; }
 /* ---------- Small screens ---------- */
 @media (max-width: 749px) {
   body .wp-plp__promo strong { font-size: 18px; }
-  body .announcement-bar__text, body .announcement-bar__message, body .header-announcements p { font-size: 10px; letter-spacing: 0.1em; }
+  body .announcement-bar__text, body .announcement-bar__message, body .header-announcements p { font-size: 11px; letter-spacing: 0.06em; }
   body .wp-hero__text { font-size: 15px; }
 }
 
@@ -385,7 +388,7 @@ body .menu-drawer__title .menu-drawer__menu-item-text { text-transform: uppercas
 @media screen and (min-width: 990px) and (max-width: 1439px) {
   body header-menu .menu-list { --menu-horizontal-gap: 0.5rem; }
   body header-menu .menu-list__link-title,
-  body header-menu .menu-list__link { letter-spacing: 0.06em; font-size: 10.5px; }
+  body header-menu .menu-list__link { letter-spacing: 0.04em; font-size: clamp(11px, 0.85vw, 12.5px); }
 }
 /* One card size across the whole nav: each desktop card is one column of the 6-column mega menu grid; drawer cards are always 42% */
 @media screen and (min-width: 990px) {

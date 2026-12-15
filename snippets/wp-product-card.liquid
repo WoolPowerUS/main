@@ -185,7 +185,7 @@
         <button type="button" class="wp-card__quick-close" data-quick-close aria-label="Close quick add">×</button>
         {%- if color_option and color_option.values.size > 1 and card_color == '' -%}
           <fieldset class="wp-card__quick-row">
-            <legend class="wp-card__quick-label">Color: <span data-color-name>{{ first_color }}</span></legend>
+            <legend class="wp-card__quick-label">Color: <span data-color-name>{{ first_color | escape }}</span></legend>
             <div class="wp-card__colors">
               {%- for value in color_option.values -%}
                 {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
@@ -205,7 +205,7 @@
         <div class="wp-card__quick-row">
           <span class="wp-card__quick-label">
             {%- if size_option -%}
-              {%- if color_option.values.size > 1 and card_color == '' -%}Size · add to cart{%- else -%}Quick add{% if first_color != '' %} · {{ first_color }}{% endif %}{%- endif -%}
+              {%- if color_option.values.size > 1 and card_color == '' -%}Size · add to cart{%- else -%}Quick add{% if first_color != '' %} · {{ first_color | escape }}{% endif %}{%- endif -%}
             {%- else -%}
               Add to cart
             {%- endif -%}
@@ -234,7 +234,7 @@
                   aria-label="Add {% if color_option %}{{ variant.options[color_idx] | escape }}, {% endif %}size {{ vsize | escape }} to cart"
                   {% unless variant.available %}disabled{% endunless %}
                 >
-                  {{ vsize }}
+                  {{ vsize | escape }}
                 </button>
               {%- endif -%}
             {%- endfor -%}
@@ -297,18 +297,18 @@
       {%- endfor -%}
       <span>
         {%- if card_color != '' -%}
-          {{ card_color }}
+          {{ card_color | escape }}
         {%- elsif color_option.values.size > 1 -%}
           {{ color_option.values.size }} colors
         {%- else -%}
-          {{ color_option.values.first }}
+          {{ color_option.values.first | escape }}
         {%- endif -%}
       </span>
     </div>
   {%- endif -%}
 
-  <a class="wp-card__title" href="{{ card_url }}">{{ product.title }}</a>
-  {%- if use != blank -%}<span class="wp-card__sub">{{ use }}</span>{%- endif -%}
+  <a class="wp-card__title" href="{{ card_url }}">{{ product.title | escape }}</a>
+  {%- if use != blank -%}<span class="wp-card__sub">{{ use | escape }}</span>{%- endif -%}
   <span class="wp-card__price">
     {%- if product.price_varies -%}From {% endif -%}
     {{ product.price | money }}

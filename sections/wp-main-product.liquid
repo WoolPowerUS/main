@@ -339,7 +339,7 @@
                         <div class="wp-pdp__values">
                           {%- for value in option.values -%}
                             {%- capture input_id -%}{{ section.id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
-                            <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="option-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}" {% if value == option.selected_value %}checked{% endif %}>
+                            <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="option-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}" aria-label="{{ value | escape }}" {% if value == option.selected_value %}checked{% endif %}>
                             {%- if is_color and style != 'button' -%}
                               {%- liquid
                                 assign sw_image = nil
@@ -416,8 +416,8 @@
                 <div class="wp-pdp__pair" {{ block.shopify_attributes }}>
                   <span class="wp-pdp__label">{{ block.settings.heading }}</span>
                   <div class="wp-pdp__pair-card">
-                    <a href="{{ pair.url }}" class="wp-pdp__pair-img">{{ pair.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}</a>
-                    <a href="{{ pair.url }}" class="wp-pdp__pair-text"><strong>{{ pair.title }}</strong><span>{% if block.settings.note != blank %}{{ block.settings.note }} · {% endif %}{{ pair.price | money }}</span></a>
+                    <a href="{{ pair.url }}" class="wp-pdp__pair-img" tabindex="-1" aria-hidden="true">{%- if pair.featured_media -%}{{ pair.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}{%- else -%}{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}</a>
+                    <a href="{{ pair.url }}" class="wp-pdp__pair-text"><strong>{{ pair.title | escape }}</strong><span>{% if block.settings.note != blank %}{{ block.settings.note }} · {% endif %}{{ pair.price | money }}</span></a>
                     {%- if pair.available and pair.has_only_default_variant -%}
                       <button type="button" class="wp-pdp__pair-add" data-add-id="{{ pair.selected_or_first_available_variant.id }}" aria-label="Add {{ pair.title | escape }} to cart">+</button>
                     {%- else -%}
@@ -619,11 +619,11 @@
 input:checked + .wp-pdp__swatch .wp-pdp__swatch-fill { outline-color: var(--wp-sw-sel, var(--wp-ink)); }
 input:checked + .wp-pdp__swatch .wp-pdp__swatch-name { color: var(--wp-ink); font-weight: 700; }
 input:focus-visible + .wp-pdp__swatch, input:focus-visible + .wp-pdp__chip { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
-.wp-pdp__chip { display: flex; align-items: center; justify-content: center; min-height: var(--wp-size-h, 48px); padding: 0 8px; border-radius: var(--wp-size-r, 8px); border: 1px solid var(--wp-size-border, var(--wp-line)); background: var(--wp-size-bg, var(--wp-card)); color: var(--wp-size-text, var(--wp-ink)); font-size: var(--wp-size-fs, 14px); font-weight: 700; cursor: pointer; text-align: center; }
+.wp-pdp__chip { display: flex; align-items: center; justify-content: center; min-height: var(--wp-size-h, 48px); padding: 0 8px; border-radius: var(--wp-size-r, 8px); border: 1px solid var(--wp-size-border, var(--wp-control-line)); background: var(--wp-size-bg, var(--wp-card)); color: var(--wp-size-text, var(--wp-ink)); font-size: var(--wp-size-fs, 14px); font-weight: 700; cursor: pointer; text-align: center; }
 input:checked + .wp-pdp__chip { background: var(--wp-size-sel-bg, var(--wp-ink)); border-color: var(--wp-size-sel-bg, var(--wp-ink)); color: var(--wp-size-sel-text, #FFFFFF); }
 .wp-pdp__select-wrap { position: relative; }
 .wp-pdp__select-wrap::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--wp-ink); border-bottom: 2px solid var(--wp-ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-.wp-pdp__select { width: 100%; min-height: var(--wp-size-h, 48px); padding: 0 44px 0 16px; border-radius: var(--wp-size-r, 8px); border: 1px solid var(--wp-size-border, var(--wp-line)); background: var(--wp-size-bg, var(--wp-card)); color: var(--wp-size-text, var(--wp-ink)); font: inherit; font-size: var(--wp-size-fs, 14px); font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.wp-pdp__select { width: 100%; min-height: var(--wp-size-h, 48px); padding: 0 44px 0 16px; border-radius: var(--wp-size-r, 8px); border: 1px solid var(--wp-size-border, var(--wp-control-line)); background: var(--wp-size-bg, var(--wp-card)); color: var(--wp-size-text, var(--wp-ink)); font: inherit; font-size: var(--wp-size-fs, 14px); font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .wp-pdp__select:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 2px; }
 .wp-pdp__options--soldout-strike .wp-pdp__swatch.is-unavailable, .wp-pdp__options--soldout-fade .is-unavailable { opacity: 0.45; }
 .wp-pdp__options--soldout-strike .wp-pdp__chip.is-unavailable { background: var(--wp-bg); border-style: dashed; color: #8C979B; text-decoration: line-through; opacity: 0.8; }
@@ -632,7 +632,7 @@ input:checked + .wp-pdp__chip { background: var(--wp-size-sel-bg, var(--wp-ink))
 .wp-pdp__fit { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 13px; }
 .wp-pdp__stock { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--wp-cta); }
 .wp-pdp__buy-row { display: flex; gap: 10px; }
-.wp-pdp__qty { flex: none; display: flex; align-items: center; height: 56px; border: 1px solid var(--wp-line); border-radius: var(--wp-btn-r, 999px); background: var(--wp-card); }
+.wp-pdp__qty { flex: none; display: flex; align-items: center; height: 56px; border: 1px solid var(--wp-control-line); border-radius: var(--wp-btn-r, 999px); background: var(--wp-card); }
 .wp-pdp__qty button { width: 44px; height: 100%; border: 0; background: transparent; font-size: 18px; color: var(--wp-ink); cursor: pointer; }
 .wp-pdp__qty input { width: 32px; border: 0; background: transparent; text-align: center; font: inherit; font-weight: 700; color: var(--wp-ink); -moz-appearance: textfield; }
 .wp-pdp__qty input::-webkit-inner-spin-button, .wp-pdp__qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
