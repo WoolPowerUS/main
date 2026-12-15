@@ -232,20 +232,25 @@
             </div>
           {%- else -%}
             <div class="wp-plp__empty">
-              <strong>No products match these filters</strong>
-              <a class="wp-btn wp-btn--primary" href="{{ collection.url }}" data-ajax-link>Clear filters</a>
+              {%- if active_count > 0 -%}
+              <strong>{{ section.settings.empty_filtered_heading | default: 'No products match these filters' }}</strong>
+              <a class="wp-btn wp-btn--primary" href="{{ collection.url }}" data-ajax-link>{{ section.settings.clear_filters_label | default: 'Clear filters' }}</a>
+              {%- else -%}
+              <strong>{{ section.settings.empty_heading | default: 'Nothing here yet' }}</strong>
+              <a class="wp-btn wp-btn--primary" href="{{ routes.all_products_collection_url }}">{{ section.settings.empty_link_label | default: 'Shop all products' }}</a>
+              {%- endif -%}
             </div>
           {%- endif -%}
 
           {%- if paginate.pages > 1 -%}
             <div class="wp-plp__more" data-more>
-              <span data-shown-label>Showing {{ shown }} of {{ paginate.items }}</span>
+              {%- assign shown_tpl = section.settings.shown_label | default: 'Showing [shown] of [total]' -%}<span data-shown-label data-template="{{ shown_tpl | escape }}">{{ shown_tpl | replace: '[shown]', shown | replace: '[total]', paginate.items | escape }}</span>
               <span class="wp-plp__progress"><span style="width: {{ shown | times: 100 | divided_by: paginate.items }}%" data-progress></span></span>
               {%- if paginate.next -%}
                 <a class="wp-btn wp-btn--outline" href="{{ paginate.next.url }}" data-load-more data-total="{{ paginate.items }}">{{ section.settings.load_more_label }}</a>
               {%- endif -%}
               {%- if paginate.previous -%}
-                <a class="wp-link" href="{{ paginate.previous.url }}">Previous page</a>
+                <a class="wp-link" href="{{ paginate.previous.url }}">{{ section.settings.previous_label | default: 'Previous page' }}</a>
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -341,13 +346,23 @@ if (!customElements.get('wp-collection')) {
     connectedCallback() {
       this.mq = window.matchMedia('(max-width: 989px)');
       this.syncExpanded();
-      this.mq.addEventListener('change', () => this.syncExpanded());
+      // Leaving the mobile layout with the drawer open must not leave the page scroll-locked.
+      this.mq.addEventListener('change', () => { if (!this.mq.matches && this.classList.contains('is-drawer')) this.setDrawer(false); this.syncExpanded(); });
+      this.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !this.classList.contains('is-drawer')) return;
+        this.setDrawer(false);
+        const toggle = this.querySelector('[data-toggle]'); if (toggle) toggle.focus();
+      });
       this.addEventListener('click', (e) => this.onClick(e));
       this.addEventListener('change', (e) => {
         if (e.target.form && e.target.form.matches('[data-form]')) { window.clearTimeout(this._t); this._t = window.setTimeout(() => this.apply(), e.target.type === 'number' ? 600 : 0); }
       });
       this.addEventListener('submit', (e) => { e.preventDefault(); this.apply(); });
-      window.addEventListener('popstate', () => this.load(window.location.href, false));
+      if (!this._onPop) { this._onPop = () => this.load(window.location.href, false); window.addEventListener('popstate', this._onPop); }
+    }
+    disconnectedCallback() {
+      if (this._onPop) { window.removeEventListener('popstate', this._onPop); this._onPop = null; }
+      if (this.classList.contains('is-drawer')) document.documentElement.style.overflow = '';
     }
     onClick(e) {
       const t = e.target;
@@ -388,19 +403,23 @@ if (!customElements.get('wp-collection')) {
     async load(url, push) {
       const token = (this._req = (this._req || 0) + 1);
       this.classList.add('is-loading');
+      this.setAttribute('aria-busy', 'true');
       try {
         const fresh = await this.fetchSection(url);
         if (token !== this._req) return;
         if (!fresh) { window.location.href = url; return; }
         const openGroups = Array.from(this.querySelectorAll('.wp-plp__group')).map((d) => d.open);
         const scroll = this.querySelector('.wp-plp__filters') ? this.querySelector('.wp-plp__filters').scrollTop : 0;
+        // Keep keyboard focus on the same control after the results re-render.
+        const activeId = document.activeElement && this.contains(document.activeElement) ? document.activeElement.id : '';
         this.innerHTML = fresh.innerHTML;
+        if (activeId) { const again = document.getElementById(activeId); if (again) again.focus({ preventScroll: true }); }
         this.querySelectorAll('.wp-plp__group').forEach((d, i) => { if (openGroups[i] !== undefined) d.open = openGroups[i] || d.open; });
         const f = this.querySelector('.wp-plp__filters'); if (f) f.scrollTop = scroll;
         this.syncExpanded();
         if (push) window.history.pushState({}, '', url);
       } catch (err) { if (token === this._req) window.location.href = url; }
-      finally { if (token === this._req) this.classList.remove('is-loading'); }
+      finally { if (token === this._req) { this.classList.remove('is-loading'); this.removeAttribute('aria-busy'); } }
     }
     async loadMore(link) {
       if (link.getAttribute('aria-busy') === 'true') return;
@@ -412,7 +431,7 @@ if (!customElements.get('wp-collection')) {
         fresh.querySelectorAll('[data-grid] > *').forEach((card) => grid.appendChild(card));
         const total = Number(link.dataset.total) || 0;
         const shown = new Set(Array.from(grid.querySelectorAll('.wp-card[data-product-id]'), (c) => c.dataset.productId)).size;
-        const label = this.querySelector('[data-shown-label]'); if (label) label.textContent = 'Showing ' + shown + ' of ' + total;
+        const label = this.querySelector('[data-shown-label]'); if (label) label.textContent = (label.dataset.template || 'Showing [shown] of [total]').replace(/\[shown\]/g, String(shown)).replace(/\[total\]/g, String(total));
         const bar = this.querySelector('[data-progress]'); if (bar && total) bar.style.width = Math.round(shown / total * 100) + '%';
         const next = fresh.querySelector('[data-load-more]');
         if (next) { link.href = next.href; link.removeAttribute('aria-busy'); } else { link.remove(); }
@@ -435,6 +454,43 @@ if (!customElements.get('wp-collection')) {
       "max": 48,
       "step": 1,
       "default": 24
+    },
+    {
+      "type": "text",
+      "id": "shown_label",
+      "label": "Progress text",
+      "default": "Showing [shown] of [total]",
+      "info": "[shown] and [total] are replaced with product counts."
+    },
+    {
+      "type": "text",
+      "id": "previous_label",
+      "label": "Previous page link",
+      "default": "Previous page"
+    },
+    {
+      "type": "text",
+      "id": "empty_filtered_heading",
+      "label": "No matches message",
+      "default": "No products match these filters"
+    },
+    {
+      "type": "text",
+      "id": "clear_filters_label",
+      "label": "Clear filters button",
+      "default": "Clear filters"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Empty collection message",
+      "default": "Nothing here yet"
+    },
+    {
+      "type": "text",
+      "id": "empty_link_label",
+      "label": "Empty collection button",
+      "default": "Shop all products"
     },
     {
       "type": "range",

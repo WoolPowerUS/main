@@ -389,9 +389,9 @@
                   <div class="wp-pdp__buy-row">
                     {%- if block.settings.show_quantity -%}
                       <div class="wp-pdp__qty">
-                        <button type="button" data-qty="-1" aria-label="Decrease quantity">−</button>
-                        <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" data-qty-input>
-                        <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+                        <button type="button" data-qty="-1" aria-label="{{ 'accessibility.decrease_quantity' | t | escape }}">−</button>
+                        <input type="number" name="quantity" value="1" min="1" step="1" inputmode="numeric" aria-label="{{ 'accessibility.quantity' | t | escape }}" data-qty-input>
+                        <button type="button" data-qty="1" aria-label="{{ 'accessibility.increase_quantity' | t | escape }}">+</button>
                       </div>
                     {%- endif -%}
                     <button type="submit" class="wp-btn wp-btn--primary wp-pdp__add" data-add data-label="{{ block.settings.add_label | escape }}" data-sold-out="{{ block.settings.sold_out_label | escape }}" data-unavailable="{{ block.settings.unavailable_label | escape }}" data-price-in-button="{{ block.settings.price_in_button }}" {% unless current.available %}disabled{% endunless %}>
@@ -532,13 +532,13 @@
       {%- if section.settings.sticky_mobile_bar -%}
         <div class="wp-pdp__sticky" data-sticky hidden>
           <span class="wp-pdp__sticky-text"><strong>{{ product.title }}</strong><span data-price>{{ current.price | money }}</span></span>
-          <button type="button" class="wp-btn wp-btn--primary" data-sticky-add>Add to cart</button>
+          <button type="button" class="wp-btn wp-btn--primary" data-sticky-add>{{ 'actions.add_to_cart' | t }}</button>
         </div>
       {%- endif -%}
 
       {%- if section.settings.enable_zoom -%}
         <dialog class="wp-pdp__zoom" data-zoom-dialog aria-label="Zoomed image">
-          <button type="button" class="wp-pdp__zoom-close" data-zoom-close aria-label="Close">×</button>
+          <button type="button" class="wp-pdp__zoom-close" data-zoom-close aria-label="{{ 'actions.close' | t | escape }}">×</button>
           <img alt="" width="1600" height="2000" data-zoom-img>
         </dialog>
       {%- endif -%}
@@ -557,7 +557,7 @@
           {%- endfor -%}
         ]
       </script>
-      <script type="application/json" data-settings>{"lowStock": {{ section.settings.low_stock_threshold }}, "cartUrl": {{ routes.cart_url | json }}, "addUrl": {{ routes.cart_add_url | append: '.js' | json }}, "cartJs": {{ routes.cart_url | append: '.js' | json }}}</script>
+      <script type="application/json" data-settings>{"lowStock": {{ section.settings.low_stock_threshold | default: 0 }}, "lowStockText": {{ section.settings.low_stock_message | default: 'Only [count] left in this size' | json }}, "added": {{ 'products.product.added_to_cart' | t | json }}, "addedShort": {{ 'actions.added' | t | json }}, "viewCart": {{ 'content.view_cart' | t | json }}, "cartUrl": {{ routes.cart_url | json }}, "addUrl": {{ routes.cart_add_url | append: '.js' | json }}, "cartJs": {{ routes.cart_url | append: '.js' | json }}}</script>
     </wp-product>
   </div>
   <script type="application/ld+json">{{ product | structured_data }}</script>
@@ -715,8 +715,11 @@ if (!customElements.get('wp-product')) {
       if (this.track) this.track.addEventListener('scroll', () => { window.clearTimeout(this._st); this._st = window.setTimeout(() => this.syncGallery(), 60); }, { passive: true });
       this.querySelectorAll('[data-qty]').forEach((btn) => btn.addEventListener('click', () => {
         const input = this.querySelector('[data-qty-input]');
-        input.value = Math.max(1, (parseInt(input.value, 10) || 1) + Number(btn.dataset.qty));
+        if (!input) return;
+        input.value = this.clampQty((parseInt(input.value, 10) || 1) + Number(btn.dataset.qty));
       }));
+      const qtyInput = this.querySelector('[data-qty-input]');
+      if (qtyInput) qtyInput.addEventListener('change', () => { qtyInput.value = this.clampQty(parseInt(qtyInput.value, 10)); });
       if (this.form) this.form.addEventListener('submit', (e) => { e.preventDefault(); this.add(new FormData(this.form)); });
       this.querySelectorAll('[data-add-id]').forEach((btn) => btn.addEventListener('click', () => {
         const fd = new FormData(); fd.append('id', btn.dataset.addId); fd.append('quantity', '1'); this.add(fd, btn);
@@ -730,7 +733,7 @@ if (!customElements.get('wp-product')) {
       const dlg = this.querySelector('[data-zoom-dialog]');
       if (dlg && dlg.showModal) {
         this.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
-          const img = dlg.querySelector('[data-zoom-img]'); img.src = b.dataset.zoom; img.alt = (b.querySelector('img') || {}).alt || '';
+          const img = dlg.querySelector('[data-zoom-img]'); if (!img || !b.dataset.zoom) return; img.src = b.dataset.zoom; img.alt = (b.querySelector('img') || {}).alt || '';
           dlg.showModal();
         }));
         dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-zoom-close]') || e.target.matches('[data-zoom-img]')) dlg.close(); });
@@ -738,6 +741,12 @@ if (!customElements.get('wp-product')) {
       this.setupSticky();
       this.updateAvailability();
       this.updateStock(this.currentVariant());
+    }
+    clampQty(n) {
+      // Whole numbers from 1 up to the stock left (when Shopify tracks it), never NaN or 0.
+      const v = this.currentVariant();
+      const cap = v && typeof v.stock === 'number' && v.stock > 0 ? v.stock : 999;
+      return Math.min(cap, Math.max(1, Number.isFinite(n) ? Math.floor(n) : 1));
     }
     selectedOptions() {
       return Array.from(this.querySelectorAll('.wp-pdp__option')).map((fs) => {
@@ -748,7 +757,8 @@ if (!customElements.get('wp-product')) {
       });
     }
     currentVariant() {
-      const id = this.form ? Number(this.form.querySelector('[data-variant-id]').value) : null;
+      const field = this.form && this.form.querySelector('[data-variant-id]');
+      const id = field ? Number(field.value) : null;
       return this.variants.find((v) => v.id === id);
     }
     onOptionChange() {
@@ -787,7 +797,8 @@ if (!customElements.get('wp-product')) {
         if (btn) { btn.disabled = true; btn.textContent = btn.dataset.unavailable; }
         return;
       }
-      if (this.form) this.form.querySelector('[data-variant-id]').value = variant.id;
+      const idField = this.form && this.form.querySelector('[data-variant-id]');
+      if (idField) idField.value = variant.id;
       this.querySelectorAll('[data-price]').forEach((el) => { el.textContent = variant.price; });
       this.querySelectorAll('[data-compare]').forEach((el) => { el.hidden = !variant.compare; el.textContent = variant.compare || ''; });
       if (btn) {
@@ -814,7 +825,7 @@ if (!customElements.get('wp-product')) {
       const n = variant && variant.stock;
       const show = variant && variant.available && n !== null && n > 0 && n <= (this.settings.lowStock || 0);
       el.hidden = !show;
-      if (show) el.textContent = 'Only ' + n + ' left in this size';
+      if (show) el.textContent = String(this.settings.lowStockText || '[count] left').replace(/\[count\]/g, String(n));
     }
     visible(selector) {
       return Array.from(this.querySelectorAll(selector)).filter((el) => !el.hidden);
@@ -865,7 +876,11 @@ if (!customElements.get('wp-product')) {
     async add(formData, sourceBtn) {
       const btn = sourceBtn || this.addBtn;
       const status = this.querySelector('[data-status]');
-      if (btn) btn.setAttribute('aria-busy', 'true');
+      // One add at a time: a double tap or the sticky bar must not add twice.
+      if (this._adding) return;
+      this._adding = true;
+      const wasDisabled = btn ? btn.disabled : false;
+      if (btn) { btn.setAttribute('aria-busy', 'true'); btn.disabled = true; }
       try {
         const line = { id: formData.get('id'), quantity: Number(formData.get('quantity')) || 1 };
         const properties = {};
@@ -880,27 +895,31 @@ if (!customElements.get('wp-product')) {
         const added = (data.items && data.items[0]) || data;
         if (status) {
           status.classList.remove('is-error');
-          status.innerHTML = '';
+          status.textContent = '';
+          status.hidden = false;
           const msg = document.createElement('span');
-          msg.innerHTML = '<strong>Added to cart.</strong> ';
+          const strong = document.createElement('strong');
+          strong.textContent = (this.settings.added || 'Added to cart') + ' ';
+          msg.append(strong);
           msg.append(document.createTextNode(added.variant_title || added.product_title || ''));
           status.append(msg);
           if (!hasCartDrawer()) {
             const link = document.createElement('a');
-            link.href = this.settings.cartUrl || '/cart'; link.className = 'wp-link'; link.textContent = 'View cart';
+            link.href = this.settings.cartUrl || '/cart'; link.className = 'wp-link'; link.textContent = this.settings.viewCart || 'View cart';
             status.append(' ', link);
           }
           status.hidden = false;
         }
         if (!sourceBtn && this.addBtn) {
           this.addBtn.classList.add('is-added');
-          this.addBtn.textContent = 'Added ✓';
+          this.addBtn.textContent = (this.settings.addedShort || 'Added') + ' ✓';
           window.setTimeout(() => { this.addBtn.classList.remove('is-added'); this.setVariant(this.currentVariant(), true); }, 2500);
         }
       } catch (err) {
         if (status) { status.classList.add('is-error'); status.textContent = err.message; status.hidden = false; }
       } finally {
-        if (btn) btn.removeAttribute('aria-busy');
+        this._adding = false;
+        if (btn) { btn.removeAttribute('aria-busy'); btn.disabled = wasDisabled; }
       }
     }
   });
@@ -959,6 +978,13 @@ if (!customElements.get('wp-product')) {
       "step": 1,
       "default": 3,
       "info": "Set to 0 to turn it off."
+    },
+    {
+      "type": "text",
+      "id": "low_stock_message",
+      "label": "Low stock message",
+      "default": "Only [count] left in this size",
+      "info": "[count] is replaced with the number left."
     },
     {
       "type": "header",
