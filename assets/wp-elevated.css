@@ -128,8 +128,8 @@ body .wp-hero .wp-eyebrow { letter-spacing: 0.3em; }
 @keyframes wp-rise-visible { from { transform: translateY(14px); } to { transform: none; } }
 @keyframes wp-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: no-preference) {
-  body .wp-hero__img { animation: wp-settle 2.4s var(--wp-ease) both; }
-  body .wp-hero__content > * { animation: wp-rise 1s var(--wp-ease) both; }
+  body .wp-hero__img { animation: wp-settle 1.6s var(--wp-ease-drawer) both; }
+  body .wp-hero__content > * { animation: wp-rise .7s var(--wp-ease-ui) both; }
   /* The headline is often the LCP element: move it, but never hide it, so it paints and counts at once. */
   body .wp-hero__content > .wp-hero__heading { animation-name: wp-rise-visible; }
   body .wp-hero__content > :nth-child(2) { animation-delay: .12s; }
@@ -414,3 +414,72 @@ body .wp-pdp__delivery { font-size: var(--wp-fs-meta); }
 body .wp-hero__text { font-weight: var(--wp-weight-book, 400); }
 /* Prices and counts line up and stop jittering when a variant or filter changes them. */
 body :is(.wp-card__price, .wp-pdp__price, .wp-layers__price, .wp-layers__bar, .wp-plp__count, .wp-plp__more, .wp-quotes__score, .wp-size-chart__table, .wp-pdp__sticky-text, .wp-pdp__qty input, .price, .cart-items__price) { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- Motion ----------
+   Thesis: one authored moment (the hero settling in, like stepping out into cold air) and
+   quiet, fast feedback everywhere else. Presses compress, panels and dialogs arrive with a
+   decelerating curve and leave faster than they came, accordions open instead of snapping,
+   and filtered results crossfade. With reduced motion turned on, nothing moves. */
+:root {
+  --wp-ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --wp-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Press feedback: the pressed control compresses; transform is in the list so it eases. */
+  body :is(.wp-btn, .wp-pill, .wp-plp__chip, .wp-plp__toggle, .wp-pills__pill, .wp-card__size, .wp-card__quick-open, .wp-pdp__pair-add, .wp-colhead__helper, .wp-ptabs__tab, .wp-size-chart__open) {
+    transition-property: background-color, color, border-color, box-shadow, background-size, transform;
+    transition-duration: .2s;
+    transition-timing-function: var(--wp-ease-ui);
+  }
+  body :is(.wp-btn, .wp-pill, .wp-plp__chip, .wp-plp__toggle, .wp-pills__pill, .wp-card__size, .wp-card__quick-open, .wp-pdp__pair-add, .wp-colhead__helper, .wp-ptabs__tab):active:not(:disabled) { transform: scale(0.97); transition-duration: .1s; }
+  body :is(.wp-pdp__chip, .wp-layers__chip, .wp-card__color, .wp-pdp__thumb) { transition-property: background-color, color, border-color, box-shadow, transform; transition-duration: .15s; transition-timing-function: var(--wp-ease-ui); }
+  body :is(.wp-pdp__chip, .wp-layers__chip, .wp-card__color, .wp-pdp__thumb):active { transform: scale(0.93); transition-duration: .1s; }
+  body .wp-pdp__qty button { transition: transform .1s var(--wp-ease-ui); }
+  body .wp-pdp__qty button:active { transform: scale(0.9); }
+
+  /* Add to cart: the confirmation slides in under the button. */
+  body .wp-pdp__status { transition: opacity .25s var(--wp-ease-ui), transform .25s var(--wp-ease-ui); }
+  @starting-style { body .wp-pdp__status { opacity: 0; transform: translateY(-4px); } }
+
+  /* Accordions (product details, FAQ, filter groups) open and close instead of snapping. */
+  :root { interpolate-size: allow-keywords; }
+  body :is(.wp-pdp__acc, .wp-faq__item, .wp-plp__group)::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .18s var(--wp-ease-ui), content-visibility .18s allow-discrete;
+  }
+  body :is(.wp-pdp__acc, .wp-faq__item, .wp-plp__group)[open]::details-content { block-size: auto; transition-duration: .28s; }
+  body .wp-faq__icon::before, body .wp-faq__icon::after { transition: transform .2s var(--wp-ease-ui); }
+
+  /* Image zoom and size guide: arrive in .3s, leave in .2s. */
+  body :is(.wp-pdp__zoom, .wp-size-chart) {
+    opacity: 0; transform: translateY(12px) scale(0.98);
+    transition: opacity .2s var(--wp-ease-drawer), transform .2s var(--wp-ease-drawer), display .2s allow-discrete, overlay .2s allow-discrete;
+  }
+  body :is(.wp-pdp__zoom, .wp-size-chart)[open] {
+    opacity: 1; transform: none;
+    transition: opacity .3s var(--wp-ease-drawer), transform .3s var(--wp-ease-drawer), display .3s allow-discrete, overlay .3s allow-discrete;
+  }
+  @starting-style { body :is(.wp-pdp__zoom, .wp-size-chart)[open] { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  body :is(.wp-pdp__zoom, .wp-size-chart)::backdrop { opacity: 0; transition: opacity .2s var(--wp-ease-drawer), display .2s allow-discrete, overlay .2s allow-discrete; }
+  body :is(.wp-pdp__zoom, .wp-size-chart)[open]::backdrop { opacity: 1; transition-duration: .3s; }
+  @starting-style { body :is(.wp-pdp__zoom, .wp-size-chart)[open]::backdrop { opacity: 0; } }
+
+  /* Mobile filter drawer: in on the drawer curve, out faster; the scrim fades with it. */
+  @media (max-width: 989px) {
+    body .wp-plp .wp-plp__filters, body .wp-plp:not(.is-open) .wp-plp__filters { transition: transform .22s var(--wp-ease-drawer); }
+    body .wp-plp.is-drawer .wp-plp__filters { transition-duration: .32s; }
+    body .wp-plp.is-drawer .wp-plp__scrim { transition: opacity .32s var(--wp-ease-drawer); }
+    @starting-style { body .wp-plp.is-drawer .wp-plp__scrim { opacity: 0; } }
+  }
+
+  /* Filtered results crossfade (same-document view transition, started from the collection script). */
+  ::view-transition-old(root) { animation-duration: .18s; animation-timing-function: var(--wp-ease-ui); }
+  ::view-transition-new(root) { animation-duration: .26s; animation-timing-function: var(--wp-ease-ui); }
+}
+/* Reduced motion: no movement anywhere in the custom sections. State still changes instantly. */
+@media (prefers-reduced-motion: reduce) {
+  body .wp *, body .wp *::before, body .wp *::after, body .wp-menu-card * {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}

@@ -412,10 +412,16 @@ if (!customElements.get('wp-collection')) {
         const scroll = this.querySelector('.wp-plp__filters') ? this.querySelector('.wp-plp__filters').scrollTop : 0;
         // Keep keyboard focus on the same control after the results re-render.
         const activeId = document.activeElement && this.contains(document.activeElement) ? document.activeElement.id : '';
+        const swap = () => {
         this.innerHTML = fresh.innerHTML;
         if (activeId) { const again = document.getElementById(activeId); if (again) again.focus({ preventScroll: true }); }
         this.querySelectorAll('.wp-plp__group').forEach((d, i) => { if (openGroups[i] !== undefined) d.open = openGroups[i] || d.open; });
         const f = this.querySelector('.wp-plp__filters'); if (f) f.scrollTop = scroll;
+        this.syncExpanded();
+        };
+        // Crossfade the old and new results where the browser supports it and motion is allowed.
+        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) await document.startViewTransition(swap).updateCallbackDone;
+        else swap();
         this.syncExpanded();
         if (push) window.history.pushState({}, '', url);
       } catch (err) { if (token === this._req) window.location.href = url; }

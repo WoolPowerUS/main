@@ -855,7 +855,8 @@ if (!customElements.get('wp-product')) {
     }
     goTo(i, instant) {
       if (!this.track) return;
-      this.track.scrollTo({ left: this.track.clientWidth * i, behavior: instant ? 'instant' : 'smooth' });
+      const still = instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.track.scrollTo({ left: this.track.clientWidth * i, behavior: still ? 'instant' : 'smooth' });
       this.markActive(i);
     }
     syncGallery() {
