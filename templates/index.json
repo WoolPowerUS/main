@@ -524,7 +524,7 @@
         "eyebrow": "Trusted where it's coldest",
         "heading": "What people say after a winter in it",
         "layout": "cards",
-        "summary": "[Average rating] from [number] reviews",
+        "summary": "",
         "rating_value": "[X.X]",
         "rating_count": "Based on [N] reviews",
         "show_fit": true,
