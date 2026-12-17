@@ -590,15 +590,15 @@
           "settings": {
             "icon": "truck",
             "title": "Free shipping",
-            "text": "On US orders over $[X]"
+            "text": "On US orders over $175"
           }
         },
         "s2": {
           "type": "item",
           "settings": {
             "icon": "exchange",
-            "title": "Free exchanges",
-            "text": "Wrong size? Swap within [X] days"
+            "title": "30-Day Returns",
+            "text": "Wrong size? Swap within 30 days"
           }
         },
         "s3": {
