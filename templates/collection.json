@@ -87,7 +87,7 @@
             "heading": "Which weight is right for you?",
             "text": "Two questions. One clear answer.",
             "button_label": "Start",
-            "link": "/"
+            "link": "shopify://pages/layer-quiz"
           }
         }
       },
@@ -96,6 +96,12 @@
       ],
       "settings": {
         "per_page": 24,
+        "shown_label": "Showing [shown] of [total]",
+        "previous_label": "Previous page",
+        "empty_filtered_heading": "No products match these filters",
+        "clear_filters_label": "Clear filters",
+        "empty_heading": "Nothing here yet",
+        "empty_link_label": "Shop all products",
         "columns": 4,
         "card_per_color": true,
         "columns_mobile": "2",
