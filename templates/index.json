@@ -416,33 +416,33 @@
           "type": "tile",
           "settings": {
             "image": "shopify://shop_images/480_a1c0b6c586-hunting-large-339738-2000x0.jpg",
-            "title": "Hunting",
-            "text": "Quiet, warm, odor resistant",
+            "title": "Hunting & Fishing",
+            "text": "",
             "link": "shopify://collections/hunting-kit"
           }
         },
         "a2": {
           "type": "tile",
           "settings": {
-            "title": "Work outdoors",
-            "text": "For long shifts in the cold",
-            "link": "shopify://collections/mid-layer"
+            "title": "Skiing & Snowboarding",
+            "text": "",
+            "link": ""
           }
         },
         "a3": {
           "type": "tile",
           "settings": {
-            "title": "Snow",
-            "text": "Ski touring, ice fishing, snowshoe",
+            "title": "Hiking & Running",
+            "text": "",
             "link": "shopify://collections/base-layer"
           }
         },
-        "a4": {
+        "tile_LrFWb8": {
           "type": "tile",
           "settings": {
-            "title": "Everyday",
-            "text": "Commutes, travel, dog walks",
-            "link": "shopify://collections/lite"
+            "title": "Ice Skating",
+            "text": "",
+            "link": ""
           }
         }
       },
@@ -450,9 +450,8 @@
         "a1",
         "a2",
         "a3",
-        "a4"
+        "tile_LrFWb8"
       ],
-      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Shop by activity",
@@ -470,7 +469,7 @@
         "style_heading_case": "upper",
         "style_align": "left",
         "style_radius": 0,
-        "style_width": "contained",
+        "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "pill",
         "style_button_size": "medium",
