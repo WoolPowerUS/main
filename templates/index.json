@@ -187,7 +187,7 @@
         "style_heading_case": "upper",
         "style_align": "left",
         "style_radius": 0,
-        "style_width": "contained",
+        "style_width": "full",
         "style_button_look": "default",
         "style_button_shape": "square",
         "style_button_size": "medium",
