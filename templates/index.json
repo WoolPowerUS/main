@@ -204,8 +204,9 @@
           "settings": {
             "activity": "any",
             "temperature": "any",
-            "title": "200",
-            "text": "Terry loops trap warmth when you stop and breathe when you move.",
+            "title": "200 zip turtleneck",
+            "text": "Terry loops trap warmth when you stop and breathe when you move. Zip it up at every stop.",
+            "image": "shopify://shop_images/zip-turetleneck-200-large-321143.webp",
             "button_label": "Shop 200",
             "button_link": "shopify://collections/base-layer"
           }
@@ -214,9 +215,22 @@
           "type": "recommendation",
           "settings": {
             "activity": "1",
-            "temperature": "any",
+            "temperature": "1",
             "title": "LITE",
             "text": "Our thinnest rib knit moves sweat fast, so you stay dry on the climb.",
+            "image": "shopify://shop_images/tee-lite-large-321198.webp",
+            "button_label": "Shop LITE",
+            "button_link": "shopify://collections/lite"
+          }
+        },
+        "r_move_cold": {
+          "type": "recommendation",
+          "settings": {
+            "activity": "1",
+            "temperature": "2",
+            "title": "LITE zip turtleneck",
+            "text": "LITE keeps you dry when you work hard in the cold. Zip it open on the climb and closed on the way down.",
+            "image": "shopify://shop_images/zip-turtleneck-lite-large-321218.webp",
             "button_label": "Shop LITE",
             "button_link": "shopify://collections/lite"
           }
@@ -226,20 +240,34 @@
           "settings": {
             "activity": "1",
             "temperature": "3",
-            "title": "LITE + 400",
-            "text": "LITE next to skin, with a 400 over it for the stops.",
-            "button_label": "Shop LITE",
-            "button_link": "shopify://collections/lite"
+            "title": "LITE + 400 vest",
+            "text": "LITE next to skin, with a 400 vest over it. Your core stays warm and your arms stay free.",
+            "image": "shopify://shop_images/vest-400-large-325917.webp",
+            "button_label": "Shop the 400 vest",
+            "button_link": "shopify://collections/mid-layer"
           }
         },
-        "r_still": {
+        "r_go_cool": {
           "type": "recommendation",
           "settings": {
-            "activity": "3",
-            "temperature": "any",
-            "title": "200 + 400",
-            "text": "A 200 next to skin with a 400 jacket over it for long, still hours.",
-            "button_label": "Shop the system",
+            "activity": "2",
+            "temperature": "1",
+            "title": "200",
+            "text": "A 200 tee or crewneck. Terry loops trap warmth when you stop and breathe when you move.",
+            "image": "shopify://shop_images/tee-200-large-321128.webp",
+            "button_label": "Shop 200",
+            "button_link": "shopify://collections/base-layer"
+          }
+        },
+        "r_deep": {
+          "type": "recommendation",
+          "settings": {
+            "activity": "2",
+            "temperature": "3",
+            "title": "200 + 400 jacket",
+            "text": "Add a 400 jacket over your 200 when the cold goes deep. Open it when you move, close it when you stop.",
+            "image": "shopify://shop_images/full-zip-jacket-400-large-321232.webp",
+            "button_label": "Shop mid layers",
             "button_link": "shopify://collections/mid-layer"
           }
         },
@@ -248,10 +276,23 @@
           "settings": {
             "activity": "3",
             "temperature": "1",
-            "title": "200",
-            "text": "A 200 base layer is enough when it is cool and you are not moving much.",
+            "title": "200 top + long johns",
+            "text": "A 200 top and 200 long johns are enough when it is cool and you are not moving much.",
+            "image": "shopify://shop_images/long-johns-200-7342-large-325783.webp",
             "button_label": "Shop 200",
             "button_link": "shopify://collections/base-layer"
+          }
+        },
+        "r_still": {
+          "type": "recommendation",
+          "settings": {
+            "activity": "3",
+            "temperature": "2",
+            "title": "200 + 400",
+            "text": "A 200 next to skin, with a 400 jacket and 400 long johns over it for long, still hours.",
+            "image": "shopify://shop_images/long-johns-400-7344-large-325903.webp",
+            "button_label": "Shop the system",
+            "button_link": "shopify://collections/mid-layer"
           }
         },
         "r_still_deep": {
@@ -259,20 +300,10 @@
           "settings": {
             "activity": "3",
             "temperature": "3",
-            "title": "200 + 400 + 800 socks",
-            "text": "Add 800 socks for your feet when you are standing still in deep cold.",
+            "title": "400 + 800 socks",
+            "text": "Go 400 top and bottom, add the 400 jacket, and put 800 socks on your feet. Built for the stand and the ice hole.",
+            "image": "shopify://shop_images/socks-classic-800-large-325687.webp",
             "button_label": "Shop the system",
-            "button_link": "shopify://collections/mid-layer"
-          }
-        },
-        "r_deep": {
-          "type": "recommendation",
-          "settings": {
-            "activity": "2",
-            "temperature": "3",
-            "title": "200 + 400",
-            "text": "Add a 400 mid layer over your 200 when the cold goes deep.",
-            "button_label": "Shop mid layers",
             "button_link": "shopify://collections/mid-layer"
           }
         }
@@ -280,11 +311,13 @@
       "block_order": [
         "r_any",
         "r_move",
+        "r_move_cold",
         "r_move_deep",
-        "r_still",
+        "r_go_cool",
+        "r_deep",
         "r_still_cool",
-        "r_still_deep",
-        "r_deep"
+        "r_still",
+        "r_still_deep"
       ],
       "settings": {
         "eyebrow": "Layer finder",
