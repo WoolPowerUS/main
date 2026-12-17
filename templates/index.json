@@ -324,12 +324,12 @@
       "blocks": {
         "b1": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "thermometer",
             "title": "Regulates temperature",
             "text": "Warm when you are still, breathable when you move."
-          },
-          "disabled": true
+          }
         },
         "b2": {
           "type": "item",
@@ -365,12 +365,12 @@
         },
         "b6": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "mountain",
             "title": "Made in Sweden",
             "text": "Knitted and sewn in Östersund."
-          },
-          "disabled": true
+          }
         }
       },
       "block_order": [
@@ -386,6 +386,7 @@
         "heading": "Merino that works as hard as you do",
         "text": "",
         "columns": 4,
+        "mobile_swipe": false,
         "style": "plain",
         "layout": "stacked",
         "icon_color": "{{ settings.color_palette.color2 }}",
@@ -414,10 +415,10 @@
         "a1": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/480_a1c0b6c586-hunting-large-339738-2000x0.jpg",
             "title": "Hunting",
             "text": "Quiet, warm, odor resistant",
-            "link": "shopify://collections/hunting-kit",
-            "image": "shopify://shop_images/480_a1c0b6c586-hunting-large-339738-2000x0.jpg"
+            "link": "shopify://collections/hunting-kit"
           }
         },
         "a2": {
@@ -451,6 +452,7 @@
         "a3",
         "a4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Shop by activity",
@@ -475,8 +477,7 @@
         "style_button_case": "upper",
         "padding_top": 40,
         "padding_bottom": 64
-      },
-      "disabled": true
+      }
     },
     "reviews": {
       "type": "wp-reviews",
@@ -551,6 +552,7 @@
     "story": {
       "type": "wp-image-with-text",
       "settings": {
+        "image": "shopify://shop_images/Woolpower_Factory_Exterior_-_large__1099095.webp",
         "image_position": "left",
         "card_color": "{{ settings.color_palette.color2 }}",
         "text_color": "{{ settings.color_palette.background }}",
@@ -618,6 +620,7 @@
         "heading": "",
         "text": "",
         "columns": 3,
+        "mobile_swipe": false,
         "style": "cards",
         "layout": "inline",
         "icon_color": "{{ settings.color_palette.color2 }}",
