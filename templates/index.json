@@ -424,6 +424,7 @@
         "a2": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/Randonee_skiing__Ski_touring__-_original__1081222.webp",
             "title": "Skiing & Snowboarding",
             "text": "",
             "link": ""
@@ -432,6 +433,7 @@
         "a3": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/Winter_Running__-_original__1520576.webp",
             "title": "Hiking & Running",
             "text": "",
             "link": "shopify://collections/base-layer"
@@ -440,6 +442,7 @@
         "tile_LrFWb8": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/Ice_Skating_Winter__-_original__1615641_0194d0ec-f79e-40fb-b3c8-33d8d9dd96a6.webp",
             "title": "Ice Skating",
             "text": "",
             "link": ""
@@ -486,9 +489,9 @@
           "settings": {
             "rating": 5,
             "headline": "",
-            "quote": "[Customer review quote about warmth on a long shift]",
-            "author": "[Name]",
-            "detail": "[use case]"
+            "quote": "“I tested Woolpower on a ride of that \nclimbed 5150 vertical feet. Usually \nI’m hot on the way up and freezing \ncold on the way down. I usually have \nto stop three times on the way down \nto warm up. I never thought I would \nsay this in the winter at this location, \nbut I was warm and comfortable on \nthe descent.”",
+            "author": "Tyson Vogel",
+            "detail": "Avid mountain biker, Colorado"
           }
         },
         "q2": {
@@ -496,9 +499,9 @@
           "settings": {
             "rating": 5,
             "headline": "",
-            "quote": "[Customer review quote about durability after years of wear]",
-            "author": "[Name]",
-            "detail": "[use case]"
+            "quote": "“Woolpower products are deceptively \nlightweight given how warm they \nactually are. Their wool socks are the \nONLY wool socks I’ve ever worn that \nhave actually stayed dry.”",
+            "author": "Josh Thill",
+            "detail": "Bow hunter, Minnesota"
           }
         },
         "q3": {
@@ -506,9 +509,9 @@
           "settings": {
             "rating": 5,
             "headline": "",
-            "quote": "[Customer review quote about comfort, no itch]",
-            "author": "[Name]",
-            "detail": "[use case]"
+            "quote": "“The 200 half-zip is my go to top \nfor everything now. Everything from \nmorning runs to evening dog walks it \nkeeps me warm without overheating \nand it’s also lightweight enough \nfor layering. In Colorado it can be \nsnowing one min and 60 degrees the \nnext. The best part is you can take \nthis top from the trail to the brewery \nor dinner just need to throw on some \njeans and your ready to ROCK!”",
+            "author": "Bri Nelson",
+            "detail": "Former professional runner, Colorado"
           }
         }
       },
