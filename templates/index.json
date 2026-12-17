@@ -152,24 +152,24 @@
     "essentials": {
       "type": "wp-product-tabs",
       "blocks": {
-        "tab_w": {
-          "type": "tab",
-          "settings": {
-            "label": "Women",
-            "collection": "women"
-          }
-        },
         "tab_m": {
           "type": "tab",
           "settings": {
             "label": "Men",
             "collection": "men"
           }
+        },
+        "tab_w": {
+          "type": "tab",
+          "settings": {
+            "label": "Women",
+            "collection": "women"
+          }
         }
       },
       "block_order": [
-        "tab_w",
-        "tab_m"
+        "tab_m",
+        "tab_w"
       ],
       "settings": {
         "heading": "Cold-weather essentials",
