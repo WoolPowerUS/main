@@ -79,7 +79,7 @@
                   <a href="{{ product.url }}">
                     <span class="wp-lfe__pimg">
                       {%- if product.featured_image -%}
-                        {{ product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600, 720', sizes: '(min-width: 990px) 20vw, 42vw', alt: '' }}
+                        {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 170px, 42vw', alt: '' }}
                       {%- else -%}
                         {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
                       {%- endif -%}
@@ -175,13 +175,19 @@
   .wp-lfe__head[hidden] { display: none; }
   .wp-lfe__links { gap: 24px; margin-top: 4px; }
   .wp-lfe__links .wp-lfe__restart { margin-left: 0; }
-  /* The products and the signup box share one row; the products stretch to fill it. */
-  .wp-lfe__result:not([hidden]) { column-gap: 32px; row-gap: 14px; }
+  /* The products and the signup box share one row; the signup box stretches to fill it. */
+  .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 700px) minmax(300px, 1fr); column-gap: 32px; row-gap: 14px; }
   .wp-lfe__a { display: contents; }
   .wp-lfe__rec { grid-column: 1 / -1; grid-row: 1; }
-  .wp-lfe__products { grid-column: 1; grid-row: 2; max-width: none; }
+  .wp-lfe__products { grid-column: 1; grid-row: 2; }
   .wp-lfe__links { grid-column: 1 / -1; grid-row: 3; }
-  .wp-lfe__email, .wp-lfe__done { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: center; }
+  .wp-lfe__email, .wp-lfe__done { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: center; padding: 32px; }
+  .wp-lfe__et { max-width: 52ch; }
+}
+@media (min-width: 1200px) {
+  .wp-lfe__erow { flex-direction: row; max-width: 560px; }
+  .wp-lfe__erow input { flex: 1; min-width: 0; }
+  .wp-lfe__send { flex: none; padding: 0 24px; }
 }
 @media (max-width: 989px) {
   .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
