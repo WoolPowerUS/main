@@ -62,7 +62,7 @@
           {%- for block in section.blocks -%}
             <div class="wp-lfe__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}"
               data-col-1="{{ block.settings.collection_men.handle }}" data-col-2="{{ block.settings.collection_women.handle }}" data-col-3="{{ block.settings.collection_both.handle }}"
-              data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url | default: block.settings.button_link }}"
+              data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url }}"
               hidden {{ block.shopify_attributes }}>
               <span class="wp-lfe__lead">{{ section.settings.result_label }}<span class="wp-lfe__for" data-for></span></span>
               <span class="wp-lfe__title">{{ block.settings.title }}</span>
@@ -792,25 +792,6 @@ if (!customElements.get('wp-lfe')) {
           "label": "Text"
         },
         {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image",
-          "info": "Not shown in the quiz."
-        },
-        {
-          "type": "text",
-          "id": "button_label",
-          "label": "Button label",
-          "default": "Shop 200",
-          "info": "No longer shown. The result links to the collection instead."
-        },
-        {
-          "type": "url",
-          "id": "button_link",
-          "label": "Button link",
-          "info": "Only used when Collection for Both is empty."
-        },
-        {
           "type": "header",
           "content": "Products to show"
         },
@@ -845,8 +826,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "any",
             "title": "200 zip turtleneck",
             "text": "Terry loops trap warmth when you stop and breathe when you move. Zip it up at every stop.",
-            "button_label": "Shop 200",
-            "button_link": "shopify://collections/base-layer",
             "collection_men": "men-200",
             "collection_women": "women-200",
             "collection_both": "base-layer"
@@ -859,8 +838,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "1",
             "title": "LITE",
             "text": "Our thinnest rib knit moves sweat fast, so you stay dry on the climb.",
-            "button_label": "Shop LITE",
-            "button_link": "shopify://collections/lite",
             "collection_men": "men-lite",
             "collection_women": "women-lite",
             "collection_both": "lite"
@@ -873,8 +850,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "2",
             "title": "LITE zip turtleneck",
             "text": "LITE keeps you dry when you work hard in the cold. Zip it open on the climb and closed on the way down.",
-            "button_label": "Shop LITE",
-            "button_link": "shopify://collections/lite",
             "collection_men": "men-lite",
             "collection_women": "women-lite",
             "collection_both": "lite"
@@ -887,8 +862,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "3",
             "title": "LITE + 400 vest",
             "text": "LITE next to skin, with a 400 vest over it. Your core stays warm and your arms stay free.",
-            "button_label": "Shop the 400 vest",
-            "button_link": "shopify://collections/mid-layer",
             "collection_men": "men-mid-layer",
             "collection_women": "women-mid-layer",
             "collection_both": "mid-layer"
@@ -901,8 +874,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "1",
             "title": "200",
             "text": "A 200 tee or crewneck. Terry loops trap warmth when you stop and breathe when you move.",
-            "button_label": "Shop 200",
-            "button_link": "shopify://collections/base-layer",
             "collection_men": "men-200",
             "collection_women": "women-200",
             "collection_both": "base-layer"
@@ -915,8 +886,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "3",
             "title": "200 + 400 jacket",
             "text": "Add a 400 jacket over your 200 when the cold goes deep. Open it when you move, close it when you stop.",
-            "button_label": "Shop mid layers",
-            "button_link": "shopify://collections/mid-layer",
             "collection_men": "men-mid-layer",
             "collection_women": "women-mid-layer",
             "collection_both": "mid-layer"
@@ -929,8 +898,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "1",
             "title": "200 top + long johns",
             "text": "A 200 top and 200 long johns are enough when it is cool and you are not moving much.",
-            "button_label": "Shop 200",
-            "button_link": "shopify://collections/base-layer",
             "collection_men": "men-200",
             "collection_women": "women-200",
             "collection_both": "base-layer"
@@ -943,8 +910,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "2",
             "title": "200 + 400",
             "text": "A 200 next to skin, with a 400 jacket and 400 long johns over it for long, still hours.",
-            "button_label": "Shop the system",
-            "button_link": "shopify://collections/mid-layer",
             "collection_men": "men-400",
             "collection_women": "women-400",
             "collection_both": "mid-layer"
@@ -957,8 +922,6 @@ if (!customElements.get('wp-lfe')) {
             "temperature": "3",
             "title": "400 + 800 socks",
             "text": "Go 400 top and bottom, add the 400 jacket, and put 800 socks on your feet. Built for the stand and the ice hole.",
-            "button_label": "Shop the system",
-            "button_link": "shopify://collections/mid-layer",
             "collection_men": "men-400",
             "collection_women": "women-400",
             "collection_both": "ullfrotte"
