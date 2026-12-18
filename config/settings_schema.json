@@ -2166,7 +2166,7 @@
         "type": "checkbox",
         "id": "wp_gotham_enabled",
         "label": "Use Gotham webfonts",
-        "info": "Upload gotham-light.woff2, gotham-book.woff2, gotham-bold.woff2 and gotham-black.woff2 to the theme's Assets folder first. Montserrat stays as the fallback.",
+        "info": "Gotham webfonts load from Content > Files (gotham-light, -book, -medium, -bold, -black .woff2). Montserrat stays as the fallback.",
         "default": false
       }
     ]

@@ -158,7 +158,7 @@
           "type": "question",
           "settings": {
             "question": "What if the size is wrong?",
-            "answer": "<p>Exchanges are free within [X] days.</p>"
+            "answer": "<p>Exchanges are free within 30 days.</p>"
           }
         }
       },
