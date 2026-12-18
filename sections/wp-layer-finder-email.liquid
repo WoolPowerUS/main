@@ -275,7 +275,7 @@ if (!customElements.get('wp-lfe')) {
       "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "Find your weight in two taps"
+      "default": "Find your layer"
     },
     {
       "type": "header",
@@ -313,7 +313,7 @@ if (!customElements.get('wp-lfe')) {
       "type": "text",
       "id": "q1",
       "label": "Question",
-      "default": "1. What will you be doing?"
+      "default": "What will you be doing?"
     },
     {
       "type": "text",
@@ -362,7 +362,7 @@ if (!customElements.get('wp-lfe')) {
       "type": "text",
       "id": "q2",
       "label": "Question",
-      "default": "2. How cold does it get?"
+      "default": "How cold does it get?"
     },
     {
       "type": "text",
@@ -421,13 +421,15 @@ if (!customElements.get('wp-lfe')) {
       "type": "text",
       "id": "klaviyo_public_key",
       "label": "Klaviyo public API key",
-      "info": "The 6-character Site ID from Klaviyo, Settings, API keys."
+      "info": "The 6-character Site ID from Klaviyo, Settings, API keys.",
+      "default": "RWHTMy"
     },
     {
       "type": "text",
       "id": "klaviyo_list_id",
       "label": "Klaviyo list ID",
-      "info": "Signups join this list. The answers are saved on the profile as layer_finder_for, layer_finder_activity, layer_finder_cold and layer_finder_result."
+      "info": "Signups join this list. The answers are saved on the profile as layer_finder_for, layer_finder_activity, layer_finder_cold and layer_finder_result.",
+      "default": "URH7Xz"
     },
     {
       "type": "text",
@@ -796,29 +798,125 @@ if (!customElements.get('wp-lfe')) {
           "settings": {
             "activity": "any",
             "temperature": "any",
-            "title": "200",
-            "text": "Terry loops trap warmth when you stop and breathe when you move.",
-            "button_label": "Shop 200"
+            "title": "200 zip turtleneck",
+            "text": "Terry loops trap warmth when you stop and breathe when you move. Zip it up at every stop.",
+            "button_label": "Shop 200",
+            "button_link": "shopify://collections/base-layer",
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         {
           "type": "recommendation",
           "settings": {
             "activity": "1",
-            "temperature": "any",
+            "temperature": "1",
             "title": "LITE",
             "text": "Our thinnest rib knit moves sweat fast, so you stay dry on the climb.",
-            "button_label": "Shop LITE"
+            "button_label": "Shop LITE",
+            "button_link": "shopify://collections/lite",
+            "collection_men": "men-lite",
+            "collection_women": "women-lite",
+            "collection_both": "lite"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "1",
+            "temperature": "2",
+            "title": "LITE zip turtleneck",
+            "text": "LITE keeps you dry when you work hard in the cold. Zip it open on the climb and closed on the way down.",
+            "button_label": "Shop LITE",
+            "button_link": "shopify://collections/lite",
+            "collection_men": "men-lite",
+            "collection_women": "women-lite",
+            "collection_both": "lite"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "1",
+            "temperature": "3",
+            "title": "LITE + 400 vest",
+            "text": "LITE next to skin, with a 400 vest over it. Your core stays warm and your arms stay free.",
+            "button_label": "Shop the 400 vest",
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-mid-layer",
+            "collection_women": "women-mid-layer",
+            "collection_both": "mid-layer"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "2",
+            "temperature": "1",
+            "title": "200",
+            "text": "A 200 tee or crewneck. Terry loops trap warmth when you stop and breathe when you move.",
+            "button_label": "Shop 200",
+            "button_link": "shopify://collections/base-layer",
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "2",
+            "temperature": "3",
+            "title": "200 + 400 jacket",
+            "text": "Add a 400 jacket over your 200 when the cold goes deep. Open it when you move, close it when you stop.",
+            "button_label": "Shop mid layers",
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-mid-layer",
+            "collection_women": "women-mid-layer",
+            "collection_both": "mid-layer"
           }
         },
         {
           "type": "recommendation",
           "settings": {
             "activity": "3",
-            "temperature": "any",
+            "temperature": "1",
+            "title": "200 top + long johns",
+            "text": "A 200 top and 200 long johns are enough when it is cool and you are not moving much.",
+            "button_label": "Shop 200",
+            "button_link": "shopify://collections/base-layer",
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "3",
+            "temperature": "2",
             "title": "200 + 400",
-            "text": "A 200 next to skin with a 400 jacket over it for long, still hours.",
-            "button_label": "Shop the system"
+            "text": "A 200 next to skin, with a 400 jacket and 400 long johns over it for long, still hours.",
+            "button_label": "Shop the system",
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-400",
+            "collection_women": "women-400",
+            "collection_both": "mid-layer"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "3",
+            "temperature": "3",
+            "title": "400 + 800 socks",
+            "text": "Go 400 top and bottom, add the 400 jacket, and put 800 socks on your feet. Built for the stand and the ice hole.",
+            "button_label": "Shop the system",
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-400",
+            "collection_women": "women-400",
+            "collection_both": "ullfrotte"
           }
         }
       ]
