@@ -371,7 +371,7 @@
       ],
       "name": "t:names.footer",
       "settings": {
-        "section_width": "full-width",
+        "section_width": "page-width",
         "gap": 13,
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 64,
