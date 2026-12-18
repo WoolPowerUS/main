@@ -84,8 +84,6 @@
             -%}
             <div class="wp-lfe__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}"
               data-col-1="{{ k1 }}" data-col-2="{{ k2 }}" data-col-3="{{ k3 }}"
-              data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url }}"
-              data-name-1="{{ block.settings.collection_men.title | escape }}" data-name-2="{{ block.settings.collection_women.title | escape }}" data-name-3="{{ block.settings.collection_both.title | escape }}"
               hidden {{ block.shopify_attributes }}>
               <span class="wp-lfe__lead">{{ section.settings.result_label }}<span class="wp-lfe__for" data-for></span></span>
               <span class="wp-lfe__title">{{ block.settings.title }}</span>
@@ -119,7 +117,6 @@
             {%- endfor -%}
           {%- endfor -%}
           <div class="wp-lfe__links">
-            <a class="wp-lfe__all" data-all href="#">Shop the collection</a>
             <button type="button" class="wp-lfe__restart" data-restart>Start over</button>
           </div>
         </div>
@@ -167,7 +164,7 @@
 .wp-lfe__opt { min-height: 56px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.45); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; cursor: pointer; transition: background-color .15s, color .15s; }
 .wp-lfe__opt[aria-pressed="true"] { background: #F0F4F6; border-color: #F0F4F6; color: var(--wp-ink); }
 @media (hover: hover) { .wp-lfe__opt:hover { background: #F0F4F6; border-color: #F0F4F6; color: var(--wp-ink); } }
-.wp-lfe__card :is(.wp-lfe__opt, .wp-lfe__back, .wp-lfe__restart, .wp-lfe__all, .wp-lfe__send, .wp-lfe__product a, input):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.wp-lfe__card :is(.wp-lfe__opt, .wp-lfe__back, .wp-lfe__restart, .wp-lfe__send, .wp-lfe__product a, input):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 .wp-lfe__result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 32px; align-items: start; }
 .wp-lfe__a { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .wp-lfe__rec { display: flex; flex-direction: column; gap: 6px; }
@@ -184,7 +181,6 @@
 .wp-lfe__product a:hover .wp-lfe__pname { text-decoration: underline; text-underline-offset: 3px; }
 .wp-lfe__price { font-size: 13px; color: #D6DBD7; }
 .wp-lfe__links { display: flex; align-items: center; gap: 20px; }
-.wp-lfe__all { color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-underline-offset: 4px; }
 .wp-lfe__email, .wp-lfe__done { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: rgba(0, 0, 0, 0.18); }
 .wp-lfe__done[hidden], .wp-lfe__email[hidden] { display: none; }
 .wp-lfe__eh { font-size: 17px; font-weight: 800; line-height: 1.2; text-transform: uppercase; color: #FFFFFF; }
@@ -292,11 +288,7 @@ if (!customElements.get('wp-lfe')) {
       this.querySelectorAll('.wp-lfe__rec').forEach((r) => { r.hidden = r !== rec; });
       const g = this.state.who || '3';
       const handle = rec.getAttribute('data-col-' + g) || rec.getAttribute('data-col-3');
-      const url = rec.getAttribute('data-url-' + g) || rec.getAttribute('data-url-3') || '#';
-      const name = (rec.getAttribute('data-url-' + g) ? rec.getAttribute('data-name-' + g) : rec.getAttribute('data-name-3')) || '';
       this.querySelectorAll('[data-col]').forEach((ul) => { ul.hidden = ul.dataset.col !== handle; });
-      const all = this.querySelector('[data-all]');
-      if (all) { all.href = url; all.hidden = url === '#'; all.textContent = name ? `Shop all ${name}` : 'Shop the collection'; }
       rec.querySelectorAll('[data-for]').forEach((el) => { el.textContent = [this.label('who'), this.label('act'), this.label('temp')].filter(Boolean).join(', '); });
     }
     async submit(e) {
@@ -844,7 +836,8 @@ if (!customElements.get('wp-lfe')) {
         },
         {
           "type": "header",
-          "content": "Shop the collection link"
+          "content": "Fallback collections",
+          "info": "Used only when no products are picked above: the quiz then shows the first four from the collection."
         },
         {
           "type": "collection",
