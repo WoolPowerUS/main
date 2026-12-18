@@ -345,8 +345,8 @@
         "style_radius": 0,
         "style_width": "full",
         "style_button_look": "default",
-        "style_button_shape": "square",
-        "style_button_size": "large",
+        "style_button_shape": "rounded",
+        "style_button_size": "small",
         "style_button_case": "upper",
         "padding_top": 0,
         "padding_bottom": 64
