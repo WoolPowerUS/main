@@ -1,76 +1,94 @@
 <div class="wp wp-finder wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
   <div class="wp__inner wp__inner--wide">
     <wp-finder id="layer-finder" class="wp-finder__card" data-act="{{ section.settings.default_activity }}" data-temp="{{ section.settings.default_temp }}">
-      <div class="wp-finder__q">
-        <div>
-          {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow" style="color: var(--wp-forest)">{{ section.settings.eyebrow }}</span>{%- endif -%}
-          {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-h2--lg" style="margin-top: 8px">{{ section.settings.heading }}</h2>{%- endif -%}
-        </div>
-        <fieldset class="wp-finder__group">
-          <legend>{{ section.settings.q1 }}</legend>
-          <div class="wp-finder__opts">
-            {%- for i in (1..3) -%}
-              {%- capture key -%}activity_{{ i }}{%- endcapture -%}
-              {%- if section.settings[key] != blank -%}
-                <button type="button" class="wp-pill" data-q="act" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-        </fieldset>
-        <fieldset class="wp-finder__group">
-          <legend>{{ section.settings.q2 }}</legend>
-          <div class="wp-finder__opts">
-            {%- for i in (1..3) -%}
-              {%- capture key -%}temp_{{ i }}{%- endcapture -%}
-              {%- if section.settings[key] != blank -%}
-                <button type="button" class="wp-pill" data-q="temp" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-        </fieldset>
-      </div>
-      <div class="wp-finder__a" aria-live="polite">
+      <div class="wp-finder__media">
         {%- for block in section.blocks -%}
-          <div class="wp-finder__rec" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
-            <span class="wp-media wp-finder__img">
-              {%- if block.settings.image != blank -%}
-                {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 400', sizes: '160px', alt: '' }}
-              {%- else -%}
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-              {%- endif -%}
-            </span>
-            <div class="wp-finder__body">
-              <span class="wp-eyebrow" style="color: var(--wp-yellow)">{{ section.settings.result_label }}</span>
+          <span class="wp-finder__img" data-rec="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 990px) 560px, (min-width: 750px) 42vw, 100vw', alt: block.settings.title }}
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      </div>
+      <div class="wp-finder__panel">
+        <div class="wp-finder__a" aria-live="polite">
+          {%- for block in section.blocks -%}
+            <div class="wp-finder__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+              <span class="wp-finder__lead">{{ section.settings.result_label }}<span class="wp-finder__for" data-for></span></span>
               <span class="wp-finder__title">{{ block.settings.title }}</span>
               {%- if block.settings.text != blank -%}<span class="wp-finder__text">{{ block.settings.text }}</span>{%- endif -%}
-              {%- if block.settings.button_label != blank -%}<a class="wp-btn wp-btn--primary" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>{%- endif -%}
+              {%- if block.settings.button_label != blank -%}<a class="wp-btn wp-btn--light wp-finder__cta" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>{%- endif -%}
             </div>
-          </div>
-        {%- endfor -%}
+          {%- endfor -%}
+        </div>
+        <div class="wp-finder__q">
+          {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow wp-finder__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-finder__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+          <fieldset class="wp-finder__group">
+            <legend>{{ section.settings.q1 }}</legend>
+            <div class="wp-finder__opts">
+              {%- for i in (1..3) -%}
+                {%- capture key -%}activity_{{ i }}{%- endcapture -%}
+                {%- if section.settings[key] != blank -%}
+                  <button type="button" class="wp-finder__opt" data-q="act" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+          <fieldset class="wp-finder__group">
+            <legend>{{ section.settings.q2 }}</legend>
+            <div class="wp-finder__opts">
+              {%- for i in (1..3) -%}
+                {%- capture key -%}temp_{{ i }}{%- endcapture -%}
+                {%- if section.settings[key] != blank -%}
+                  <button type="button" class="wp-finder__opt" data-q="temp" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        </div>
       </div>
     </wp-finder>
   </div>
 </div>
 
 {% stylesheet %}
-.wp-finder__card { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: var(--wp-radius); background: var(--wp-card); scroll-margin-top: 100px; }
-.wp-finder__q { flex: 1 1 520px; padding: 56px; display: flex; flex-direction: column; gap: 28px; }
-.wp-finder__group { border: 0; margin: 0; padding: 0; }
-.wp-finder__group legend { padding: 0; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--wp-ink); }
-.wp-finder__opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.wp-finder__a { flex: 1 1 420px; display: flex; align-items: center; padding: 56px; background: var(--wp-forest); color: #F0F4F6; }
-.wp-finder__rec { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; width: 100%; }
+/* "Shop window" layout: the answer's photo fills the left, the answer leads the panel, the two questions sit under it. */
+.wp-finder__card { --wp-finder-bg: var(--wp-card-user, var(--wp-forest)); display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); overflow: hidden; border-radius: var(--wp-radius); background: var(--wp-finder-bg); color: #E4E8E5; scroll-margin-top: 100px; }
+.wp-finder__media { position: relative; min-height: 560px; background: #FFFFFF; }
+.wp-finder__img { position: absolute; inset: 0; display: block; }
+.wp-finder__img[hidden] { display: none; }
+.wp-finder__img img, .wp-finder__img .placeholder-svg { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.wp-finder__img .placeholder-svg { background: #DDE3E6; fill: #9AA5AA; }
+.wp-finder__panel { display: flex; flex-direction: column; gap: 40px; padding: clamp(40px, 5vw, 72px); }
+.wp-finder__rec { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .wp-finder__rec[hidden] { display: none; }
-.wp-finder__img { flex: none; width: 160px; aspect-ratio: 4 / 5; border-radius: 10px; }
-.wp-finder__body { flex: 1 1 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.wp-finder__title { font-size: 30px; font-weight: 800; line-height: 1.1; color: #FFFFFF; text-transform: uppercase; }
-.wp-finder__text { font-size: 15px; }
-.wp-finder__body .wp-btn { margin-top: 8px; }
+.wp-finder__lead { font-size: 14px; font-weight: 600; color: #D6DBD7; }
+.wp-finder__for:not(:empty)::before { content: " · "; }
+.wp-finder__title { font-family: var(--font-heading--family, inherit); font-size: calc(clamp(32px, 3.6vw, 48px) * var(--wp-hs, 1)); font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
+.wp-finder__text { max-width: 52ch; font-size: 17px; line-height: 1.6; color: var(--wp-text-user, #E4E8E5); }
+.wp-finder__cta { margin-top: 4px; }
+.wp-finder__card .wp-finder__cta:focus-visible, .wp-finder__opt:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.wp-finder__q { margin-top: auto; display: flex; flex-direction: column; gap: 20px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.wp-finder__q .wp-finder__eyebrow { color: #D6DBD7; }
+.wp-finder__q .wp-finder__heading { margin-top: -12px; font-size: calc(clamp(18px, 1.6vw, 22px) * var(--wp-hs, 1)); color: var(--wp-heading-user, #FFFFFF); }
+.wp-finder__group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp-finder__group legend { padding: 0; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #D6DBD7; }
+.wp-finder__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: rgba(0, 0, 0, 0.18); }
+.wp-finder__opt { min-height: 48px; padding: 8px; border: 0; background: transparent; color: #D6DBD7; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; cursor: pointer; transition: background-color .15s, color .15s; }
+.wp-finder__opt:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+.wp-finder__opt[aria-pressed="true"] { background: #F0F4F6; color: var(--wp-ink); }
 @media (max-width: 749px) {
-  .wp-finder__q, .wp-finder__a { padding: 28px 20px; }
-  .wp-finder__img { width: 112px; }
-  .wp-finder__title { font-size: 24px; }
+  .wp-finder__card { grid-template-columns: minmax(0, 1fr); }
+  .wp-finder__media { min-height: 0; height: min(115vw, 460px); }
+  .wp-finder__panel { gap: 28px; padding: 28px 20px 24px; }
+  .wp-finder__text { font-size: 16px; }
+  .wp-finder__q { padding-top: 24px; }
+  .wp-finder__opt { min-height: 52px; padding: 6px 4px; font-size: 11.5px; letter-spacing: 0.04em; }
 }
+@media (prefers-reduced-motion: reduce) { .wp-finder__opt { transition: none; } }
 {% endstylesheet %}
 
 {% javascript %}
@@ -85,8 +103,11 @@ if (!customElements.get('wp-finder')) {
     }
     update() {
       const { act, temp } = this.state;
+      const labels = [];
       this.querySelectorAll('[data-q]').forEach((btn) => {
-        btn.setAttribute('aria-pressed', this.state[btn.dataset.q] === btn.dataset.v ? 'true' : 'false');
+        const on = this.state[btn.dataset.q] === btn.dataset.v;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) labels.push(btn.textContent.trim());
       });
       const recs = Array.from(this.querySelectorAll('.wp-finder__rec'));
       const score = (r) => {
@@ -97,7 +118,10 @@ if (!customElements.get('wp-finder')) {
       let best = null, bestScore = -1;
       recs.forEach((r) => { const s = score(r); if (s > bestScore) { best = r; bestScore = s; } });
       if (!best) best = recs[0];
-      recs.forEach((r) => { r.hidden = r !== best; });
+      if (!best) return;
+      const id = best.dataset.rec;
+      this.querySelectorAll('[data-rec]').forEach((el) => { el.hidden = el.dataset.rec !== id; });
+      best.querySelectorAll('[data-for]').forEach((el) => { el.textContent = labels.join(', '); });
     }
   });
 }
