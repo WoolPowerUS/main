@@ -1,0 +1,14 @@
+{%- comment -%} One product card in the Layer finder email result. Takes product. {%- endcomment -%}
+<li class="wp-lfe__product">
+  <a href="{{ product.url }}">
+    <span class="wp-lfe__pimg">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 170px, 42vw', alt: '' }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </span>
+    <span class="wp-lfe__pname">{{ product.title }}</span>
+    <span class="wp-lfe__price">{{ product.price | money }}</span>
+  </a>
+</li>
