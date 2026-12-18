@@ -28,7 +28,7 @@
           {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-lfe__heading">{{ section.settings.heading }}</h2>{%- endif -%}
         </div>
       {%- endif -%}
-      <div class="wp-lfe__head">
+      <div class="wp-lfe__head" data-head>
         <div class="wp-lfe__where">
           <span class="wp-lfe__count" data-count>1 / 3</span>
         </div>
@@ -170,6 +170,25 @@
 .wp-lfe__send[disabled] { opacity: .6; cursor: wait; }
 .wp-lfe__msg:empty { display: none; }
 .wp-lfe__msg { font-size: 13px; color: #FFD9D2; }
+/* Desktop result: no progress row, signup box beside the products, both links together. */
+@media (min-width: 990px) {
+  .wp-lfe__head[hidden] { display: none; }
+  .wp-lfe__links { gap: 24px; margin-top: 4px; }
+  .wp-lfe__links .wp-lfe__restart { margin-left: 0; }
+  /* The products and the signup box share one row; the signup box stretches to fill it. */
+  .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 700px) minmax(300px, 1fr); column-gap: 32px; row-gap: 14px; }
+  .wp-lfe__a { display: contents; }
+  .wp-lfe__rec { grid-column: 1; grid-row: 1; }
+  .wp-lfe__products { grid-column: 1; grid-row: 2; }
+  .wp-lfe__links { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; margin-top: 0; }
+  .wp-lfe__email, .wp-lfe__done { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: center; padding: 32px; }
+  .wp-lfe__et { max-width: 52ch; }
+}
+@media (min-width: 1200px) {
+  .wp-lfe__erow { flex-direction: row; max-width: 560px; }
+  .wp-lfe__erow input { flex: 1; min-width: 0; }
+  .wp-lfe__send { flex: none; padding: 0 24px; }
+}
 @media (max-width: 989px) {
   .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
@@ -228,6 +247,8 @@ if (!customElements.get('wp-lfe')) {
       this.querySelectorAll('[data-bar]').forEach((el) => el.classList.toggle('is-on', Number(el.dataset.bar) <= this.step));
       const count = this.querySelector('[data-count]');
       if (count) count.textContent = this.step < 4 ? `${this.step} / 3` : '';
+      const head = this.querySelector('[data-head]');
+      if (head) head.hidden = this.step === 4;
       const back = this.querySelector('[data-back]');
       if (back) back.hidden = this.step === 1 || this.step === 4;
       this.querySelectorAll('[data-q]').forEach((btn) => btn.setAttribute('aria-pressed', this.state[btn.dataset.q] === btn.dataset.v ? 'true' : 'false'));
