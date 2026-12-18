@@ -505,8 +505,8 @@
       ],
       "name": "WP Layer finder email",
       "settings": {
-        "eyebrow": "",
-        "heading": "<strong>Layer Finder Quiz</strong>",
+        "eyebrow": "Layer Finder Quiz",
+        "heading": "<strong>FIND YOUR LAYER</strong>",
         "q0": "Who are you shopping for?",
         "who_1": "Men",
         "who_2": "Women",
