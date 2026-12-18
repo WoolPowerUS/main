@@ -12,7 +12,15 @@
             else
               assign c = block.settings.collection_both
           endcase
-          if c != blank
+          case g
+            when 1
+              assign picks = block.settings.products_men
+            when 2
+              assign picks = block.settings.products_women
+            else
+              assign picks = block.settings.products_both
+          endcase
+          if c != blank and picks == blank
             assign key = '|' | append: c.handle | append: '|'
             unless handles contains key
               assign handles = handles | append: key
@@ -60,8 +68,22 @@
       <div class="wp-lfe__step wp-lfe__result" data-step="4" hidden>
         <div class="wp-lfe__a" aria-live="polite">
           {%- for block in section.blocks -%}
+            {%- liquid
+              assign k1 = block.settings.collection_men.handle
+              assign k2 = block.settings.collection_women.handle
+              assign k3 = block.settings.collection_both.handle
+              if block.settings.products_men != blank
+                assign k1 = 'p-' | append: block.id | append: '-1'
+              endif
+              if block.settings.products_women != blank
+                assign k2 = 'p-' | append: block.id | append: '-2'
+              endif
+              if block.settings.products_both != blank
+                assign k3 = 'p-' | append: block.id | append: '-3'
+              endif
+            -%}
             <div class="wp-lfe__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}"
-              data-col-1="{{ block.settings.collection_men.handle }}" data-col-2="{{ block.settings.collection_women.handle }}" data-col-3="{{ block.settings.collection_both.handle }}"
+              data-col-1="{{ k1 }}" data-col-2="{{ k2 }}" data-col-3="{{ k3 }}"
               data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url }}"
               hidden {{ block.shopify_attributes }}>
               <span class="wp-lfe__lead">{{ section.settings.result_label }}<span class="wp-lfe__for" data-for></span></span>
@@ -75,21 +97,25 @@
             {%- assign col = collections[h] -%}
             <ul class="wp-lfe__products" data-col="{{ h }}" role="list" hidden>
               {%- for product in col.products limit: 4 -%}
-                <li class="wp-lfe__product">
-                  <a href="{{ product.url }}">
-                    <span class="wp-lfe__pimg">
-                      {%- if product.featured_image -%}
-                        {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 170px, 42vw', alt: '' }}
-                      {%- else -%}
-                        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-                      {%- endif -%}
-                    </span>
-                    <span class="wp-lfe__pname">{{ product.title }}</span>
-                    <span class="wp-lfe__price">{{ product.price | money }}</span>
-                  </a>
-                </li>
+                {%- render 'wp-lfe-product', product: product -%}
               {%- endfor -%}
             </ul>
+          {%- endfor -%}
+          {%- for block in section.blocks -%}
+            {%- for g in (1..3) -%}
+              {%- case g -%}
+                {%- when 1 -%}{%- assign picks = block.settings.products_men -%}
+                {%- when 2 -%}{%- assign picks = block.settings.products_women -%}
+                {%- else -%}{%- assign picks = block.settings.products_both -%}
+              {%- endcase -%}
+              {%- if picks != blank -%}
+                <ul class="wp-lfe__products" data-col="p-{{ block.id }}-{{ g }}" role="list" hidden>
+                  {%- for product in picks limit: 4 -%}
+                    {%- render 'wp-lfe-product', product: product -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endfor -%}
           {%- endfor -%}
           <div class="wp-lfe__links">
             <a class="wp-lfe__all" data-all href="#">Shop the collection</a>
@@ -793,7 +819,30 @@ if (!customElements.get('wp-lfe')) {
         },
         {
           "type": "header",
-          "content": "Products to show"
+          "content": "Products to show",
+          "info": "Pick up to four products for each answer to question 1. Where none are picked, the first four from the collection below are shown."
+        },
+        {
+          "type": "product_list",
+          "id": "products_men",
+          "label": "Products for Men",
+          "limit": 4
+        },
+        {
+          "type": "product_list",
+          "id": "products_women",
+          "label": "Products for Women",
+          "limit": 4
+        },
+        {
+          "type": "product_list",
+          "id": "products_both",
+          "label": "Products for Both",
+          "limit": 4
+        },
+        {
+          "type": "header",
+          "content": "Shop the collection link"
         },
         {
           "type": "collection",
