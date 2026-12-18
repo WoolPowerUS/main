@@ -79,7 +79,7 @@
                   <a href="{{ product.url }}">
                     <span class="wp-lfe__pimg">
                       {%- if product.featured_image -%}
-                        {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 170px, 42vw', alt: '' }}
+                        {{ product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600, 720', sizes: '(min-width: 990px) 20vw, 42vw', alt: '' }}
                       {%- else -%}
                         {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
                       {%- endif -%}
@@ -141,7 +141,7 @@
 .wp-lfe__opt[aria-pressed="true"] { background: #F0F4F6; border-color: #F0F4F6; color: var(--wp-ink); }
 @media (hover: hover) { .wp-lfe__opt:hover { background: #F0F4F6; border-color: #F0F4F6; color: var(--wp-ink); } }
 .wp-lfe__card :is(.wp-lfe__opt, .wp-lfe__back, .wp-lfe__restart, .wp-lfe__all, .wp-lfe__send, .wp-lfe__product a, input):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-.wp-lfe__result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 700px) minmax(260px, 340px); gap: 40px; align-items: start; justify-content: start; }
+.wp-lfe__result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 32px; align-items: start; }
 .wp-lfe__a { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .wp-lfe__rec { display: flex; flex-direction: column; gap: 6px; }
 .wp-lfe__rec[hidden], .wp-lfe__products[hidden] { display: none; }
@@ -175,6 +175,13 @@
   .wp-lfe__head[hidden] { display: none; }
   .wp-lfe__links { gap: 24px; margin-top: 4px; }
   .wp-lfe__links .wp-lfe__restart { margin-left: 0; }
+  /* The products and the signup box share one row; the products stretch to fill it. */
+  .wp-lfe__result:not([hidden]) { column-gap: 32px; row-gap: 14px; }
+  .wp-lfe__a { display: contents; }
+  .wp-lfe__rec { grid-column: 1 / -1; grid-row: 1; }
+  .wp-lfe__products { grid-column: 1; grid-row: 2; max-width: none; }
+  .wp-lfe__links { grid-column: 1 / -1; grid-row: 3; }
+  .wp-lfe__email, .wp-lfe__done { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: center; }
 }
 @media (max-width: 989px) {
   .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
