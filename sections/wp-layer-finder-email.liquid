@@ -733,50 +733,52 @@ if (!customElements.get('wp-lfe')) {
         {
           "type": "select",
           "id": "activity",
-          "label": "Show for question 1 answer",
+          "label": "Question 2 answer (activity)",
           "options": [
             {
               "value": "any",
-              "label": "Any"
+              "label": "Any answer"
             },
             {
               "value": "1",
-              "label": "Option 1"
+              "label": "Answer 1: Moving hard"
             },
             {
               "value": "2",
-              "label": "Option 2"
+              "label": "Answer 2: Stop and go"
             },
             {
               "value": "3",
-              "label": "Option 3"
+              "label": "Answer 3: Standing still"
             }
           ],
-          "default": "any"
+          "default": "any",
+          "info": "Answer names match the defaults. If you rename the answers in the section settings, go by their order."
         },
         {
           "type": "select",
           "id": "temperature",
-          "label": "Show for question 2 answer",
+          "label": "Question 3 answer (cold)",
           "options": [
             {
               "value": "any",
-              "label": "Any"
+              "label": "Any answer"
             },
             {
               "value": "1",
-              "label": "Option 1"
+              "label": "Answer 1: Cool"
             },
             {
               "value": "2",
-              "label": "Option 2"
+              "label": "Answer 2: Cold"
             },
             {
               "value": "3",
-              "label": "Option 3"
+              "label": "Answer 3: Deep cold"
             }
           ],
-          "default": "any"
+          "default": "any",
+          "info": "Answer names match the defaults. If you rename the answers in the section settings, go by their order."
         },
         {
           "type": "text",
@@ -792,7 +794,8 @@ if (!customElements.get('wp-lfe')) {
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "Image",
+          "info": "Not shown in the quiz."
         },
         {
           "type": "text",
@@ -804,7 +807,8 @@ if (!customElements.get('wp-lfe')) {
         {
           "type": "url",
           "id": "button_link",
-          "label": "Button link"
+          "label": "Button link",
+          "info": "Only used when Collection for Both is empty."
         },
         {
           "type": "header",
