@@ -1,0 +1,38 @@
+{% comment %}
+  Section contract.
+  Product details for the layer quiz popup. The quiz fetches this section from a product's
+  URL with ?section_id=wp-quiz-details and copies each [data-d] part into its popup, so it
+  is never added to a template. Labels live in the WP Layer quiz section settings.
+{% endcomment %}
+{%- if product -%}
+  <div data-d-root>
+    <div data-d="gallery">
+      {%- for media in product.media limit: 8 -%}
+        {%- if media.media_type == 'image' or media.preview_image -%}
+          {%- assign pic = media.preview_image | default: media -%}
+          {{ pic | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 500px, 100vw', alt: pic.alt | default: product.title, class: 'wp-qd__pic' }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- assign mf = product.metafields.custom -%}
+    <span data-d="tagline">{{ mf.card_tagline.value | escape }}</span>
+    <ul data-d="benefits">
+      {%- if mf.benefit_1 != blank -%}<li>{{ mf.benefit_1.value | escape }}</li>{%- endif -%}
+      {%- if mf.benefit_2 != blank -%}<li>{{ mf.benefit_2.value | escape }}</li>{%- endif -%}
+      {%- if mf.benefit_3 != blank -%}<li>{{ mf.benefit_3.value | escape }}</li>{%- endif -%}
+    </ul>
+    <span data-d="fabric">{{ mf.fabric.value | default: mf.material.value | escape }}</span>
+    <span data-d="weight">{{ mf.fabric_weight.value | escape }}</span>
+    <span data-d="composition">{{ mf.composition.value | escape }}</span>
+    <span data-d="activity">{%- if mf.activity_level != blank -%}{{ mf.activity_level.value | join: ', ' | escape }}{%- endif -%}</span>
+    <div data-d="about">{{ product.description }}</div>
+    <div data-d="fit">{%- if mf.fit != blank -%}{{ mf.fit | metafield_tag }}{%- endif -%}</div>
+    <div data-d="care">{%- if mf.care != blank -%}{{ mf.care | metafield_tag }}{%- endif -%}</div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "WP Quiz details"
+}
+{% endschema %}
