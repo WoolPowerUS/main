@@ -85,6 +85,7 @@
             <div class="wp-lfe__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}"
               data-col-1="{{ k1 }}" data-col-2="{{ k2 }}" data-col-3="{{ k3 }}"
               data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url }}"
+              data-name-1="{{ block.settings.collection_men.title | escape }}" data-name-2="{{ block.settings.collection_women.title | escape }}" data-name-3="{{ block.settings.collection_both.title | escape }}"
               hidden {{ block.shopify_attributes }}>
               <span class="wp-lfe__lead">{{ section.settings.result_label }}<span class="wp-lfe__for" data-for></span></span>
               <span class="wp-lfe__title">{{ block.settings.title }}</span>
@@ -292,9 +293,10 @@ if (!customElements.get('wp-lfe')) {
       const g = this.state.who || '3';
       const handle = rec.getAttribute('data-col-' + g) || rec.getAttribute('data-col-3');
       const url = rec.getAttribute('data-url-' + g) || rec.getAttribute('data-url-3') || '#';
+      const name = (rec.getAttribute('data-url-' + g) ? rec.getAttribute('data-name-' + g) : rec.getAttribute('data-name-3')) || '';
       this.querySelectorAll('[data-col]').forEach((ul) => { ul.hidden = ul.dataset.col !== handle; });
       const all = this.querySelector('[data-all]');
-      if (all) { all.href = url; all.hidden = url === '#'; }
+      if (all) { all.href = url; all.hidden = url === '#'; all.textContent = name ? `Shop all ${name}` : 'Shop the collection'; }
       rec.querySelectorAll('[data-for]').forEach((el) => { el.textContent = [this.label('who'), this.label('act'), this.label('temp')].filter(Boolean).join(', '); });
     }
     async submit(e) {
