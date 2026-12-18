@@ -166,7 +166,7 @@ legend.wp-card__quick-label { margin-bottom: 8px; }
 .wp--size-small { --wp-hs: 0.82; }
 .wp--size-large { --wp-hs: 1.25; }
 .wp--size-xlarge { --wp-hs: 1.5; }
-.wp--case-normal :is(.wp-h2, .wp-hero__heading, .wp-finder__title, .wp-itiles__title) { text-transform: none; }
+.wp--case-normal :is(.wp-h2, .wp-hero__heading, .wp-finder__title, .wp-lfe__title, .wp-itiles__title) { text-transform: none; }
 .wp--align-center .wp-head { flex-direction: column; align-items: center; text-align: center; }
 .wp--align-center .wp-icons__head { margin-inline: auto; text-align: center; }
 .wp--width-full .wp__inner { max-width: none; }
