@@ -183,12 +183,12 @@ body .wp-iwt__body .wp-rte { font-size: 16px; line-height: 1.75; }
 body .wp-iwt__body .wp-btn { margin-top: 16px; }
 
 /* ---------- Layer finder ---------- */
-body .wp-finder__card { border-radius: 0; }
-body .wp-finder__q { padding: clamp(32px, 5vw, 80px); gap: 36px; }
-body .wp-finder__group legend { font-size: var(--wp-fs-label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px; }
-body .wp-finder__a { padding: clamp(32px, 5vw, 80px); background: var(--wp-surface-dark); }
-body .wp-finder__img { border-radius: 0; }
-body .wp-finder__title { font-weight: 600; letter-spacing: 0.06em; }
+body .wp-finder__card, body .wp-lfe__card { border-radius: 0; }
+body .wp-finder__q, body .wp-lfe__q { padding: clamp(32px, 5vw, 80px); gap: 36px; }
+body .wp-finder__group legend, body .wp-lfe__group legend { font-size: var(--wp-fs-label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px; }
+body .wp-finder__a, body .wp-lfe__a { padding: clamp(32px, 5vw, 80px); background: var(--wp-surface-dark); }
+body .wp-finder__img, body .wp-lfe__img { border-radius: 0; }
+body .wp-finder__title, body .wp-lfe__title { font-weight: 600; letter-spacing: 0.06em; }
 
 /* ---------- FAQ ---------- */
 body .wp-faq summary, body .wp-faq__q { font-weight: 500; letter-spacing: 0.01em; }
@@ -322,7 +322,7 @@ body .wp-size-chart__icon { width: 16px; height: 16px; }
 /* ---------- Paragraph size ----------
    Body copy across the wp-* sections follows the theme's Paragraph size setting
    (Theme settings > Typography), so one setting sizes all paragraph text. */
-body :is(.wp p, .wp-rte, .wp-rte p, .wp-rte li, .wp-hero__text, .wp-icons__text, .wp-finder__text, .wp-colhead__text, .wp-faq__intro, .wp-itiles__text, .wp-layers__text, .wp-pdp__bullets, .wp-pdp__acc-body, .wp-pdp__fit, .wp-quotes__item blockquote, .wp-quotes__row blockquote, .wp-size-chart__intro, .wp-size-chart__note, .wp-size-chart__contact, .wp-size-chart__how, .wp-quiz__intro, .wp-quiz__text) {
+body :is(.wp p, .wp-rte, .wp-rte p, .wp-rte li, .wp-hero__text, .wp-icons__text, .wp-finder__text, .wp-lfe__text, .wp-colhead__text, .wp-faq__intro, .wp-itiles__text, .wp-layers__text, .wp-pdp__bullets, .wp-pdp__acc-body, .wp-pdp__fit, .wp-quotes__item blockquote, .wp-quotes__row blockquote, .wp-size-chart__intro, .wp-size-chart__note, .wp-size-chart__contact, .wp-size-chart__how, .wp-quiz__intro, .wp-quiz__text) {
   font-size: var(--font-paragraph--size, 12px);
 }
 body .wp-quotes__item blockquote { font-weight: 400; }
@@ -340,7 +340,7 @@ body .wp-quotes__item blockquote { font-weight: 400; }
 /* ---------- Brand type weights ----------
    Gotham (Montserrat until the Gotham files are in): Black for the hero headline only,
    Bold for headlines, Book for body copy, Light for supporting text. */
-body :is(.wp-h2, .wp-pdp__title, .wp-colhead__title, .wp-finder__title, .wp-itiles__title, .wp-plp__promo strong, .wp-size-chart__title, .wp-iwt__body h2, .wp-quiz__title) { font-weight: var(--wp-weight-bold, 700); }
+body :is(.wp-h2, .wp-pdp__title, .wp-colhead__title, .wp-finder__title, .wp-lfe__title, .wp-itiles__title, .wp-plp__promo strong, .wp-size-chart__title, .wp-iwt__body h2, .wp-quiz__title) { font-weight: var(--wp-weight-bold, 700); }
 body .wp-hero__heading { font-weight: var(--wp-weight-black, 900); }
 body :is(.wp-rte, .wp p, .wp-pdp__bullets, .wp-pdp__acc-body, .wp-icons__text) { font-weight: var(--wp-weight-book, 400); }
 body :is(.wp-card__sub, .wp-pdp__price-note, .wp-quotes__score, .wp-size-chart__note) { font-weight: var(--wp-weight-light, 300); }
@@ -406,7 +406,7 @@ body .menu-drawer__title .menu-drawer__menu-item-text { text-transform: uppercas
    Labels were spread over 11, 11.5 and 12px with 0.16 to 0.22em tracking; one size and one
    tracking now carry the label job everywhere. */
 :root { --wp-fs-label: 12px; --wp-fs-meta: 13px; --wp-track-label: 0.14em; }
-body :is(.wp-h2, .wp-hero__heading, .wp-pdp__title, .wp-colhead__title, .wp-finder__title, .wp-iwt__body h2, .wp-quiz__title, .wp-size-chart__title, .wp-itiles__title, .wp-plp__promo strong, .wp-plp__empty strong) { text-wrap: balance; }
+body :is(.wp-h2, .wp-hero__heading, .wp-pdp__title, .wp-colhead__title, .wp-finder__title, .wp-lfe__title, .wp-iwt__body h2, .wp-quiz__title, .wp-size-chart__title, .wp-itiles__title, .wp-plp__promo strong, .wp-plp__empty strong) { text-wrap: balance; }
 body :is(.wp p, .wp-rte, .wp-rte li, .wp-pdp__acc-body, .wp-pdp__bullets li, .wp-hero__text, .wp-icons__text, .wp-quotes__item blockquote) { text-wrap: pretty; }
 body :is(.wp-rte, .wp-pdp__acc-body, .wp-faq__intro, .wp-colhead__text) { max-width: 65ch; }
 body .wp-pdp__delivery { font-size: var(--wp-fs-meta); }

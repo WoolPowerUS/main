@@ -1,0 +1,828 @@
+<div {% render 'wp-section-attrs', classes: 'wp-lfe' %}>
+  <div class="wp__inner wp__inner--wide">
+    {%- liquid
+      assign handles = ''
+      for block in section.blocks
+        for g in (1..3)
+          case g
+            when 1
+              assign c = block.settings.collection_men
+            when 2
+              assign c = block.settings.collection_women
+            else
+              assign c = block.settings.collection_both
+          endcase
+          if c != blank
+            assign key = '|' | append: c.handle | append: '|'
+            unless handles contains key
+              assign handles = handles | append: key
+            endunless
+          endif
+        endfor
+      endfor
+    -%}
+    <wp-lfe id="layer-finder-email" class="wp-lfe__card" data-key="{{ section.settings.klaviyo_public_key | escape }}" data-list="{{ section.settings.klaviyo_list_id | escape }}">
+      <div class="wp-lfe__head">
+        <div class="wp-lfe__where">
+          {%- if section.settings.eyebrow != blank -%}<span class="wp-lfe__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          <span class="wp-lfe__count" data-count>1 / 3</span>
+        </div>
+        <div class="wp-lfe__bars" aria-hidden="true"><span data-bar="1"></span><span data-bar="2"></span><span data-bar="3"></span><span data-bar="4"></span></div>
+        <button type="button" class="wp-lfe__back" data-back hidden>{{ 'Back' }}</button>
+      </div>
+
+      {%- for s in (1..3) -%}
+        {%- case s -%}
+          {%- when 1 -%}{%- assign q = section.settings.q0 -%}{%- assign pre = 'who_' -%}{%- assign name = 'who' -%}
+          {%- when 2 -%}{%- assign q = section.settings.q1 -%}{%- assign pre = 'activity_' -%}{%- assign name = 'act' -%}
+          {%- else -%}{%- assign q = section.settings.q2 -%}{%- assign pre = 'temp_' -%}{%- assign name = 'temp' -%}
+        {%- endcase -%}
+        <fieldset class="wp-lfe__step" data-step="{{ s }}" {% unless s == 1 %}hidden{% endunless %}>
+          <legend class="wp-lfe__q">{{ q }}</legend>
+          <div class="wp-lfe__opts">
+            {%- for i in (1..3) -%}
+              {%- capture key -%}{{ pre }}{{ i }}{%- endcapture -%}
+              {%- if section.settings[key] != blank -%}
+                <button type="button" class="wp-lfe__opt" data-q="{{ name }}" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+
+      <div class="wp-lfe__step wp-lfe__result" data-step="4" hidden>
+        <div class="wp-lfe__a" aria-live="polite">
+          {%- for block in section.blocks -%}
+            <div class="wp-lfe__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}"
+              data-col-1="{{ block.settings.collection_men.handle }}" data-col-2="{{ block.settings.collection_women.handle }}" data-col-3="{{ block.settings.collection_both.handle }}"
+              data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url | default: block.settings.button_link }}"
+              hidden {{ block.shopify_attributes }}>
+              <span class="wp-lfe__lead">{{ section.settings.result_label }}<span class="wp-lfe__for" data-for></span></span>
+              <span class="wp-lfe__title">{{ block.settings.title }}</span>
+              {%- if block.settings.text != blank -%}<span class="wp-lfe__text">{{ block.settings.text }}</span>{%- endif -%}
+            </div>
+          {%- endfor -%}
+          {%- assign list = handles | remove_first: '|' | split: '||' -%}
+          {%- for h in list -%}
+            {%- assign h = h | remove: '|' -%}
+            {%- assign col = collections[h] -%}
+            <ul class="wp-lfe__products" data-col="{{ h }}" role="list" hidden>
+              {%- for product in col.products limit: 4 -%}
+                <li class="wp-lfe__product">
+                  <a href="{{ product.url }}">
+                    <span class="wp-lfe__pimg">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 170px, 42vw', alt: '' }}
+                      {%- else -%}
+                        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="wp-lfe__pname">{{ product.title }}</span>
+                    <span class="wp-lfe__price">{{ product.price | money }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+          <div class="wp-lfe__links">
+            <a class="wp-lfe__all" data-all href="#">Shop the collection</a>
+            <button type="button" class="wp-lfe__restart" data-restart>Start over</button>
+          </div>
+        </div>
+        <form class="wp-lfe__email" data-email novalidate>
+          <span class="wp-lfe__eh">{{ section.settings.email_heading }}</span>
+          {%- if section.settings.email_text != blank -%}<span class="wp-lfe__et">{{ section.settings.email_text }}</span>{%- endif -%}
+          <label class="visually-hidden" for="wp-lfe-email-{{ section.id }}">Email</label>
+          <div class="wp-lfe__erow">
+            <input id="wp-lfe-email-{{ section.id }}" type="email" name="email" autocomplete="email" required placeholder="Your email">
+            <button type="submit" class="wp-lfe__send">{{ section.settings.email_button }}</button>
+          </div>
+          <span class="wp-lfe__msg" data-msg role="status"></span>
+        </form>
+        <div class="wp-lfe__done" data-done hidden>
+          <span class="wp-lfe__eh">{{ section.settings.email_success_text }}</span>
+        </div>
+      </div>
+    </wp-lfe>
+  </div>
+</div>
+
+{% stylesheet %}
+/* Layer finder: one question at a time, then the matching products and an email signup. */
+.wp-lfe__card { --wp-lfe-bg: var(--wp-card-user, var(--wp-forest)); display: flex; flex-direction: column; gap: 20px; padding: clamp(22px, 2.6vw, 36px) clamp(20px, 3vw, 44px); border-radius: var(--wp-radius); background: var(--wp-lfe-bg); color: #E4E8E5; scroll-margin-top: 100px; }
+.wp-lfe__head { display: flex; align-items: center; gap: 20px; }
+.wp-lfe__where { display: flex; align-items: baseline; gap: 12px; }
+.wp-lfe__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #D6DBD7; }
+.wp-lfe__count { font-size: 12px; font-weight: 600; color: #D6DBD7; }
+.wp-lfe__bars { display: grid; grid-template-columns: repeat(4, 28px); gap: 4px; }
+.wp-lfe__bars span { height: 3px; background: rgba(255, 255, 255, 0.22); }
+.wp-lfe__bars span.is-on { background: #F0F4F6; }
+.wp-lfe__back, .wp-lfe__restart { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #D6DBD7; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wp-lfe__back[hidden] { display: none; }
+.wp-lfe__step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp-lfe__step[hidden] { display: none; }
+.wp-lfe__q { padding: 0; margin-bottom: 14px; font-family: var(--font-heading--family, inherit); font-size: calc(clamp(20px, 2vw, 26px) * var(--wp-hs, 1)); font-weight: 800; line-height: 1.15; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
+.wp-lfe__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 760px; }
+.wp-lfe__opt { min-height: 56px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.45); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; cursor: pointer; transition: background-color .15s, color .15s; }
+.wp-lfe__opt:hover, .wp-lfe__opt[aria-pressed="true"] { background: #F0F4F6; border-color: #F0F4F6; color: var(--wp-ink); }
+.wp-lfe__card :is(.wp-lfe__opt, .wp-lfe__back, .wp-lfe__restart, .wp-lfe__all, .wp-lfe__send, .wp-lfe__product a, input):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.wp-lfe__result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 32px; align-items: start; }
+.wp-lfe__a { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wp-lfe__rec { display: flex; flex-direction: column; gap: 6px; }
+.wp-lfe__rec[hidden], .wp-lfe__products[hidden] { display: none; }
+.wp-lfe__lead { font-size: 13px; font-weight: 600; color: #D6DBD7; }
+.wp-lfe__for:not(:empty)::before { content: " · "; }
+.wp-lfe__title { font-family: var(--font-heading--family, inherit); font-size: calc(clamp(22px, 2.2vw, 30px) * var(--wp-hs, 1)); font-weight: 800; line-height: 1.1; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
+.wp-lfe__text { max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--wp-text-user, #E4E8E5); }
+.wp-lfe__products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 700px; margin: 0; padding: 0; list-style: none; }
+.wp-lfe__product a { display: flex; flex-direction: column; gap: 6px; color: #FFFFFF; text-decoration: none; }
+.wp-lfe__pimg { display: block; aspect-ratio: 4 / 5; background: #FFFFFF; overflow: hidden; }
+.wp-lfe__pimg img, .wp-lfe__pimg .placeholder-svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wp-lfe__pname { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.wp-lfe__product a:hover .wp-lfe__pname { text-decoration: underline; text-underline-offset: 3px; }
+.wp-lfe__price { font-size: 13px; color: #D6DBD7; }
+.wp-lfe__links { display: flex; align-items: center; gap: 20px; }
+.wp-lfe__all { color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-underline-offset: 4px; }
+.wp-lfe__email, .wp-lfe__done { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: rgba(0, 0, 0, 0.18); }
+.wp-lfe__done[hidden], .wp-lfe__email[hidden] { display: none; }
+.wp-lfe__eh { font-size: 17px; font-weight: 800; line-height: 1.2; text-transform: uppercase; color: #FFFFFF; }
+.wp-lfe__done .wp-lfe__eh { font-size: 16px; text-transform: none; }
+.wp-lfe__et { font-size: 13.5px; line-height: 1.5; color: #E4E8E5; }
+.wp-lfe__erow { display: flex; flex-direction: column; gap: 8px; }
+.wp-lfe__erow input { height: 48px; padding: 0 14px; border: 0; border-radius: 0; background: #FFFFFF; color: var(--wp-ink); font: inherit; font-size: 16px; }
+.wp-lfe__send { height: 48px; border: 0; background: var(--wp-cta); color: var(--wp-cta-text, #FFFFFF); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.wp-lfe__send:hover { background: color-mix(in srgb, var(--wp-cta) 82%, #000000); }
+.wp-lfe__send[disabled] { opacity: .6; cursor: wait; }
+.wp-lfe__msg:empty { display: none; }
+.wp-lfe__msg { font-size: 13px; color: #FFD9D2; }
+@media (max-width: 989px) {
+  .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 749px) {
+  .wp-lfe__head { gap: 12px; }
+  .wp-lfe__bars { grid-template-columns: repeat(4, 18px); }
+  .wp-lfe__opts { gap: 6px; }
+  .wp-lfe__opt { min-height: 52px; padding: 6px 4px; font-size: 12px; letter-spacing: 0.04em; }
+  .wp-lfe__products { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: -4px; padding-inline: 4px; }
+  .wp-lfe__product { flex: 0 0 42%; scroll-snap-align: start; }
+  .wp-lfe__email, .wp-lfe__done { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .wp-lfe__opt { transition: none; } }
+{% endstylesheet %}
+
+{% javascript %}
+if (!customElements.get('wp-lfe')) {
+  customElements.define('wp-lfe', class extends HTMLElement {
+    connectedCallback() {
+      this.state = { who: null, act: null, temp: null };
+      this.step = 1;
+      this.querySelectorAll('[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.state[btn.dataset.q] = btn.dataset.v;
+          this.go(Number(btn.closest('[data-step]').dataset.step) + 1);
+        });
+      });
+      this.querySelector('[data-back]')?.addEventListener('click', () => this.go(this.step - 1));
+      this.querySelector('[data-restart]')?.addEventListener('click', () => this.go(1));
+      this.querySelector('[data-email]')?.addEventListener('submit', (e) => this.submit(e));
+      this.go(1, true);
+    }
+    label(q) {
+      const btn = this.querySelector(`[data-q="${q}"][data-v="${this.state[q]}"]`);
+      return btn ? btn.textContent.trim() : '';
+    }
+    best() {
+      const { act, temp } = this.state;
+      let best = null, bestScore = -1;
+      this.querySelectorAll('.wp-lfe__rec').forEach((r) => {
+        const a = r.dataset.act, t = r.dataset.temp;
+        if ((a !== 'any' && a !== act) || (t !== 'any' && t !== temp)) return;
+        const s = (a === act ? 2 : 0) + (t === temp ? 1 : 0);
+        if (s > bestScore) { best = r; bestScore = s; }
+      });
+      return best || this.querySelector('.wp-lfe__rec');
+    }
+    go(step, quiet) {
+      this.step = Math.max(1, Math.min(4, step));
+      this.querySelectorAll('[data-step]').forEach((el) => { el.hidden = Number(el.dataset.step) !== this.step; });
+      this.querySelectorAll('[data-bar]').forEach((el) => el.classList.toggle('is-on', Number(el.dataset.bar) <= this.step));
+      const count = this.querySelector('[data-count]');
+      if (count) count.textContent = this.step < 4 ? `${this.step} / 3` : '';
+      const back = this.querySelector('[data-back]');
+      if (back) back.hidden = this.step === 1 || this.step === 4;
+      this.querySelectorAll('[data-q]').forEach((btn) => btn.setAttribute('aria-pressed', this.state[btn.dataset.q] === btn.dataset.v ? 'true' : 'false'));
+      if (this.step === 4) this.showResult();
+      if (!quiet) {
+        const target = this.querySelector(`[data-step="${this.step}"] button, [data-step="${this.step}"] .wp-lfe__title`);
+        if (target) { if (!target.matches('button')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      }
+    }
+    showResult() {
+      const rec = this.best();
+      if (!rec) return;
+      this.rec = rec;
+      this.querySelectorAll('.wp-lfe__rec').forEach((r) => { r.hidden = r !== rec; });
+      const g = this.state.who || '3';
+      const handle = rec.getAttribute('data-col-' + g) || rec.getAttribute('data-col-3');
+      const url = rec.getAttribute('data-url-' + g) || rec.getAttribute('data-url-3') || '#';
+      this.querySelectorAll('[data-col]').forEach((ul) => { ul.hidden = ul.dataset.col !== handle; });
+      const all = this.querySelector('[data-all]');
+      if (all) { all.href = url; all.hidden = url === '#'; }
+      rec.querySelectorAll('[data-for]').forEach((el) => { el.textContent = [this.label('who'), this.label('act'), this.label('temp')].filter(Boolean).join(', '); });
+    }
+    async submit(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const input = form.querySelector('input[type="email"]');
+      const msg = form.querySelector('[data-msg]');
+      const btn = form.querySelector('button[type="submit"]');
+      const email = input.value.trim();
+      msg.textContent = '';
+      if (!input.checkValidity() || !email) { msg.textContent = input.validationMessage || 'Enter your email.'; input.focus(); return; }
+      if (!this.dataset.key || !this.dataset.list) { msg.textContent = 'Signup is not set up yet.'; return; }
+      btn.disabled = true;
+      const title = this.rec ? this.rec.querySelector('.wp-lfe__title')?.textContent.trim() : '';
+      const body = { data: { type: 'subscription', attributes: { custom_source: 'Layer Finder', profile: { data: { type: 'profile', attributes: { email,
+        properties: { layer_finder_for: this.label('who'), layer_finder_activity: this.label('act'), layer_finder_cold: this.label('temp'), layer_finder_result: title } } } } },
+        relationships: { list: { data: { type: 'list', id: this.dataset.list } } } } };
+      try {
+        const res = await fetch(`https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(this.dataset.key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-10-15' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        const done = this.querySelector('[data-done]');
+        if (done) done.hidden = false;
+      } catch (err) {
+        msg.textContent = 'Something went wrong. Please try again.';
+      } finally { btn.disabled = false; }
+    }
+  });
+}
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "WP Layer finder email",
+  "class": "wp-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Layer finder"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find your weight in two taps"
+    },
+    {
+      "type": "header",
+      "content": "Question 1: who"
+    },
+    {
+      "type": "text",
+      "id": "q0",
+      "label": "Question",
+      "default": "Who are you shopping for?"
+    },
+    {
+      "type": "text",
+      "id": "who_1",
+      "label": "Option 1",
+      "default": "Men"
+    },
+    {
+      "type": "text",
+      "id": "who_2",
+      "label": "Option 2",
+      "default": "Women"
+    },
+    {
+      "type": "text",
+      "id": "who_3",
+      "label": "Option 3",
+      "default": "Both"
+    },
+    {
+      "type": "header",
+      "content": "Question 2: activity"
+    },
+    {
+      "type": "text",
+      "id": "q1",
+      "label": "Question",
+      "default": "1. What will you be doing?"
+    },
+    {
+      "type": "text",
+      "id": "activity_1",
+      "label": "Option 1",
+      "default": "Moving hard"
+    },
+    {
+      "type": "text",
+      "id": "activity_2",
+      "label": "Option 2",
+      "default": "Stop and go"
+    },
+    {
+      "type": "text",
+      "id": "activity_3",
+      "label": "Option 3",
+      "default": "Standing still"
+    },
+    {
+      "type": "select",
+      "id": "default_activity",
+      "label": "Selected at start",
+      "options": [
+        {
+          "value": "1",
+          "label": "Option 1"
+        },
+        {
+          "value": "2",
+          "label": "Option 2"
+        },
+        {
+          "value": "3",
+          "label": "Option 3"
+        }
+      ],
+      "default": "2",
+      "info": "No longer used: the finder starts with no answer picked."
+    },
+    {
+      "type": "header",
+      "content": "Question 3: cold"
+    },
+    {
+      "type": "text",
+      "id": "q2",
+      "label": "Question",
+      "default": "2. How cold does it get?"
+    },
+    {
+      "type": "text",
+      "id": "temp_1",
+      "label": "Option 1",
+      "default": "Cool"
+    },
+    {
+      "type": "text",
+      "id": "temp_2",
+      "label": "Option 2",
+      "default": "Cold"
+    },
+    {
+      "type": "text",
+      "id": "temp_3",
+      "label": "Option 3",
+      "default": "Deep cold"
+    },
+    {
+      "type": "select",
+      "id": "default_temp",
+      "label": "Selected at start",
+      "options": [
+        {
+          "value": "1",
+          "label": "Option 1"
+        },
+        {
+          "value": "2",
+          "label": "Option 2"
+        },
+        {
+          "value": "3",
+          "label": "Option 3"
+        }
+      ],
+      "default": "2",
+      "info": "No longer used: the finder starts with no answer picked."
+    },
+    {
+      "type": "header",
+      "content": "Answer"
+    },
+    {
+      "type": "text",
+      "id": "result_label",
+      "label": "Answer label",
+      "default": "Your layer"
+    },
+    {
+      "type": "header",
+      "content": "Email signup"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_public_key",
+      "label": "Klaviyo public API key",
+      "info": "The 6-character Site ID from Klaviyo, Settings, API keys."
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo list ID",
+      "info": "Signups join this list. The answers are saved on the profile as layer_finder_for, layer_finder_activity, layer_finder_cold and layer_finder_result."
+    },
+    {
+      "type": "text",
+      "id": "email_heading",
+      "label": "Heading",
+      "default": "Get your layering plan"
+    },
+    {
+      "type": "textarea",
+      "id": "email_text",
+      "label": "Text",
+      "default": "We'll email the picks for your answers, plus Woolpower news. Unsubscribe anytime."
+    },
+    {
+      "type": "text",
+      "id": "email_button",
+      "label": "Button label",
+      "default": "Send my plan"
+    },
+    {
+      "type": "textarea",
+      "id": "email_success_text",
+      "label": "Thank-you message",
+      "default": "Check your inbox. Your layering plan is on its way."
+    },
+    {
+      "type": "paragraph",
+      "content": "Add one Recommendation block per answer. The most specific match wins, so a block set to Any works as a fallback."
+    },
+    {
+      "type": "header",
+      "content": "Look"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a color empty to use the Woolpower default."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "style_heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color",
+      "id": "style_text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "style_accent_color",
+      "label": "Button and accent color"
+    },
+    {
+      "type": "color",
+      "id": "style_button_text_color",
+      "label": "Button text color"
+    },
+    {
+      "type": "color",
+      "id": "style_card_color",
+      "label": "Card and tile color"
+    },
+    {
+      "type": "select",
+      "id": "style_heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "xlarge",
+          "label": "Extra large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "style_heading_case",
+      "label": "Heading letters",
+      "options": [
+        {
+          "value": "upper",
+          "label": "ALL CAPS"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        }
+      ],
+      "default": "upper"
+    },
+    {
+      "type": "select",
+      "id": "style_align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "style_radius",
+      "label": "Corner rounding",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "style_width",
+      "label": "Width",
+      "options": [
+        {
+          "value": "contained",
+          "label": "Contained"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "contained"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "select",
+      "id": "style_button_look",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "default",
+          "label": "As set on each button"
+        },
+        {
+          "value": "filled",
+          "label": "Filled with accent color"
+        },
+        {
+          "value": "outline",
+          "label": "Outline in accent color"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "style_button_shape",
+      "label": "Button shape",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Pill"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "select",
+      "id": "style_button_size",
+      "label": "Button size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "style_button_case",
+      "label": "Button letters",
+      "options": [
+        {
+          "value": "upper",
+          "label": "ALL CAPS"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        }
+      ],
+      "default": "upper"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "recommendation",
+      "name": "Recommendation",
+      "settings": [
+        {
+          "type": "select",
+          "id": "activity",
+          "label": "Show for question 1 answer",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "1",
+              "label": "Option 1"
+            },
+            {
+              "value": "2",
+              "label": "Option 2"
+            },
+            {
+              "value": "3",
+              "label": "Option 3"
+            }
+          ],
+          "default": "any"
+        },
+        {
+          "type": "select",
+          "id": "temperature",
+          "label": "Show for question 2 answer",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "1",
+              "label": "Option 1"
+            },
+            {
+              "value": "2",
+              "label": "Option 2"
+            },
+            {
+              "value": "3",
+              "label": "Option 3"
+            }
+          ],
+          "default": "any"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "200"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop 200",
+          "info": "No longer shown. The result links to the collection instead."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "header",
+          "content": "Products to show"
+        },
+        {
+          "type": "collection",
+          "id": "collection_men",
+          "label": "Collection for Men"
+        },
+        {
+          "type": "collection",
+          "id": "collection_women",
+          "label": "Collection for Women"
+        },
+        {
+          "type": "collection",
+          "id": "collection_both",
+          "label": "Collection for Both",
+          "info": "Also used when the Men or Women collection is empty."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "WP Layer finder email",
+      "blocks": [
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "any",
+            "temperature": "any",
+            "title": "200",
+            "text": "Terry loops trap warmth when you stop and breathe when you move.",
+            "button_label": "Shop 200"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "1",
+            "temperature": "any",
+            "title": "LITE",
+            "text": "Our thinnest rib knit moves sweat fast, so you stay dry on the climb.",
+            "button_label": "Shop LITE"
+          }
+        },
+        {
+          "type": "recommendation",
+          "settings": {
+            "activity": "3",
+            "temperature": "any",
+            "title": "200 + 400",
+            "text": "A 200 next to skin with a 400 jacket over it for long, still hours.",
+            "button_label": "Shop the system"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
