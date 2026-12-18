@@ -178,9 +178,9 @@
   /* The products and the signup box share one row; the signup box stretches to fill it. */
   .wp-lfe__result:not([hidden]) { grid-template-columns: minmax(0, 700px) minmax(300px, 1fr); column-gap: 32px; row-gap: 14px; }
   .wp-lfe__a { display: contents; }
-  .wp-lfe__rec { grid-column: 1 / -1; grid-row: 1; }
+  .wp-lfe__rec { grid-column: 1; grid-row: 1; }
   .wp-lfe__products { grid-column: 1; grid-row: 2; }
-  .wp-lfe__links { grid-column: 1 / -1; grid-row: 3; }
+  .wp-lfe__links { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; margin-top: 0; }
   .wp-lfe__email, .wp-lfe__done { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: center; padding: 32px; }
   .wp-lfe__et { max-width: 52ch; }
 }
