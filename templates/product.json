@@ -323,44 +323,10 @@
     },
     "layering": {
       "type": "wp-layer-builder",
-      "blocks": {
-        "l1": {
-          "type": "step",
-          "settings": {
-            "step": "1 · Next to skin",
-            "product": "womens-zip-turtleneck-200",
-            "note": "Moves moisture, keeps you dry",
-            "preselect": true
-          }
-        },
-        "l2": {
-          "type": "step",
-          "settings": {
-            "step": "2 · Mid layer",
-            "product": "womens-full-zip-jacket-400",
-            "note": "Traps warmth when you stop",
-            "preselect": true
-          }
-        },
-        "l3": {
-          "type": "step",
-          "settings": {
-            "step": "3 · Feet",
-            "product": "womens-socks-skilled-classic-400",
-            "note": "Warm feet, all day",
-            "preselect": true
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3"
-      ],
       "settings": {
         "heading": "How to layer it",
         "text": "Build the system around it.",
-        "current_prefix": "This one:",
+        "current_prefix": "",
         "enable_cart": true,
         "add_all_label": "Add all to cart",
         "show_add_selected": true,
@@ -398,7 +364,24 @@
         "style_button_size": "medium",
         "style_button_case": "upper",
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "current_tag": "You're viewing",
+        "use_recommendations": true,
+        "fallback_products": [
+          "womens-zip-turtleneck-200",
+          "mens-zip-turtleneck-200",
+          "womens-full-zip-jacket-400",
+          "mens-full-zip-jacket-400",
+          "womens-socks-skilled-classic-400",
+          "mens-socks-skilled-classic-400",
+          "womens-beanie-lite",
+          "mens-beanie-lite",
+          "womens-long-johns-200",
+          "mens-long-johns-200"
+        ],
+        "hide_on": [
+          "mens-sit-pad-medium"
+        ]
       }
     },
     "17968540751f61a9b7": {

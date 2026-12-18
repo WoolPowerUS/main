@@ -1,0 +1,45 @@
+{%- doc -%}
+  Outputs which layer of the Woolpower system a product belongs to, as one word:
+  base_top, base_bottom, mid, feet, head or extras. Used by the How to layer it section.
+
+  Socks are feet and headwear is head, whatever the weight. Otherwise a 400, 600 or 800
+  weight in the title, or a jacket or vest, makes a mid layer. Underwear and Long Johns
+  LITE or 200 are a base layer for the legs, shirts a base layer for the top. Anything
+  else, such as wrist gaiters, the Belly Warmer and the Sit Pad, is extras.
+
+  @param {object} product - The product to place
+
+  @example
+  {%- capture slot -%}{% render 'wp-layer-slot', product: product %}{%- endcapture -%}
+{%- enddoc -%}
+{%- liquid
+  assign ptype = product.type | downcase
+  assign weight = ''
+  assign title_words = product.title | upcase | split: ' '
+  for w in title_words
+    if w == 'LITE' or w == '200' or w == '400' or w == '600' or w == '800'
+      assign weight = w
+    endif
+  endfor
+
+  if ptype == 'socks'
+    assign slot = 'feet'
+  elsif ptype == 'headwear'
+    assign slot = 'head'
+  elsif ptype contains 'jacket' or ptype contains 'vest'
+    assign slot = 'mid'
+  elsif weight == '400' or weight == '600' or weight == '800'
+    if ptype == 'shirts' or ptype == 'long johns'
+      assign slot = 'mid'
+    else
+      assign slot = 'extras'
+    endif
+  elsif ptype == 'underwear' or ptype == 'long johns'
+    assign slot = 'base_bottom'
+  elsif ptype == 'shirts'
+    assign slot = 'base_top'
+  else
+    assign slot = 'extras'
+  endif
+-%}
+{{- slot -}}
