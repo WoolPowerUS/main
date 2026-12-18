@@ -363,9 +363,6 @@
             "temperature": "2",
             "title": "Zip Up at Every Stop",
             "text": "A 200 zip turtleneck and long johns with a rib beanie and 400 socks. Open the neck on the move, close it when you stop.",
-            "collection_men": "men-200",
-            "collection_women": "women-200",
-            "collection_both": "base-layer",
             "products_men": [
               "mens-zip-turtleneck-200",
               "mens-long-johns-200",
@@ -383,7 +380,10 @@
               "womens-zip-turtleneck-200",
               "mens-long-johns-200",
               "womens-long-johns-200"
-            ]
+            ],
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         "r_move": {
@@ -393,9 +393,6 @@
             "temperature": "1",
             "title": "The Sweat Shift",
             "text": "Thin LITE rib knit pulls sweat off your skin so you stay dry on the fast stuff. A tube and liner socks finish it.",
-            "collection_men": "men-lite",
-            "collection_women": "women-lite",
-            "collection_both": "lite",
             "products_men": [
               "mens-tee-lite",
               "mens-long-johns-lite",
@@ -413,7 +410,10 @@
               "womens-tee-lite",
               "mens-long-johns-lite",
               "womens-long-johns-lite"
-            ]
+            ],
+            "collection_men": "men-lite",
+            "collection_women": "women-lite",
+            "collection_both": "lite"
           }
         },
         "r_move_cold": {
@@ -423,9 +423,6 @@
             "temperature": "2",
             "title": "Climb Dry, Stay Warm",
             "text": "A LITE zip turtleneck you open on the climb and close on the way down, with a beanie and Skilled 400 socks.",
-            "collection_men": "men-lite",
-            "collection_women": "women-lite",
-            "collection_both": "lite",
             "products_men": [
               "mens-zip-turtleneck-lite",
               "mens-long-johns-lite",
@@ -443,7 +440,10 @@
               "womens-zip-turtleneck-lite",
               "mens-long-johns-lite",
               "womens-long-johns-lite"
-            ]
+            ],
+            "collection_men": "men-lite",
+            "collection_women": "women-lite",
+            "collection_both": "lite"
           }
         },
         "r_move_deep": {
@@ -453,9 +453,6 @@
             "temperature": "3",
             "title": "Core Heat, Free Arms",
             "text": "LITE next to skin and a 400 vest over your core. Your arms stay free to work, and the balaclava blocks the wind.",
-            "collection_men": "men-mid-layer",
-            "collection_women": "women-mid-layer",
-            "collection_both": "mid-layer",
             "products_men": [
               "mens-zip-turtleneck-lite",
               "mens-long-johns-lite",
@@ -473,7 +470,10 @@
               "womens-zip-turtleneck-lite",
               "mens-long-johns-lite",
               "womens-long-johns-lite"
-            ]
+            ],
+            "collection_men": "men-mid-layer",
+            "collection_women": "women-mid-layer",
+            "collection_both": "mid-layer"
           }
         },
         "r_go_cool": {
@@ -483,9 +483,6 @@
             "temperature": "1",
             "title": "The Trailhead Kit",
             "text": "A 200 crewneck and long johns. Terry loops hold warmth at every stop and breathe when you get going again.",
-            "collection_men": "men-200",
-            "collection_women": "women-200",
-            "collection_both": "base-layer",
             "products_men": [
               "mens-crewneck-200",
               "mens-long-johns-200",
@@ -503,7 +500,10 @@
               "womens-crewneck-200",
               "mens-long-johns-200",
               "womens-long-johns-200"
-            ]
+            ],
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         "r_deep": {
@@ -513,9 +513,6 @@
             "temperature": "3",
             "title": "Pack the 400",
             "text": "Your 200 base with a 400 jacket on top and knee-high 400 socks. Unzip as you move, zip up when you stop.",
-            "collection_men": "men-mid-layer",
-            "collection_women": "women-mid-layer",
-            "collection_both": "mid-layer",
             "products_men": [
               "mens-zip-turtleneck-200",
               "mens-long-johns-200",
@@ -533,7 +530,10 @@
               "womens-zip-turtleneck-200",
               "mens-long-johns-200",
               "womens-long-johns-200"
-            ]
+            ],
+            "collection_men": "men-mid-layer",
+            "collection_women": "women-mid-layer",
+            "collection_both": "mid-layer"
           }
         },
         "r_still_cool": {
@@ -543,9 +543,6 @@
             "temperature": "1",
             "title": "Keep the Core Warm",
             "text": "A 200 base and a 400 vest for slow days outside, plus wrist gaiters to seal the gap at your cuffs.",
-            "collection_men": "men-200",
-            "collection_women": "women-200",
-            "collection_both": "base-layer",
             "products_men": [
               "mens-zip-turtleneck-200",
               "mens-long-johns-200",
@@ -563,7 +560,10 @@
               "womens-zip-turtleneck-200",
               "mens-long-johns-200",
               "womens-long-johns-200"
-            ]
+            ],
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         "r_still": {
@@ -573,9 +573,6 @@
             "temperature": "2",
             "title": "Built for the Long Wait",
             "text": "200 next to skin, a 400 jacket and long johns over it, and knee-high 400 socks for hours on your feet.",
-            "collection_men": "men-400",
-            "collection_women": "women-400",
-            "collection_both": "mid-layer",
             "products_men": [
               "mens-zip-turtleneck-200",
               "mens-long-johns-400",
@@ -593,7 +590,10 @@
               "womens-zip-turtleneck-200",
               "mens-long-johns-400",
               "womens-long-johns-400"
-            ]
+            ],
+            "collection_men": "men-400",
+            "collection_women": "women-400",
+            "collection_both": "mid-layer"
           }
         },
         "r_still_deep": {
@@ -601,11 +601,8 @@
           "settings": {
             "activity": "3",
             "temperature": "3",
-            "title": "Ice Hole Ready",
+            "title": "Deep Cold Ready",
             "text": "Go 400 top and bottom, add 800 socks and a rib beanie. Our warmest kit for standing still in deep cold.",
-            "collection_men": "men-400",
-            "collection_women": "women-400",
-            "collection_both": "ullfrotte",
             "products_men": [
               "mens-full-zip-jacket-400",
               "mens-long-johns-400",
@@ -623,7 +620,10 @@
               "womens-full-zip-jacket-400",
               "mens-long-johns-400",
               "womens-long-johns-400"
-            ]
+            ],
+            "collection_men": "men-400",
+            "collection_women": "women-400",
+            "collection_both": "ullfrotte"
           }
         }
       },
