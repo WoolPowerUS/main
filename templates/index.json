@@ -208,7 +208,10 @@
             "text": "Terry loops trap warmth when you stop and breathe when you move. Zip it up at every stop.",
             "image": "shopify://shop_images/zip-turetleneck-200-large-321143.webp",
             "button_label": "Shop 200",
-            "button_link": "shopify://collections/base-layer"
+            "button_link": "shopify://collections/base-layer",
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         "r_move": {
@@ -220,7 +223,10 @@
             "text": "Our thinnest rib knit moves sweat fast, so you stay dry on the climb.",
             "image": "shopify://shop_images/tee-lite-large-321198.webp",
             "button_label": "Shop LITE",
-            "button_link": "shopify://collections/lite"
+            "button_link": "shopify://collections/lite",
+            "collection_men": "men-lite",
+            "collection_women": "women-lite",
+            "collection_both": "lite"
           }
         },
         "r_move_cold": {
@@ -232,7 +238,10 @@
             "text": "LITE keeps you dry when you work hard in the cold. Zip it open on the climb and closed on the way down.",
             "image": "shopify://shop_images/zip-turtleneck-lite-large-321218.webp",
             "button_label": "Shop LITE",
-            "button_link": "shopify://collections/lite"
+            "button_link": "shopify://collections/lite",
+            "collection_men": "men-lite",
+            "collection_women": "women-lite",
+            "collection_both": "lite"
           }
         },
         "r_move_deep": {
@@ -244,7 +253,10 @@
             "text": "LITE next to skin, with a 400 vest over it. Your core stays warm and your arms stay free.",
             "image": "shopify://shop_images/vest-400-large-325917.webp",
             "button_label": "Shop the 400 vest",
-            "button_link": "shopify://collections/mid-layer"
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-mid-layer",
+            "collection_women": "women-mid-layer",
+            "collection_both": "mid-layer"
           }
         },
         "r_go_cool": {
@@ -256,7 +268,10 @@
             "text": "A 200 tee or crewneck. Terry loops trap warmth when you stop and breathe when you move.",
             "image": "shopify://shop_images/tee-200-large-321128.webp",
             "button_label": "Shop 200",
-            "button_link": "shopify://collections/base-layer"
+            "button_link": "shopify://collections/base-layer",
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         "r_deep": {
@@ -268,7 +283,10 @@
             "text": "Add a 400 jacket over your 200 when the cold goes deep. Open it when you move, close it when you stop.",
             "image": "shopify://shop_images/full-zip-jacket-400-large-321232.webp",
             "button_label": "Shop mid layers",
-            "button_link": "shopify://collections/mid-layer"
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-mid-layer",
+            "collection_women": "women-mid-layer",
+            "collection_both": "mid-layer"
           }
         },
         "r_still_cool": {
@@ -280,7 +298,10 @@
             "text": "A 200 top and 200 long johns are enough when it is cool and you are not moving much.",
             "image": "shopify://shop_images/long-johns-200-7342-large-325783.webp",
             "button_label": "Shop 200",
-            "button_link": "shopify://collections/base-layer"
+            "button_link": "shopify://collections/base-layer",
+            "collection_men": "men-200",
+            "collection_women": "women-200",
+            "collection_both": "base-layer"
           }
         },
         "r_still": {
@@ -292,7 +313,10 @@
             "text": "A 200 next to skin, with a 400 jacket and 400 long johns over it for long, still hours.",
             "image": "shopify://shop_images/long-johns-400-7344-large-325903.webp",
             "button_label": "Shop the system",
-            "button_link": "shopify://collections/mid-layer"
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-400",
+            "collection_women": "women-400",
+            "collection_both": "mid-layer"
           }
         },
         "r_still_deep": {
@@ -304,7 +328,10 @@
             "text": "Go 400 top and bottom, add the 400 jacket, and put 800 socks on your feet. Built for the stand and the ice hole.",
             "image": "shopify://shop_images/socks-classic-800-large-325687.webp",
             "button_label": "Shop the system",
-            "button_link": "shopify://collections/mid-layer"
+            "button_link": "shopify://collections/mid-layer",
+            "collection_men": "men-400",
+            "collection_women": "women-400",
+            "collection_both": "ullfrotte"
           }
         }
       },
@@ -322,12 +349,12 @@
       "settings": {
         "eyebrow": "Layer finder",
         "heading": "Find your weight in two taps",
-        "q1": "1. What will you be doing?",
+        "q1": "What will you be doing?",
         "activity_1": "Moving hard",
         "activity_2": "Stop and go",
         "activity_3": "Standing still",
         "default_activity": "2",
-        "q2": "2. How cold does it get?",
+        "q2": "How cold does it get?",
         "temp_1": "Cool",
         "temp_2": "Cold",
         "temp_3": "Deep cold",
@@ -349,7 +376,17 @@
         "style_button_size": "medium",
         "style_button_case": "upper",
         "padding_top": 0,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "q0": "Who are you shopping for?",
+        "who_1": "Men",
+        "who_2": "Women",
+        "who_3": "Both",
+        "klaviyo_public_key": "RWHTMy",
+        "klaviyo_list_id": "URH7Xz",
+        "email_heading": "Get your layering plan",
+        "email_text": "We'll email the picks for your answers, plus Woolpower news. Unsubscribe anytime.",
+        "email_button": "Send my plan",
+        "email_success_text": "Check your inbox. Your layering plan is on its way."
       }
     },
     "benefits": {

@@ -1,53 +1,106 @@
 <div class="wp wp-finder wp--case-{{ section.settings.style_heading_case }} wp--align-{{ section.settings.style_align }} wp--width-{{ section.settings.style_width }} wp--size-{{ section.settings.style_heading_size }} wp--btn-{{ section.settings.style_button_look }} wp--btn-{{ section.settings.style_button_shape }} wp--btn-{{ section.settings.style_button_size }} wp--btn-case-{{ section.settings.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ section.settings.background_color }}; --wp-pt: {{ section.settings.padding_top }}px; --wp-pb: {{ section.settings.padding_bottom }}px; --wp-radius: {{ section.settings.style_radius }}px;{%- if section.settings.style_heading_color != blank %} --wp-heading-user: {{ section.settings.style_heading_color }};{%- endif -%}{%- if section.settings.style_text_color != blank %} --wp-text: {{ section.settings.style_text_color }}; --wp-text-user: {{ section.settings.style_text_color }};{%- endif -%}{%- if section.settings.style_accent_color != blank %} --wp-cta: {{ section.settings.style_accent_color }};{%- endif -%}{%- if section.settings.style_button_text_color != blank %} --wp-cta-text: {{ section.settings.style_button_text_color }};{%- endif -%}{%- if section.settings.style_card_color != blank %} --wp-card: {{ section.settings.style_card_color }}; --wp-card-user: {{ section.settings.style_card_color }};{%- endif -%}">
   <div class="wp__inner wp__inner--wide">
-    <wp-finder id="layer-finder" class="wp-finder__card" data-act="{{ section.settings.default_activity }}" data-temp="{{ section.settings.default_temp }}">
-      <div class="wp-finder__media">
-        {%- for block in section.blocks -%}
-          <span class="wp-finder__img" data-rec="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
-            {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1490px) 400px, (min-width: 750px) 27vw, 100vw', alt: block.settings.title }}
-            {%- else -%}
-              {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-            {%- endif -%}
-          </span>
-        {%- endfor -%}
+    {%- liquid
+      assign handles = ''
+      for block in section.blocks
+        for g in (1..3)
+          case g
+            when 1
+              assign c = block.settings.collection_men
+            when 2
+              assign c = block.settings.collection_women
+            else
+              assign c = block.settings.collection_both
+          endcase
+          if c != blank
+            assign key = '|' | append: c.handle | append: '|'
+            unless handles contains key
+              assign handles = handles | append: key
+            endunless
+          endif
+        endfor
+      endfor
+    -%}
+    <wp-finder id="layer-finder" class="wp-finder__card" data-key="{{ section.settings.klaviyo_public_key | escape }}" data-list="{{ section.settings.klaviyo_list_id | escape }}">
+      <div class="wp-finder__head">
+        <div class="wp-finder__where">
+          {%- if section.settings.eyebrow != blank -%}<span class="wp-finder__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          <span class="wp-finder__count" data-count>1 / 3</span>
+        </div>
+        <div class="wp-finder__bars" aria-hidden="true"><span data-bar="1"></span><span data-bar="2"></span><span data-bar="3"></span><span data-bar="4"></span></div>
+        <button type="button" class="wp-finder__back" data-back hidden>{{ 'Back' }}</button>
       </div>
-      <div class="wp-finder__panel">
+
+      {%- for s in (1..3) -%}
+        {%- case s -%}
+          {%- when 1 -%}{%- assign q = section.settings.q0 -%}{%- assign pre = 'who_' -%}{%- assign name = 'who' -%}
+          {%- when 2 -%}{%- assign q = section.settings.q1 -%}{%- assign pre = 'activity_' -%}{%- assign name = 'act' -%}
+          {%- else -%}{%- assign q = section.settings.q2 -%}{%- assign pre = 'temp_' -%}{%- assign name = 'temp' -%}
+        {%- endcase -%}
+        <fieldset class="wp-finder__step" data-step="{{ s }}" {% unless s == 1 %}hidden{% endunless %}>
+          <legend class="wp-finder__q">{{ q }}</legend>
+          <div class="wp-finder__opts">
+            {%- for i in (1..3) -%}
+              {%- capture key -%}{{ pre }}{{ i }}{%- endcapture -%}
+              {%- if section.settings[key] != blank -%}
+                <button type="button" class="wp-finder__opt" data-q="{{ name }}" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+
+      <div class="wp-finder__step wp-finder__result" data-step="4" hidden>
         <div class="wp-finder__a" aria-live="polite">
           {%- for block in section.blocks -%}
-            <div class="wp-finder__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+            <div class="wp-finder__rec" data-rec="{{ forloop.index0 }}" data-act="{{ block.settings.activity }}" data-temp="{{ block.settings.temperature }}"
+              data-col-1="{{ block.settings.collection_men.handle }}" data-col-2="{{ block.settings.collection_women.handle }}" data-col-3="{{ block.settings.collection_both.handle }}"
+              data-url-1="{{ block.settings.collection_men.url }}" data-url-2="{{ block.settings.collection_women.url }}" data-url-3="{{ block.settings.collection_both.url | default: block.settings.button_link }}"
+              hidden {{ block.shopify_attributes }}>
               <span class="wp-finder__lead">{{ section.settings.result_label }}<span class="wp-finder__for" data-for></span></span>
               <span class="wp-finder__title">{{ block.settings.title }}</span>
               {%- if block.settings.text != blank -%}<span class="wp-finder__text">{{ block.settings.text }}</span>{%- endif -%}
-              {%- if block.settings.button_label != blank -%}<a class="wp-btn wp-btn--light wp-finder__cta" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>{%- endif -%}
             </div>
           {%- endfor -%}
+          {%- assign list = handles | remove_first: '|' | split: '||' -%}
+          {%- for h in list -%}
+            {%- assign h = h | remove: '|' -%}
+            {%- assign col = collections[h] -%}
+            <ul class="wp-finder__products" data-col="{{ h }}" role="list" hidden>
+              {%- for product in col.products limit: 4 -%}
+                <li class="wp-finder__product">
+                  <a href="{{ product.url }}">
+                    <span class="wp-finder__pimg">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 990px) 170px, 42vw', alt: '' }}
+                      {%- else -%}
+                        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="wp-finder__pname">{{ product.title }}</span>
+                    <span class="wp-finder__price">{{ product.price | money }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+          <div class="wp-finder__links">
+            <a class="wp-finder__all" data-all href="#">Shop the collection</a>
+            <button type="button" class="wp-finder__restart" data-restart>Start over</button>
+          </div>
         </div>
-        <div class="wp-finder__q">
-          {%- if section.settings.eyebrow != blank -%}<span class="wp-eyebrow wp-finder__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-          {%- if section.settings.heading != blank -%}<h2 class="wp-h2 wp-finder__heading">{{ section.settings.heading }}</h2>{%- endif -%}
-          <fieldset class="wp-finder__group">
-            <legend>{{ section.settings.q1 }}</legend>
-            <div class="wp-finder__opts">
-              {%- for i in (1..3) -%}
-                {%- capture key -%}activity_{{ i }}{%- endcapture -%}
-                {%- if section.settings[key] != blank -%}
-                  <button type="button" class="wp-finder__opt" data-q="act" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-          </fieldset>
-          <fieldset class="wp-finder__group">
-            <legend>{{ section.settings.q2 }}</legend>
-            <div class="wp-finder__opts">
-              {%- for i in (1..3) -%}
-                {%- capture key -%}temp_{{ i }}{%- endcapture -%}
-                {%- if section.settings[key] != blank -%}
-                  <button type="button" class="wp-finder__opt" data-q="temp" data-v="{{ i }}" aria-pressed="false">{{ section.settings[key] }}</button>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-          </fieldset>
+        <form class="wp-finder__email" data-email novalidate>
+          <span class="wp-finder__eh">{{ section.settings.email_heading }}</span>
+          {%- if section.settings.email_text != blank -%}<span class="wp-finder__et">{{ section.settings.email_text }}</span>{%- endif -%}
+          <label class="visually-hidden" for="wp-finder-email-{{ section.id }}">Email</label>
+          <div class="wp-finder__erow">
+            <input id="wp-finder-email-{{ section.id }}" type="email" name="email" autocomplete="email" required placeholder="Your email">
+            <button type="submit" class="wp-finder__send">{{ section.settings.email_button }}</button>
+          </div>
+          <span class="wp-finder__msg" data-msg role="status"></span>
+        </form>
+        <div class="wp-finder__done" data-done hidden>
+          <span class="wp-finder__eh">{{ section.settings.email_success_text }}</span>
         </div>
       </div>
     </wp-finder>
@@ -55,38 +108,64 @@
 </div>
 
 {% stylesheet %}
-/* "Shop window" layout: the answer's photo fills the left, the answer leads the panel, the two questions sit under it. */
-.wp-finder__card { --wp-finder-bg: var(--wp-card-user, var(--wp-forest)); display: grid; grid-template-columns: clamp(280px, 27vw, 400px) minmax(0, 1fr); overflow: hidden; border-radius: var(--wp-radius); background: var(--wp-finder-bg); color: #E4E8E5; scroll-margin-top: 100px; }
-.wp-finder__media { display: flex; align-items: center; background: #FFFFFF; }
-.wp-finder__img { display: block; width: 100%; aspect-ratio: 4 / 5; }
-.wp-finder__img[hidden] { display: none; }
-.wp-finder__img img, .wp-finder__img .placeholder-svg { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-.wp-finder__img .placeholder-svg { background: #DDE3E6; fill: #9AA5AA; }
-.wp-finder__panel { display: flex; flex-direction: column; gap: 24px; padding: clamp(28px, 3.2vw, 44px) clamp(28px, 4vw, 56px); }
-.wp-finder__rec { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.wp-finder__rec[hidden] { display: none; }
-.wp-finder__lead { font-size: 14px; font-weight: 600; color: #D6DBD7; }
+/* Layer finder: one question at a time, then the matching products and an email signup. */
+.wp-finder__card { --wp-finder-bg: var(--wp-card-user, var(--wp-forest)); display: flex; flex-direction: column; gap: 20px; padding: clamp(22px, 2.6vw, 36px) clamp(20px, 3vw, 44px); border-radius: var(--wp-radius); background: var(--wp-finder-bg); color: #E4E8E5; scroll-margin-top: 100px; }
+.wp-finder__head { display: flex; align-items: center; gap: 20px; }
+.wp-finder__where { display: flex; align-items: baseline; gap: 12px; }
+.wp-finder__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #D6DBD7; }
+.wp-finder__count { font-size: 12px; font-weight: 600; color: #D6DBD7; }
+.wp-finder__bars { display: grid; grid-template-columns: repeat(4, 28px); gap: 4px; }
+.wp-finder__bars span { height: 3px; background: rgba(255, 255, 255, 0.22); }
+.wp-finder__bars span.is-on { background: #F0F4F6; }
+.wp-finder__back, .wp-finder__restart { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #D6DBD7; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wp-finder__back[hidden] { display: none; }
+.wp-finder__step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp-finder__step[hidden] { display: none; }
+.wp-finder__q { padding: 0; margin-bottom: 14px; font-family: var(--font-heading--family, inherit); font-size: calc(clamp(20px, 2vw, 26px) * var(--wp-hs, 1)); font-weight: 800; line-height: 1.15; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
+.wp-finder__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 760px; }
+.wp-finder__opt { min-height: 56px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.45); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; cursor: pointer; transition: background-color .15s, color .15s; }
+.wp-finder__opt:hover, .wp-finder__opt[aria-pressed="true"] { background: #F0F4F6; border-color: #F0F4F6; color: var(--wp-ink); }
+.wp-finder__card :is(.wp-finder__opt, .wp-finder__back, .wp-finder__restart, .wp-finder__all, .wp-finder__send, .wp-finder__product a, input):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.wp-finder__result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 32px; align-items: start; }
+.wp-finder__a { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wp-finder__rec { display: flex; flex-direction: column; gap: 6px; }
+.wp-finder__rec[hidden], .wp-finder__products[hidden] { display: none; }
+.wp-finder__lead { font-size: 13px; font-weight: 600; color: #D6DBD7; }
 .wp-finder__for:not(:empty)::before { content: " · "; }
-.wp-finder__title { font-family: var(--font-heading--family, inherit); font-size: calc(clamp(28px, 2.8vw, 40px) * var(--wp-hs, 1)); font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
-.wp-finder__text { max-width: 60ch; font-size: 16px; line-height: 1.6; color: var(--wp-text-user, #E4E8E5); }
-.wp-finder__cta { margin-top: 4px; }
-.wp-finder__card .wp-finder__cta:focus-visible, .wp-finder__opt:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-.wp-finder__q { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
-.wp-finder__q .wp-finder__eyebrow { grid-column: 1 / -1; color: #D6DBD7; }
-.wp-finder__q .wp-finder__heading { grid-column: 1 / -1; margin-top: -10px; font-size: calc(clamp(18px, 1.6vw, 22px) * var(--wp-hs, 1)); color: var(--wp-heading-user, #FFFFFF); }
-.wp-finder__group { border: 0; margin: 0; padding: 0; min-width: 0; }
-.wp-finder__group legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #D6DBD7; }
-.wp-finder__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: rgba(0, 0, 0, 0.18); }
-.wp-finder__opt { min-height: 44px; padding: 6px; border: 0; background: transparent; color: #D6DBD7; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.25; cursor: pointer; transition: background-color .15s, color .15s; }
-.wp-finder__opt:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
-.wp-finder__opt[aria-pressed="true"] { background: #F0F4F6; color: var(--wp-ink); }
+.wp-finder__title { font-family: var(--font-heading--family, inherit); font-size: calc(clamp(22px, 2.2vw, 30px) * var(--wp-hs, 1)); font-weight: 800; line-height: 1.1; text-transform: uppercase; color: var(--wp-heading-user, #FFFFFF); }
+.wp-finder__text { max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--wp-text-user, #E4E8E5); }
+.wp-finder__products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 700px; margin: 0; padding: 0; list-style: none; }
+.wp-finder__product a { display: flex; flex-direction: column; gap: 6px; color: #FFFFFF; text-decoration: none; }
+.wp-finder__pimg { display: block; aspect-ratio: 4 / 5; background: #FFFFFF; overflow: hidden; }
+.wp-finder__pimg img, .wp-finder__pimg .placeholder-svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wp-finder__pname { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.wp-finder__product a:hover .wp-finder__pname { text-decoration: underline; text-underline-offset: 3px; }
+.wp-finder__price { font-size: 13px; color: #D6DBD7; }
+.wp-finder__links { display: flex; align-items: center; gap: 20px; }
+.wp-finder__all { color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-underline-offset: 4px; }
+.wp-finder__email, .wp-finder__done { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: rgba(0, 0, 0, 0.18); }
+.wp-finder__done[hidden], .wp-finder__email[hidden] { display: none; }
+.wp-finder__eh { font-size: 17px; font-weight: 800; line-height: 1.2; text-transform: uppercase; color: #FFFFFF; }
+.wp-finder__done .wp-finder__eh { font-size: 16px; text-transform: none; }
+.wp-finder__et { font-size: 13.5px; line-height: 1.5; color: #E4E8E5; }
+.wp-finder__erow { display: flex; flex-direction: column; gap: 8px; }
+.wp-finder__erow input { height: 48px; padding: 0 14px; border: 0; border-radius: 0; background: #FFFFFF; color: var(--wp-ink); font: inherit; font-size: 16px; }
+.wp-finder__send { height: 48px; border: 0; background: var(--wp-cta); color: var(--wp-cta-text, #FFFFFF); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.wp-finder__send:hover { background: color-mix(in srgb, var(--wp-cta) 82%, #000000); }
+.wp-finder__send[disabled] { opacity: .6; cursor: wait; }
+.wp-finder__msg:empty { display: none; }
+.wp-finder__msg { font-size: 13px; color: #FFD9D2; }
+@media (max-width: 989px) {
+  .wp-finder__result:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
 @media (max-width: 749px) {
-  .wp-finder__card { grid-template-columns: minmax(0, 1fr); }
-  .wp-finder__q { grid-template-columns: minmax(0, 1fr); }
-  .wp-finder__panel { gap: 20px; padding: 22px 18px 20px; }
-  .wp-finder__text { font-size: 16px; }
-  .wp-finder__q { padding-top: 18px; }
-  .wp-finder__opt { min-height: 48px; padding: 6px 4px; font-size: 11.5px; letter-spacing: 0.04em; }
+  .wp-finder__head { gap: 12px; }
+  .wp-finder__bars { grid-template-columns: repeat(4, 18px); }
+  .wp-finder__opts { gap: 6px; }
+  .wp-finder__opt { min-height: 52px; padding: 6px 4px; font-size: 12px; letter-spacing: 0.04em; }
+  .wp-finder__products { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: -4px; padding-inline: 4px; }
+  .wp-finder__product { flex: 0 0 42%; scroll-snap-align: start; }
+  .wp-finder__email, .wp-finder__done { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .wp-finder__opt { transition: none; } }
 {% endstylesheet %}
@@ -95,33 +174,87 @@
 if (!customElements.get('wp-finder')) {
   customElements.define('wp-finder', class extends HTMLElement {
     connectedCallback() {
-      this.state = { act: this.dataset.act || '1', temp: this.dataset.temp || '1' };
+      this.state = { who: null, act: null, temp: null };
+      this.step = 1;
       this.querySelectorAll('[data-q]').forEach((btn) => {
-        btn.addEventListener('click', () => { this.state[btn.dataset.q] = btn.dataset.v; this.update(); });
+        btn.addEventListener('click', () => {
+          this.state[btn.dataset.q] = btn.dataset.v;
+          this.go(Number(btn.closest('[data-step]').dataset.step) + 1);
+        });
       });
-      this.update();
+      this.querySelector('[data-back]')?.addEventListener('click', () => this.go(this.step - 1));
+      this.querySelector('[data-restart]')?.addEventListener('click', () => this.go(1));
+      this.querySelector('[data-email]')?.addEventListener('submit', (e) => this.submit(e));
+      this.go(1, true);
     }
-    update() {
+    label(q) {
+      const btn = this.querySelector(`[data-q="${q}"][data-v="${this.state[q]}"]`);
+      return btn ? btn.textContent.trim() : '';
+    }
+    best() {
       const { act, temp } = this.state;
-      const labels = [];
-      this.querySelectorAll('[data-q]').forEach((btn) => {
-        const on = this.state[btn.dataset.q] === btn.dataset.v;
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (on) labels.push(btn.textContent.trim());
-      });
-      const recs = Array.from(this.querySelectorAll('.wp-finder__rec'));
-      const score = (r) => {
-        const a = r.dataset.act, t = r.dataset.temp;
-        if ((a !== 'any' && a !== act) || (t !== 'any' && t !== temp)) return -1;
-        return (a === act ? 2 : 0) + (t === temp ? 1 : 0);
-      };
       let best = null, bestScore = -1;
-      recs.forEach((r) => { const s = score(r); if (s > bestScore) { best = r; bestScore = s; } });
-      if (!best) best = recs[0];
-      if (!best) return;
-      const id = best.dataset.rec;
-      this.querySelectorAll('[data-rec]').forEach((el) => { el.hidden = el.dataset.rec !== id; });
-      best.querySelectorAll('[data-for]').forEach((el) => { el.textContent = labels.join(', '); });
+      this.querySelectorAll('.wp-finder__rec').forEach((r) => {
+        const a = r.dataset.act, t = r.dataset.temp;
+        if ((a !== 'any' && a !== act) || (t !== 'any' && t !== temp)) return;
+        const s = (a === act ? 2 : 0) + (t === temp ? 1 : 0);
+        if (s > bestScore) { best = r; bestScore = s; }
+      });
+      return best || this.querySelector('.wp-finder__rec');
+    }
+    go(step, quiet) {
+      this.step = Math.max(1, Math.min(4, step));
+      this.querySelectorAll('[data-step]').forEach((el) => { el.hidden = Number(el.dataset.step) !== this.step; });
+      this.querySelectorAll('[data-bar]').forEach((el) => el.classList.toggle('is-on', Number(el.dataset.bar) <= this.step));
+      const count = this.querySelector('[data-count]');
+      if (count) count.textContent = this.step < 4 ? `${this.step} / 3` : '';
+      const back = this.querySelector('[data-back]');
+      if (back) back.hidden = this.step === 1 || this.step === 4;
+      this.querySelectorAll('[data-q]').forEach((btn) => btn.setAttribute('aria-pressed', this.state[btn.dataset.q] === btn.dataset.v ? 'true' : 'false'));
+      if (this.step === 4) this.showResult();
+      if (!quiet) {
+        const target = this.querySelector(`[data-step="${this.step}"] button, [data-step="${this.step}"] .wp-finder__title`);
+        if (target) { if (!target.matches('button')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      }
+    }
+    showResult() {
+      const rec = this.best();
+      if (!rec) return;
+      this.rec = rec;
+      this.querySelectorAll('.wp-finder__rec').forEach((r) => { r.hidden = r !== rec; });
+      const g = this.state.who || '3';
+      const handle = rec.getAttribute('data-col-' + g) || rec.getAttribute('data-col-3');
+      const url = rec.getAttribute('data-url-' + g) || rec.getAttribute('data-url-3') || '#';
+      this.querySelectorAll('[data-col]').forEach((ul) => { ul.hidden = ul.dataset.col !== handle; });
+      const all = this.querySelector('[data-all]');
+      if (all) { all.href = url; all.hidden = url === '#'; }
+      rec.querySelectorAll('[data-for]').forEach((el) => { el.textContent = [this.label('who'), this.label('act'), this.label('temp')].filter(Boolean).join(', '); });
+    }
+    async submit(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const input = form.querySelector('input[type="email"]');
+      const msg = form.querySelector('[data-msg]');
+      const btn = form.querySelector('button[type="submit"]');
+      const email = input.value.trim();
+      msg.textContent = '';
+      if (!input.checkValidity() || !email) { msg.textContent = input.validationMessage || 'Enter your email.'; input.focus(); return; }
+      if (!this.dataset.key || !this.dataset.list) { msg.textContent = 'Signup is not set up yet.'; return; }
+      btn.disabled = true;
+      const title = this.rec ? this.rec.querySelector('.wp-finder__title')?.textContent.trim() : '';
+      const body = { data: { type: 'subscription', attributes: { custom_source: 'Layer Finder', profile: { data: { type: 'profile', attributes: { email,
+        properties: { layer_finder_for: this.label('who'), layer_finder_activity: this.label('act'), layer_finder_cold: this.label('temp'), layer_finder_result: title } } } } },
+        relationships: { list: { data: { type: 'list', id: this.dataset.list } } } } };
+      try {
+        const res = await fetch(`https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(this.dataset.key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-10-15' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        const done = this.querySelector('[data-done]');
+        if (done) done.hidden = false;
+      } catch (err) {
+        msg.textContent = 'Something went wrong. Please try again.';
+      } finally { btn.disabled = false; }
     }
   });
 }
@@ -146,7 +279,35 @@ if (!customElements.get('wp-finder')) {
     },
     {
       "type": "header",
-      "content": "Question 1"
+      "content": "Question 1: who"
+    },
+    {
+      "type": "text",
+      "id": "q0",
+      "label": "Question",
+      "default": "Who are you shopping for?"
+    },
+    {
+      "type": "text",
+      "id": "who_1",
+      "label": "Option 1",
+      "default": "Men"
+    },
+    {
+      "type": "text",
+      "id": "who_2",
+      "label": "Option 2",
+      "default": "Women"
+    },
+    {
+      "type": "text",
+      "id": "who_3",
+      "label": "Option 3",
+      "default": "Both"
+    },
+    {
+      "type": "header",
+      "content": "Question 2: activity"
     },
     {
       "type": "text",
@@ -190,11 +351,12 @@ if (!customElements.get('wp-finder')) {
           "label": "Option 3"
         }
       ],
-      "default": "2"
+      "default": "2",
+      "info": "No longer used: the finder starts with no answer picked."
     },
     {
       "type": "header",
-      "content": "Question 2"
+      "content": "Question 3: cold"
     },
     {
       "type": "text",
@@ -238,7 +400,8 @@ if (!customElements.get('wp-finder')) {
           "label": "Option 3"
         }
       ],
-      "default": "2"
+      "default": "2",
+      "info": "No longer used: the finder starts with no answer picked."
     },
     {
       "type": "header",
@@ -249,6 +412,46 @@ if (!customElements.get('wp-finder')) {
       "id": "result_label",
       "label": "Answer label",
       "default": "Your layer"
+    },
+    {
+      "type": "header",
+      "content": "Email signup"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_public_key",
+      "label": "Klaviyo public API key",
+      "info": "The 6-character Site ID from Klaviyo, Settings, API keys."
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo list ID",
+      "info": "Signups join this list. The answers are saved on the profile as layer_finder_for, layer_finder_activity, layer_finder_cold and layer_finder_result."
+    },
+    {
+      "type": "text",
+      "id": "email_heading",
+      "label": "Heading",
+      "default": "Get your layering plan"
+    },
+    {
+      "type": "textarea",
+      "id": "email_text",
+      "label": "Text",
+      "default": "We'll email the picks for your answers, plus Woolpower news. Unsubscribe anytime."
+    },
+    {
+      "type": "text",
+      "id": "email_button",
+      "label": "Button label",
+      "default": "Send my plan"
+    },
+    {
+      "type": "textarea",
+      "id": "email_success_text",
+      "label": "Thank-you message",
+      "default": "Check your inbox. Your layering plan is on its way."
     },
     {
       "type": "paragraph",
@@ -552,12 +755,33 @@ if (!customElements.get('wp-finder')) {
           "type": "text",
           "id": "button_label",
           "label": "Button label",
-          "default": "Shop 200"
+          "default": "Shop 200",
+          "info": "No longer shown. The result links to the collection instead."
         },
         {
           "type": "url",
           "id": "button_link",
           "label": "Button link"
+        },
+        {
+          "type": "header",
+          "content": "Products to show"
+        },
+        {
+          "type": "collection",
+          "id": "collection_men",
+          "label": "Collection for Men"
+        },
+        {
+          "type": "collection",
+          "id": "collection_women",
+          "label": "Collection for Women"
+        },
+        {
+          "type": "collection",
+          "id": "collection_both",
+          "label": "Collection for Both",
+          "info": "Also used when the Men or Women collection is empty."
         }
       ]
     }
