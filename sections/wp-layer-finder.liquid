@@ -5,7 +5,7 @@
         {%- for block in section.blocks -%}
           <span class="wp-finder__img" data-rec="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
             {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 990px) 560px, (min-width: 750px) 42vw, 100vw', alt: block.settings.title }}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1490px) 400px, (min-width: 750px) 27vw, 100vw', alt: block.settings.title }}
             {%- else -%}
               {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
@@ -56,9 +56,9 @@
 
 {% stylesheet %}
 /* "Shop window" layout: the answer's photo fills the left, the answer leads the panel, the two questions sit under it. */
-.wp-finder__card { --wp-finder-bg: var(--wp-card-user, var(--wp-forest)); display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); overflow: hidden; border-radius: var(--wp-radius); background: var(--wp-finder-bg); color: #E4E8E5; scroll-margin-top: 100px; }
-.wp-finder__media { position: relative; min-height: 380px; background: #FFFFFF; }
-.wp-finder__img { position: absolute; inset: 0; display: block; }
+.wp-finder__card { --wp-finder-bg: var(--wp-card-user, var(--wp-forest)); display: grid; grid-template-columns: clamp(280px, 27vw, 400px) minmax(0, 1fr); overflow: hidden; border-radius: var(--wp-radius); background: var(--wp-finder-bg); color: #E4E8E5; scroll-margin-top: 100px; }
+.wp-finder__media { display: flex; align-items: center; background: #FFFFFF; }
+.wp-finder__img { display: block; width: 100%; aspect-ratio: 4 / 5; }
 .wp-finder__img[hidden] { display: none; }
 .wp-finder__img img, .wp-finder__img .placeholder-svg { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .wp-finder__img .placeholder-svg { background: #DDE3E6; fill: #9AA5AA; }
@@ -83,8 +83,6 @@
 @media (max-width: 749px) {
   .wp-finder__card { grid-template-columns: minmax(0, 1fr); }
   .wp-finder__q { grid-template-columns: minmax(0, 1fr); }
-  .wp-finder__media { min-height: 0; height: min(72vw, 300px); }
-  .wp-finder__img img { object-position: center 20%; }
   .wp-finder__panel { gap: 20px; padding: 22px 18px 20px; }
   .wp-finder__text { font-size: 16px; }
   .wp-finder__q { padding-top: 18px; }
