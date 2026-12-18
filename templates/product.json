@@ -110,15 +110,6 @@
             "swym_custom_css": ""
           }
         },
-        "wp_pairing_DhtVLh": {
-          "type": "wp_pairing",
-          "settings": {
-            "heading": "Wear it with",
-            "product": "mens-balaclava-lite",
-            "note": "Base layer under it"
-          },
-          "disabled": true
-        },
         "delivery": {
           "type": "wp_delivery",
           "settings": {
@@ -126,15 +117,6 @@
             "line_2": "<strong>30-day returns</strong> on unworn items with tags",
             "line_3": "<strong>Made in Östersund, Sweden</strong>"
           }
-        },
-        "pairing": {
-          "type": "wp_pairing",
-          "settings": {
-            "heading": "Wear it with",
-            "product": "",
-            "note": "Base layer under it"
-          },
-          "disabled": true
         },
         "details": {
           "type": "wp_accordion",
@@ -192,8 +174,34 @@
             "open": false
           }
         },
+        "candy_rack_product_placement_button_t9Wd6H": {
+          "type": "shopify://apps/candy-rack/blocks/product-placement-button/cb9c657f-334f-4905-80c2-f69cca01460c",
+          "settings": {
+            "title_text": "Get extras for your product",
+            "subtitle_text": "",
+            "atc_button_layout_text_label": "Add",
+            "button_show_more_text": "Show more",
+            "button_show_less_text": "Show less",
+            "image_size": "small",
+            "button_style": "solid_button",
+            "button_size": "small_button",
+            "clickable_product": true,
+            "max_products": 5,
+            "corner_radius": 0,
+            "background_color": "#FFFFFF",
+            "text_color": "#282A2C",
+            "solid_button_background_color": "#282A2C",
+            "solid_button_label_color": "#FFFFFF",
+            "outline_button_color": "#282A2C",
+            "top_padding": 24,
+            "bottom_padding": 24,
+            "specific_offer_id": "",
+            "custom_css": ""
+          }
+        },
         "disclosures": {
           "type": "wp_disclosures",
+          "disabled": true,
           "settings": {}
         }
       },
@@ -205,14 +213,13 @@
         "variants",
         "buy",
         "wishlist_plus_wishlist_pdp_button_WGxLdz",
-        "wp_pairing_DhtVLh",
         "delivery",
-        "pairing",
         "details",
         "specs",
         "fit",
         "care",
         "shipping",
+        "candy_rack_product_placement_button_t9Wd6H",
         "disclosures"
       ],
       "settings": {
@@ -223,6 +230,7 @@
         "zoom_label": "Click to zoom",
         "sticky_mobile_bar": true,
         "low_stock_threshold": 3,
+        "low_stock_message": "Only [count] left in this size",
         "background_color": "",
         "style_heading_color": "",
         "style_text_color": "",
@@ -284,6 +292,7 @@
         "f3",
         "f4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "",
@@ -310,8 +319,7 @@
         "style_button_case": "upper",
         "padding_top": 48,
         "padding_bottom": 48
-      },
-      "disabled": true
+      }
     },
     "layering": {
       "type": "wp-layer-builder",
