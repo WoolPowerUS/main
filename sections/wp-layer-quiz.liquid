@@ -322,7 +322,7 @@ wp-layer-quiz { display: block; }
 @media (max-width: 1199px) { .wp-quiz__list { grid-template-columns: repeat(min(var(--wp-quiz-cols, 3), 3), minmax(0, 1fr)); } }
 @media (max-width: 989px) { .wp-quiz__list { grid-template-columns: repeat(min(var(--wp-quiz-cols, 2), 2), minmax(0, 1fr)); } }
 @media (max-width: 599px) { .wp-quiz__list { grid-template-columns: minmax(0, 1fr); } }
-.wp-quiz__slot { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--wp-radius); background: var(--wp-card); border: 2px solid transparent; transition: border-color 0.15s; }
+.wp-quiz__slot { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--wp-radius); background: var(--wp-card); transition: border-color 0.15s; }
 .wp-quiz__slot:has(.wp-quiz__check:checked) { border-color: var(--wp-ink); }
 .wp-quiz__slot:not(:has(.wp-quiz__check:checked)) :is(.wp-quiz__img, .wp-quiz__name, .wp-quiz__note, .wp-quiz__price, .wp-quiz__opts-wrap) { opacity: 0.55; }
 .wp-quiz__group { padding: 14px 52px 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp-forest); }
