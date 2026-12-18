@@ -1,0 +1,138 @@
+{%- doc -%}
+  Renders one card of the How to layer it section: picture, layer label, title, note,
+  price and, when shopping is on, a tick box with its own color and size pickers.
+  The card carries its product id, layer and men's or women's line as data
+  attributes so the section script can choose which cards to show.
+
+  @param {object} p - The product
+  @param {string} item_id - Unique id prefix for the card's inputs
+  @param {string} slot - The product's layer, from wp-layer-slot
+  @param {string} gender - m, w or u (neither)
+  @param {string} label - Layer label shown above the title
+  @param {string} [note] - Short line under the title
+  @param {boolean} [current] - True for the product being viewed
+  @param {boolean} [candidate] - True for a partner card the script may swap in or out
+  @param {boolean} [hidden] - Render the card hidden
+  @param {boolean} shop_enabled - Shopping controls are on
+  @param {object} ss - The section settings
+  @param {string[]} color_names - Lower-case option names that count as color
+  @param {string[]} size_names - Lower-case option names that count as size
+
+  @example
+  {% render 'wp-layer-card', p: product, item_id: 'x-1', slot: 'mid', gender: 'w', label: 'Mid layer', current: true, shop_enabled: true, ss: section.settings, color_names: color_names, size_names: size_names %}
+{%- enddoc -%}
+{%- liquid
+  assign v0 = p.selected_or_first_available_variant
+  assign can_shop = false
+  if shop_enabled and p.available
+    assign can_shop = true
+  endif
+-%}
+<li class="wp-layers__item{% if current %} is-current{% endif %}{% if can_shop %} is-shoppable{% endif %}" data-product-id="{{ p.id }}" data-slot="{{ slot }}" data-gender="{{ gender }}" data-available="{{ p.available }}"{% if candidate %} data-candidate{% endif %}{% if can_shop %} data-layer data-title="{{ p.title | escape }}"{% endif %}{% if hidden %} hidden{% endif %}>
+  {%- if current and ss.current_tag != blank -%}
+    <span class="wp-layers__tag">{{ ss.current_tag | escape }}</span>
+  {%- endif -%}
+  {%- if can_shop -%}
+    <input type="checkbox" class="wp-layers__check" id="{{ item_id }}-pick" data-pick checked>
+    <label for="{{ item_id }}-pick" class="wp-layers__pick"><span class="wp-visually-hidden">{{ ss.include_label | default: 'Include' }} {{ p.title | escape }}</span></label>
+  {%- endif -%}
+  <a href="{{ p.url }}" class="wp-layers__link" {% if current %}aria-current="page"{% endif %}>
+    <span class="wp-media wp-layers__img" data-img>
+      {%- if p.featured_media -%}
+        {{ p.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </span>
+    <span class="wp-layers__text">
+      {%- if label != blank -%}<span class="wp-layers__step">{{ label | escape }}</span>{%- endif -%}
+      <strong>{% if current and ss.current_prefix != blank %}{{ ss.current_prefix }} {% endif %}{{ p.title }}</strong>
+      {%- if note != blank -%}<span>{{ note | escape }}</span>{%- endif -%}
+      <span class="wp-layers__price" data-price>{{ v0.price | default: p.price | money }}</span>
+    </span>
+  </a>
+  {%- if shop_enabled and p.available == false -%}
+    <p class="wp-layers__soldout">{{ ss.sold_out_label }}</p>
+  {%- endif -%}
+  {%- if can_shop -%}
+    {%- unless p.has_only_default_variant -%}
+      <div class="wp-layers__opts">
+        {%- for option in p.options_with_values -%}
+          {%- liquid
+            assign oname = option.name | downcase | strip
+            assign is_color = false
+            for n in color_names
+              assign n = n | strip
+              if oname == n
+                assign is_color = true
+              endif
+            endfor
+            assign is_size = false
+            for n in size_names
+              assign n = n | strip
+              if oname == n
+                assign is_size = true
+              endif
+            endfor
+            if option.values.size == 1
+              assign is_size = false
+            endif
+            assign preset = v0.options[forloop.index0]
+            if is_size and ss.require_size
+              unless current and p.selected_variant
+                assign preset = ''
+              endunless
+            endif
+            assign style = ss.size_style
+            if is_color
+              assign style = ss.color_style
+            endif
+          -%}
+          <fieldset class="wp-layers__opt{% if is_color %} wp-layers__opt--color{% endif %}" data-option-index="{{ forloop.index0 }}"{% if is_size %} data-size{% endif %}>
+            <legend>{{ option.name }}: <span data-option-label>{{ preset }}</span></legend>
+            {%- if style == 'dropdown' -%}
+              <div class="wp-layers__select-wrap">
+                <select class="wp-layers__select" data-option-select aria-label="{{ option.name | escape }}">
+                  {%- if preset == '' -%}<option value="">{{ ss.choose_label | default: 'Choose' }}</option>{%- endif -%}
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if value == preset %}selected{% endif %}>{{ value }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- else -%}
+              <div class="wp-layers__values">
+                {%- for value in option.values -%}
+                  {%- capture input_id -%}{{ item_id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
+                  <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="{{ item_id }}-{{ option.position }}" value="{{ value | escape }}" {% if value == preset %}checked{% endif %}>
+                  {%- if is_color and style == 'swatch' -%}
+                    {%- liquid
+                      assign sw_image = nil
+                      if value.swatch.image and value.swatch.color == blank
+                        assign sw_image = value.swatch.image
+                      endif
+                    -%}
+                    {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
+                    <label for="{{ input_id }}" class="wp-layers__swatch" title="{{ value | escape }}">
+                      {%- if sw_image -%}
+                        <span class="wp-layers__swatch-fill">{{ sw_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', width: 40, height: 40 }}</span>
+                      {%- else -%}
+                        <span class="wp-layers__swatch-fill" style="background: {{ hex | strip }}"></span>
+                      {%- endif -%}
+                      <span class="wp-visually-hidden">{{ value }}</span>
+                    </label>
+                  {%- else -%}
+                    <label for="{{ input_id }}" class="wp-layers__chip">{{ value }}</label>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </fieldset>
+        {%- endfor -%}
+      </div>
+    {%- endunless -%}
+    <p class="wp-layers__msg" data-msg role="status" hidden></p>
+    <script type="application/json" data-variants>
+      [{%- for v in p.variants -%}{"id":{{ v.id }},"available":{{ v.available | json }},"price":{{ v.price }},"options":{{ v.options | json }},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 240 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+    </script>
+  {%- endif -%}
+</li>

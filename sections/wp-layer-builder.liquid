@@ -1,144 +1,114 @@
+{% comment %}
+  Section contract.
+  How to layer it, for the product page. Card 1 is the product being viewed. Cards 2
+  and 3 are products from other layers of the Woolpower system (base, mid, feet, head)
+  in the same men's or women's line. The page first shows two picks from the section's
+  Backup products, then the script asks Shopify's product recommendations (complementary
+  first, then related) for better partners and swaps them in. Extras (wrist gaiters,
+  Belly Warmer, Sit Pad) are never partners.
+  @example
+  <!-- Add to the product template; set Backup products to a few base, mid, sock and headwear picks for each line. -->
+{% endcomment %}
 {%- liquid
   assign ss = section.settings
   assign shop_enabled = ss.enable_cart
   assign color_names = ss.color_option_names | default: 'Color, Colour, Färg' | downcase | split: ','
   assign size_names = ss.size_option_names | default: 'Size, Storlek' | downcase | split: ','
-  assign product_count = 0
-  for block in section.blocks
-    if block.settings.product != blank
-      assign product_count = product_count | plus: 1
+-%}
+{%- if recommendations.performed -%}
+  {%- comment -%} Recommendations response: partner candidates only, for the script to choose from. {%- endcomment -%}
+  <ol data-candidates hidden>
+    {%- for p in recommendations.products -%}
+      {%- capture slot -%}{% render 'wp-layer-slot', product: p %}{%- endcapture -%}
+      {%- if slot == 'extras' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign t = p.title | downcase
+        assign gender = 'u'
+        if t contains "women's" or t contains 'women’s' or t contains "w's"
+          assign gender = 'w'
+        elsif t contains "men's" or t contains 'men’s' or t contains "m's"
+          assign gender = 'm'
+        endif
+        assign key = slot | replace: 'base_top', 'base' | replace: 'base_bottom', 'base'
+        assign label_key = 'label_' | append: key
+        assign note_key = 'note_' | append: key
+        assign item_id = section.id | append: '-' | append: p.id
+      -%}
+      {% render 'wp-layer-card', p: p, item_id: item_id, slot: slot, gender: gender, label: ss[label_key], note: ss[note_key], candidate: true, hidden: true, shop_enabled: shop_enabled, ss: ss, color_names: color_names, size_names: size_names %}
+    {%- endfor -%}
+  </ol>
+{%- else -%}
+{%- liquid
+  assign hide = false
+  if product == blank
+    assign hide = true
+  endif
+  for hp in ss.hide_on
+    if hp.id == product.id
+      assign hide = true
     endif
   endfor
-  if product_count == 0
-    assign shop_enabled = false
+
+  if hide == false
+    capture current_slot
+      render 'wp-layer-slot', product: product
+    endcapture
+    assign t = product.title | downcase
+    assign current_gender = 'u'
+    if t contains "women's" or t contains 'women’s' or t contains "w's"
+      assign current_gender = 'w'
+    elsif t contains "men's" or t contains 'men’s' or t contains "m's"
+      assign current_gender = 'm'
+    endif
   endif
 -%}
+{%- unless hide -%}
 <div class="wp wp-layers wp--case-{{ ss.style_heading_case }} wp--align-{{ ss.style_align }} wp--width-{{ ss.style_width }} wp--size-{{ ss.style_heading_size }} wp--btn-{{ ss.style_button_look }} wp--btn-{{ ss.style_button_shape }} wp--btn-{{ ss.style_button_size }} wp--btn-case-{{ ss.style_button_case }}" id="wp-{{ section.id }}" style="--wp-section-bg: {{ ss.background_color }}; --wp-pt: {{ ss.padding_top }}px; --wp-pb: {{ ss.padding_bottom }}px; --wp-radius: {{ ss.style_radius }}px;{%- if ss.style_heading_color != blank %} --wp-heading-user: {{ ss.style_heading_color }};{%- endif -%}{%- if ss.style_text_color != blank %} --wp-text: {{ ss.style_text_color }}; --wp-text-user: {{ ss.style_text_color }};{%- endif -%}{%- if ss.style_accent_color != blank %} --wp-cta: {{ ss.style_accent_color }};{%- endif -%}{%- if ss.style_button_text_color != blank %} --wp-cta-text: {{ ss.style_button_text_color }};{%- endif -%}{%- if ss.style_card_color != blank %} --wp-card: {{ ss.style_card_color }}; --wp-card-user: {{ ss.style_card_color }};{%- endif -%}">
-  <wp-layer-kit class="wp__inner">
+  <wp-layer-kit class="wp__inner" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}" data-slot="{{ current_slot }}" data-gender="{{ current_gender }}"{% if ss.use_recommendations %} data-recs-url="{{ routes.product_recommendations_url }}"{% endif %}>
     <div style="margin-bottom: 24px">
       {%- if ss.heading != blank -%}<h2 class="wp-h2">{{ ss.heading }}</h2>{%- endif -%}
       {%- if ss.text != blank -%}<p style="margin: 6px 0 0">{{ ss.text }}</p>{%- endif -%}
     </div>
-    <ol class="wp-layers__list{% if shop_enabled %} wp-layers__list--shop{% endif %}">
-      {%- for block in section.blocks -%}
+    <ol class="wp-layers__list{% if shop_enabled %} wp-layers__list--shop{% endif %}" data-list>
+      {%- liquid
+        assign key = current_slot | replace: 'base_top', 'base' | replace: 'base_bottom', 'base'
+        assign label_key = 'label_' | append: key
+        assign note_key = 'note_' | append: key
+        assign item_id = section.id | append: '-' | append: product.id
+      -%}
+      {% render 'wp-layer-card', p: product, item_id: item_id, slot: current_slot, gender: current_gender, label: ss[label_key], note: ss[note_key], current: true, shop_enabled: shop_enabled, ss: ss, color_names: color_names, size_names: size_names %}
+      {%- comment -%} Backup partners: the first two from different layers show until recommendations arrive. {%- endcomment -%}
+      {%- liquid
+        assign shown = 0
+        assign first_slot = ''
+      -%}
+      {%- for p in ss.fallback_products -%}
+        {%- if p.id == product.id or p.available == false -%}{%- continue -%}{%- endif -%}
+        {%- capture slot -%}{% render 'wp-layer-slot', product: p %}{%- endcapture -%}
+        {%- if slot == 'extras' or slot == current_slot -%}{%- continue -%}{%- endif -%}
         {%- liquid
-          assign p = block.settings.product
-          assign current = false
-          if product and p != blank and p.id == product.id
-            assign current = true
+          assign t = p.title | downcase
+          assign gender = 'u'
+          if t contains "women's" or t contains 'women’s' or t contains "w's"
+            assign gender = 'w'
+          elsif t contains "men's" or t contains 'men’s' or t contains "m's"
+            assign gender = 'm'
           endif
-          assign v0 = p.selected_or_first_available_variant
-          assign item_id = section.id | append: '-' | append: block.id
-          assign can_shop = false
-          if shop_enabled and p != blank and p.available
-            assign can_shop = true
+          if gender != 'u' and current_gender != 'u' and gender != current_gender
+            continue
           endif
+          assign is_hidden = true
+          if shown < 2 and slot != first_slot
+            assign is_hidden = false
+            assign shown = shown | plus: 1
+            assign first_slot = slot
+          endif
+          assign key = slot | replace: 'base_top', 'base' | replace: 'base_bottom', 'base'
+          assign label_key = 'label_' | append: key
+          assign note_key = 'note_' | append: key
+          assign item_id = section.id | append: '-' | append: p.id
         -%}
-        <li class="wp-layers__item{% if current %} is-current{% endif %}{% if can_shop %} is-shoppable{% endif %}" {{ block.shopify_attributes }}{% if can_shop %} data-layer data-title="{{ p.title | escape }}"{% endif %}>
-          {%- if can_shop -%}
-            <input type="checkbox" class="wp-layers__check" id="{{ item_id }}-pick" data-pick {% if block.settings.preselect %}checked{% endif %}>
-            <label for="{{ item_id }}-pick" class="wp-layers__pick"><span class="wp-visually-hidden">{{ ss.include_label | default: 'Include' }} {{ p.title | escape }}</span></label>
-          {%- endif -%}
-          <a href="{{ p.url | default: '#' }}" class="wp-layers__link" {% if current %}aria-current="page"{% endif %}>
-            <span class="wp-media wp-layers__img" data-img>
-              {%- if p.featured_media -%}
-                {{ p.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}
-              {%- else -%}
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-              {%- endif -%}
-            </span>
-            <span class="wp-layers__text">
-              <span class="wp-layers__step">{{ block.settings.step }}</span>
-              <strong>{% if current %}{{ ss.current_prefix }} {% endif %}{{ p.title | default: 'Choose a product' }}</strong>
-              {%- if block.settings.note != blank -%}<span>{{ block.settings.note }}</span>{%- endif -%}
-              {%- if p != blank -%}<span class="wp-layers__price" data-price>{{ v0.price | default: p.price | money }}</span>{%- endif -%}
-            </span>
-          </a>
-          {%- if p != blank and shop_enabled and p.available == false -%}
-            <p class="wp-layers__soldout">{{ ss.sold_out_label }}</p>
-          {%- endif -%}
-          {%- if can_shop -%}
-            {%- unless p.has_only_default_variant -%}
-              <div class="wp-layers__opts">
-                {%- for option in p.options_with_values -%}
-                  {%- liquid
-                    assign oname = option.name | downcase | strip
-                    assign is_color = false
-                    for n in color_names
-                      assign n = n | strip
-                      if oname == n
-                        assign is_color = true
-                      endif
-                    endfor
-                    assign is_size = false
-                    for n in size_names
-                      assign n = n | strip
-                      if oname == n
-                        assign is_size = true
-                      endif
-                    endfor
-                    if option.values.size == 1
-                      assign is_size = false
-                    endif
-                    assign preset = v0.options[forloop.index0]
-                    if is_size and ss.require_size
-                      unless current and p.selected_variant
-                        assign preset = ''
-                      endunless
-                    endif
-                    assign style = ss.size_style
-                    if is_color
-                      assign style = ss.color_style
-                    endif
-                  -%}
-                  <fieldset class="wp-layers__opt{% if is_color %} wp-layers__opt--color{% endif %}" data-option-index="{{ forloop.index0 }}"{% if is_size %} data-size{% endif %}>
-                    <legend>{{ option.name }}: <span data-option-label>{{ preset }}</span></legend>
-                    {%- if style == 'dropdown' -%}
-                      <div class="wp-layers__select-wrap">
-                        <select class="wp-layers__select" data-option-select aria-label="{{ option.name | escape }}">
-                          {%- if preset == '' -%}<option value="">{{ ss.choose_label | default: 'Choose' }}</option>{%- endif -%}
-                          {%- for value in option.values -%}
-                            <option value="{{ value | escape }}" {% if value == preset %}selected{% endif %}>{{ value }}</option>
-                          {%- endfor -%}
-                        </select>
-                      </div>
-                    {%- else -%}
-                      <div class="wp-layers__values">
-                        {%- for value in option.values -%}
-                          {%- capture input_id -%}{{ item_id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
-                          <input type="radio" class="wp-visually-hidden" id="{{ input_id }}" name="{{ item_id }}-{{ option.position }}" value="{{ value | escape }}" {% if value == preset %}checked{% endif %}>
-                          {%- if is_color and style == 'swatch' -%}
-                            {%- liquid
-                              assign sw_image = nil
-                              if value.swatch.image and value.swatch.color == blank
-                                assign sw_image = value.swatch.image
-                              endif
-                            -%}
-                            {%- capture hex -%}{% render 'wp-color-hex', value: value, swatch: value.swatch %}{%- endcapture -%}
-                            <label for="{{ input_id }}" class="wp-layers__swatch" title="{{ value | escape }}">
-                              {%- if sw_image -%}
-                                <span class="wp-layers__swatch-fill">{{ sw_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', width: 40, height: 40 }}</span>
-                              {%- else -%}
-                                <span class="wp-layers__swatch-fill" style="background: {{ hex | strip }}"></span>
-                              {%- endif -%}
-                              <span class="wp-visually-hidden">{{ value }}</span>
-                            </label>
-                          {%- else -%}
-                            <label for="{{ input_id }}" class="wp-layers__chip">{{ value }}</label>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      </div>
-                    {%- endif -%}
-                  </fieldset>
-                {%- endfor -%}
-              </div>
-            {%- endunless -%}
-            <p class="wp-layers__msg" data-msg role="status" hidden></p>
-            <script type="application/json" data-variants>
-              [{%- for v in p.variants -%}{"id":{{ v.id }},"available":{{ v.available | json }},"price":{{ v.price }},"options":{{ v.options | json }},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 240 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
-            </script>
-          {%- endif -%}
-        </li>
+        {% render 'wp-layer-card', p: p, item_id: item_id, slot: slot, gender: gender, label: ss[label_key], note: ss[note_key], candidate: true, hidden: is_hidden, shop_enabled: shop_enabled, ss: ss, color_names: color_names, size_names: size_names %}
       {%- endfor -%}
     </ol>
 
@@ -160,12 +130,20 @@
     {%- endif -%}
   </wp-layer-kit>
 </div>
+{%- endunless -%}
+{%- endif -%}
 
 {% stylesheet %}
 .wp-layers__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .wp-layers__item { position: relative; display: flex; flex-direction: column; border-radius: var(--wp-radius); background: var(--wp-card); border: 2px solid transparent; transition: border-color 0.15s, opacity 0.15s; }
 .wp-layers__item:hover { border-color: var(--wp-line); }
 .wp-layers__item.is-current { border-color: var(--wp-ink); }
+.wp-layers__item[hidden] { display: none; }
+.wp-layers__list:has(.wp-layers__tag) { padding-top: 11px; }
+.wp-layers__tag { position: absolute; top: -11px; left: 12px; z-index: 2; padding: 3px 8px; background: var(--wp-ink); color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; }
+.wp-layers__list.is-swapping .wp-layers__item[data-candidate] { opacity: 0; }
+.wp-layers__item[data-candidate] { transition: border-color 0.15s, opacity 0.25s; }
+@media (prefers-reduced-motion: reduce) { .wp-layers__item[data-candidate] { transition: none; } }
 .wp-layers__link { display: flex; align-items: center; gap: 16px; padding: 12px; color: var(--wp-text); text-decoration: none; }
 .wp-layers__list--shop .wp-layers__item.is-shoppable .wp-layers__link { padding-right: 52px; }
 .wp-layers__img { flex: none; width: 96px; height: 120px; border-radius: 8px; }
@@ -229,31 +207,128 @@ input:checked + .wp-layers__swatch .wp-layers__swatch-fill { outline-color: var(
 if (!customElements.get('wp-layer-kit')) {
   customElements.define('wp-layer-kit', class extends HTMLElement {
     connectedCallback() {
-      const s = this.querySelector('[data-settings]');
-      if (!s) return;
-      this.settings = this.parseJson(s, null);
+      if (this.ready) return;
+      this.ready = true;
+      this.settings = this.parseJson(this.querySelector('[data-settings]'), null);
+      this.list = this.querySelector('[data-list]');
+      this.bound = new WeakSet();
+      this.items = [];
+      if (!this.list) return;
+      // Backup partners from the section settings. Show the best two by the same rules as recommendations.
+      this.backups = [...this.list.querySelectorAll(':scope > [data-candidate]')];
+      this.show(this.choose(this.backups));
+      this.list.addEventListener('change', () => { this.touched = true; });
+      if (this.settings) {
+        this.querySelector('[data-add-all]')?.addEventListener('click', (e) => {
+          this.items.forEach((i) => { if (i.check) i.check.checked = true; });
+          this.summarize();
+          this.add(this.items, e.currentTarget);
+        });
+        this.querySelector('[data-add-selected]')?.addEventListener('click', (e) => {
+          this.add(this.items.filter((i) => !i.check || i.check.checked), e.currentTarget);
+        });
+      }
+      this.setup();
+      if (this.dataset.recsUrl) {
+        if ('IntersectionObserver' in window) {
+          this.io = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) { this.io.disconnect(); this.loadRecs(); }
+          }, { rootMargin: '600px 0px' });
+          this.io.observe(this);
+        } else { this.loadRecs(); }
+      }
+    }
+    disconnectedCallback() {
+      this.io?.disconnect();
+      this.abort?.abort();
+    }
+    setup() {
       if (!this.settings) return;
-      this.items = [...this.querySelectorAll('[data-layer]')].map((el) => {
+      this.items = [...this.list.querySelectorAll(':scope > [data-layer]:not([hidden])')].map((el) => {
         const item = { el, title: el.dataset.title, variants: this.parseJson(el.querySelector('[data-variants]'), []), check: el.querySelector('[data-pick]') };
         const img = el.querySelector('[data-img] img');
         if (img) item.img = img;
-        el.addEventListener('change', (e) => {
-          if (e.target !== item.check && item.check && !item.check.checked) item.check.checked = true;
-          this.update(item);
-          this.summarize();
-        });
+        if (!this.bound.has(el)) {
+          this.bound.add(el);
+          el.addEventListener('change', (e) => {
+            const it = this.items.find((i) => i.el === el);
+            if (!it) return;
+            if (e.target !== it.check && it.check && !it.check.checked) it.check.checked = true;
+            this.update(it);
+            this.summarize();
+          });
+        }
         this.update(item, true);
         return item;
       });
-      this.querySelector('[data-add-all]')?.addEventListener('click', (e) => {
-        this.items.forEach((i) => { if (i.check) i.check.checked = true; });
-        this.summarize();
-        this.add(this.items, e.currentTarget);
-      });
-      this.querySelector('[data-add-selected]')?.addEventListener('click', (e) => {
-        this.add(this.items.filter((i) => !i.check || i.check.checked), e.currentTarget);
-      });
       this.summarize();
+    }
+    // A partner must come from another layer than the product being viewed, never be an extra
+    // (wrist gaiters, Belly Warmer, Sit Pad), be in stock and match the men's or women's line.
+    allowed(el) {
+      const d = el.dataset;
+      const me = this.dataset;
+      if (d.productId === me.productId || d.slot === 'extras' || d.slot === me.slot || d.available !== 'true') return false;
+      return d.gender === 'u' || me.gender === 'u' || d.gender === me.gender;
+    }
+    // Two partners from two different layers, at least one of them clothing, in system order.
+    choose(pool) {
+      const order = ['base_top', 'base_bottom', 'mid', 'feet', 'head'];
+      const core = (el) => ['base_top', 'base_bottom', 'mid'].includes(el.dataset.slot);
+      const ok = pool.filter((el) => this.allowed(el));
+      const first = ok[0];
+      if (!first) return [];
+      let second = ok.find((el) => el.dataset.slot !== first.dataset.slot);
+      if (!core(first) && !(second && core(second))) {
+        const c = ok.find(core);
+        if (c) second = c;
+      }
+      return [first, second].filter(Boolean).sort((a, b) => order.indexOf(a.dataset.slot) - order.indexOf(b.dataset.slot));
+    }
+    show(picked) {
+      this.list.querySelectorAll(':scope > [data-candidate]').forEach((el) => { if (!picked.includes(el)) el.remove(); });
+      picked.forEach((el) => { el.hidden = false; this.list.append(el); });
+    }
+    async candidates(intent) {
+      const url = new URL(this.dataset.recsUrl, window.location.origin);
+      url.searchParams.set('section_id', this.dataset.sectionId);
+      url.searchParams.set('product_id', this.dataset.productId);
+      url.searchParams.set('limit', '10');
+      url.searchParams.set('intent', intent);
+      try {
+        const res = await fetch(url, { signal: this.abort.signal });
+        if (!res.ok) return [];
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        return [...doc.querySelectorAll('[data-candidates] > li')];
+      } catch (e) { return []; }
+    }
+    // Ask Shopify's recommendations for partners: complementary picks (set in Search & Discovery)
+    // first, then related products, then the backups. Skipped once the shopper has started choosing.
+    async loadRecs() {
+      this.abort = new AbortController();
+      const [comp, rel] = await Promise.all([this.candidates('complementary'), this.candidates('related')]);
+      if (this.touched || !this.isConnected) return;
+      const backupById = new Map(this.backups.map((el) => [el.dataset.productId, el]));
+      const seen = new Set();
+      const pool = [];
+      [...comp, ...rel, ...this.backups].forEach((el) => {
+        const id = el.dataset.productId;
+        if (seen.has(id)) return;
+        seen.add(id);
+        pool.push(backupById.get(id) || el);
+      });
+      const picked = this.choose(pool);
+      const showing = [...this.list.querySelectorAll(':scope > [data-candidate]:not([hidden])')];
+      if (!picked.length || (picked.length === showing.length && picked.every((el, i) => el === showing[i]))) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        this.list.classList.add('is-swapping');
+        await new Promise((r) => setTimeout(r, 250));
+        if (this.touched) { this.list.classList.remove('is-swapping'); return; }
+      }
+      this.show(picked.map((el) => (el.ownerDocument === document ? el : document.importNode(el, true))));
+      this.setup();
+      requestAnimationFrame(() => this.list.classList.remove('is-swapping'));
     }
     parseJson(node, fallback) {
       try { return node ? JSON.parse(node.textContent) : fallback; } catch (e) { return fallback; }
@@ -406,8 +481,106 @@ if (!customElements.get('wp-layer-kit')) {
     {
       "type": "text",
       "id": "current_prefix",
-      "label": "Label before the product being viewed",
-      "default": "This one:"
+      "label": "Text before the viewed product's name",
+      "info": "Optional, such as This one:"
+    },
+    {
+      "type": "text",
+      "id": "current_tag",
+      "label": "Tag on the viewed product",
+      "default": "You're viewing"
+    },
+    {
+      "type": "header",
+      "content": "Partner products"
+    },
+    {
+      "type": "paragraph",
+      "content": "The first card is the product being viewed. The other two come from other layers (base, mid, socks, headwear) in the same men's or women's line. Wrist gaiters, the Belly Warmer and the Sit Pad are never partners."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_recommendations",
+      "label": "Use Shopify recommendations",
+      "default": true,
+      "info": "Complementary products set in the Search & Discovery app come first, then Shopify's related products."
+    },
+    {
+      "type": "product_list",
+      "id": "fallback_products",
+      "label": "Backup products",
+      "limit": 24,
+      "info": "Shown while recommendations load, and when they have nothing from a layer. Pick a base layer, mid layer, socks and headwear for both the men's and women's lines."
+    },
+    {
+      "type": "product_list",
+      "id": "hide_on",
+      "label": "Hide the section on these products",
+      "limit": 24
+    },
+    {
+      "type": "header",
+      "content": "Layer labels"
+    },
+    {
+      "type": "text",
+      "id": "label_base",
+      "label": "Base layers: label",
+      "default": "Base layer"
+    },
+    {
+      "type": "text",
+      "id": "note_base",
+      "label": "Base layers: note",
+      "default": "Next to skin, keeps you dry"
+    },
+    {
+      "type": "text",
+      "id": "label_mid",
+      "label": "Mid layers: label",
+      "default": "Mid layer"
+    },
+    {
+      "type": "text",
+      "id": "note_mid",
+      "label": "Mid layers: note",
+      "default": "Traps warmth when you stop"
+    },
+    {
+      "type": "text",
+      "id": "label_feet",
+      "label": "Socks: label",
+      "default": "Feet"
+    },
+    {
+      "type": "text",
+      "id": "note_feet",
+      "label": "Socks: note",
+      "default": "Warm feet, all day"
+    },
+    {
+      "type": "text",
+      "id": "label_head",
+      "label": "Headwear: label",
+      "default": "Head"
+    },
+    {
+      "type": "text",
+      "id": "note_head",
+      "label": "Headwear: note",
+      "default": "Keeps the heat in"
+    },
+    {
+      "type": "text",
+      "id": "label_extras",
+      "label": "Extras: label",
+      "default": "Extras"
+    },
+    {
+      "type": "text",
+      "id": "note_extras",
+      "label": "Extras: note",
+      "default": "Warmth where you need it"
     },
     {
       "type": "header",
@@ -819,65 +992,9 @@ if (!customElements.get('wp-layer-kit')) {
       "default": 64
     }
   ],
-  "blocks": [
-    {
-      "type": "step",
-      "name": "Layer",
-      "settings": [
-        {
-          "type": "text",
-          "id": "step",
-          "label": "Step label",
-          "default": "1 · Next to skin"
-        },
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Product"
-        },
-        {
-          "type": "text",
-          "id": "note",
-          "label": "Note",
-          "default": "Moves moisture, keeps you dry"
-        },
-        {
-          "type": "checkbox",
-          "id": "preselect",
-          "label": "Ticked to start",
-          "default": true,
-          "info": "Shoppers can untick it to leave this layer out."
-        }
-      ]
-    }
-  ],
-  "max_blocks": 4,
   "presets": [
     {
-      "name": "WP How to layer it",
-      "blocks": [
-        {
-          "type": "step",
-          "settings": {
-            "step": "1 · Next to skin",
-            "note": "Moves moisture, keeps you dry"
-          }
-        },
-        {
-          "type": "step",
-          "settings": {
-            "step": "2 · Mid layer",
-            "note": "Traps warmth when you stop"
-          }
-        },
-        {
-          "type": "step",
-          "settings": {
-            "step": "3 · Feet",
-            "note": "Warm feet, all day"
-          }
-        }
-      ]
+      "name": "WP How to layer it"
     }
   ]
 }
